@@ -45,3 +45,26 @@ Após o término, verifique a instalação.
 java -version
 javac -versio
 ```
+
+### Desinstalando
+
+Verifique a versão instalada:
+
+```bash
+sudo dpkg --list | grep -i jdk
+```
+
+Desisntale:
+
+```bash
+sudo apt purge oracle-java8-installer
+sudo apt autoremove
+```
+
+Verifique a desinstalação:
+
+```bash
+sudo dpkg --list | grep -i jdk
+```
+
+Ao final, remova o repositório PPA.
