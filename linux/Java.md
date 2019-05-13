@@ -1,4 +1,16 @@
+## Intalando Open JDK
+
+Se o Java da Oracle estiver instalado, é necessário desinstalá-lo primeiro. Caso ele tenha sido instalado pelo pacote `oracle-java8-installer` ou similares, o processo de sinstalação está documentado nesta página, na seção [Desinstalando o Pacote oracle-java8-installer](#desinstalando-o-pacote-oracle-java8-installer).
+
+Para instalar o open jdk 8:
+
+```bash
+sudo apt install openjdk-8-jdk
+```
+
 ## Instalando Java Oracle
+
+**Este processo de instalação está deprecado por restrições de licença da Oracle.**
 
 Para a instalação do Java Oracle, devemos remover o OpenJDK.
 
@@ -46,7 +58,7 @@ java -version
 javac -versio
 ```
 
-### Desinstalando
+### Desinstalando o Pacote oracle-java8-installer
 
 Verifique a versão instalada:
 
