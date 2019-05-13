@@ -3,5 +3,7 @@
 1. Desenv
 1. Linux
    1. [Atualizando Menus](Atualizando-Menus)
-   1. [Java](Java)
-   2. [PostgreSql](PostgreSql)
+   1. Ferramentas de Desenvolvimento
+      1. [Java](Java)
+      1. [MySql](MySql)
+      1. [PostgreSql](PostgreSql)
