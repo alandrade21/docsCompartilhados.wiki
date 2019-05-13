@@ -55,7 +55,7 @@ Após o término, verifique a instalação.
 
 ```bash
 java -version
-javac -versio
+javac -version
 ```
 
 ### Desinstalando o Pacote oracle-java8-installer
