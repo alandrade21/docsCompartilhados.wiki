@@ -2,8 +2,14 @@
 
 1. Desenv
 1. Linux
-   1. [Atualizando Menus](Atualizando-Menus)
+   1. [Áudio](Áudio)
+   1. [Comandos](Comandos)
+   1. [Desabilitar Tracker](Desabilitar-Tracker)
    1. Ferramentas de Desenvolvimento
+      1. [Eclipse](Eclipse)
       1. [Java](Java)
       1. [MySql](MySql)
       1. [PostgreSql](PostgreSql)
+   1. [Ferramentas e Programas](Ferramentas-e-Programas)
+   1. [Gnome Extensions](Gnome-Extensions)
+   1. [Menus](Menus)

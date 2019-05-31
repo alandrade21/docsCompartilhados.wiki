@@ -1,0 +1,86 @@
+## Pré-requisits
+
+```bash
+sudo dpkg --add-architecture i386
+```
+
+## Ferramentas
+
+* gnome-system-tools: Ferramentas de administração do gnome.
+* dirmngr: Requisito para outros pacotes funcionarem.
+* rar
+* net-tools: Ferramentas de rede.
+* acetoneiso: Gravador de iso's.
+* gparted: Particionamento de disco.
+* gnome-disk-utility
+* TestDisk: Recuperar partições.
+* PhotoRec: Recuperar arquivos apagados.
+* shutter: Captura de tela.
+* nautilus-dropbox: Dropbox integrado no nautilus.
+* menulibre: Editor de menus.
+* uget: Gerenciador de downloads.
+* filezilla: Ftp client.
+* bum: Bootup manager.
+* nixnote2: Cliente evernote.
+
+## Barra de busca do synaptics
+
+```bash
+sudo apt install apt-xapian-index
+sudo update-apt-xapian-index -vf
+```
+
+## Ferramentas de desenv
+
+* gitg: Clente GIT.
+* jdraw: Desenhador de ícones (java).
+* screenruler: Régua para medir tela.
+* squirrel sql: Disparador de queries (java).
+* razorsql: Administração de banco (java).
+
+## Emuladores e Jogos
+
+* zsness: -> Emulador de Superness.
+* visualboyadvance: Emulador de GBA.
+* visualboyadvance-gtk: Interface para o vba.
+* mGBA: Emulador de game boy advance (mgba-qt e mgba-sdl).
+* citra: Emulador de 3DS (Instala vis flatpack - veja instruções mais abaixo).
+* desmume: Emulador de DS.
+
+### Mapeador de teclado para joystick
+
+```bash
+sudo add-apt-repository ppa:mdeguzis/libregeek
+sudo apt update
+sudo apt install antimicro
+```
+
+### Flatpack
+
+O exemplo abaixo mostra a instalação do citra.
+
+```bash
+sudo apt install flatpak
+sudo apt install gnome-software-plugin-flatpak
+sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+sudo flatpak remote-add --if-not-exists kdeapps --from https://distribute.kde.org/kdeapps.flatpakrepo
+sudo flatpak install flathub org.kde.Platform//5.11
+flatpak --user install https://flatpak.citra-emu.org/citra-nightly.flatpakref
+flatpak run org.citra.citra-nightly
+```
+
+## Edição de imagens
+
+```bash
+sudo apt install imagemagick
+sudo apt install nautilus-image-converter
+nautilus -q
+```
+
+usa com botão direito na imagem no nautilus
+
+## Fontes
+
+```bash
+sudo apt-get install ttf-freefont ttf-mscorefonts-installer ttf-bitstream-vera ttf-dejavu ttf-liberation mathematica-fonts fonts-mathjax-extras fonts-stix
+```
