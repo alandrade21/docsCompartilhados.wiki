@@ -15,18 +15,9 @@ sudo wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo
 Instalação:
 
 ```bash
-sudo apt-get update
-sudo apt-get install postgresql-9.6
-sudo apt-get install pgadmin3
-sudo apt-get install postgresql-contrib-9.6
-```
-
-## Serviço
-
-```bash
-sudo pg_ctlcluster 9.6 main status
-sudo pg_ctlcluster 9.6 main stop
-sudo pg_ctlcluster 9.6 main start
+sudo apt update
+sudo apt install postgresql-11
+sudo apt install pgadmin4
 ```
 
 ## Senha Primeiro acesso
@@ -35,6 +26,18 @@ sudo pg_ctlcluster 9.6 main start
 sudo passwd postgres
 su postgres
 psql -c "ALTER USER postgres WITH PASSWORD 'nova_senha'" -d template1
+```
+
+## Impedindo Start Automático
+
+Abra o arquivo `/etc/postgresql/11/main/start.conf` e troque a entrada `auto` por `manual`.
+
+## Serviço
+
+```bash
+sudo pg_ctlcluster 11 main status
+sudo pg_ctlcluster 11 main stop
+sudo pg_ctlcluster 11 main start
 ```
 
 ## Mover Diretório de Dados de lugar
@@ -46,12 +49,12 @@ $ sudo -u postgres psql
 postgres=# SHOW data_directory;
 ```
 
-vaiaparecer algo como
+vai aparecer algo como
 
 ```bash
        data_directory
 ------------------------------
-/var/lib/postgresql/9.6/main
+/var/lib/postgresql/11/main
 (1 row)
 ```
 
@@ -64,8 +67,8 @@ postgres=# \q
 Para o postgres
 
 ```bash
-sudo systemctl stop postgresql
-sudo systemctl status postgresql
+sudo systemctl stop postgresql@11-main
+sudo systemctl status postgresql@11-main
 ```
 
 Copia a pasta
@@ -77,18 +80,18 @@ sudo rsync -av /var/lib/postgresql /opt/
 Renomeia a antiga, por segurança
 
 ```bash
-sudo mv /var/lib/postgresql/9.6/main /var/lib/postgresql/9.6/main.bak
+sudo mv /var/lib/postgresql/11/main /var/lib/postgresql/11/main.bak
 ```
 
-Abra o arquivo /etc/postgresql/9.6/main/postgresql.conf e altere o diretório.
+Abra o arquivo /etc/postgresql/11/main/postgresql.conf e altere o diretório.
 
 Reinicia o server
 
 ```bash
-sudo systemctl start postgresql
-sudo systemctl status postgresql
-sudo pg_ctlcluster 9.6 main start
-sudo pg_ctlcluster 9.6 main status
+sudo systemctl start postgresql@11-main
+sudo systemctl status postgresql@11-main
+sudo pg_ctlcluster 11 main start
+sudo pg_ctlcluster 11 main status
 ```
 
 Verifica a configuração
@@ -102,13 +105,13 @@ postgres=# \q
 Remove o diretório anterior
 
 ```bash
-sudo rm -Rf /var/lib/postgresql/9.6/main.bak
+sudo rm -Rf /var/lib/postgresql/11/main.bak
 ```
 
 ## Preparar servidor para acesso remoto
 
-edite /etc/postgresql/9.6/main/postgresql.conf e localize a entrada listen_addresses e descomente-a. Configure-a para: `listen_addresses = '*'`
+edite /etc/postgresql/11/main/postgresql.conf e localize a entrada listen_addresses e descomente-a. Configure-a para: `listen_addresses = '*'`
 
-Edite o arquivo /etc/postgresql/9.6/main/pg_hba.conf e altere a entrada host all para: `host all all 0.0.0.0/0 md5`
+Edite o arquivo /etc/postgresql/11/main/pg_hba.conf e altere a entrada host all para: `host all all 0.0.0.0/0 md5`
 
 Reinicie o servidor.
