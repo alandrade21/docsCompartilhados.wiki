@@ -1,0 +1,13 @@
+Crie ou edite o arquivo `/etc/apt/apt.conf` com o conteúdo:
+
+```txt
+APT::Default-Release "stable";
+```
+
+No arquivo `/etc/apt/sources.list` coloque a linha
+
+```txt
+deb http://http.us.debian.org/debian unstable main non-free contrib
+```
+
+Depois rode apt-get update

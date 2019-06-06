@@ -10,6 +10,8 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
       1. [Java](Java)
       1. [MySql](MySql)
       1. [PostgreSql](PostgreSql)
+      1. [VsCode](VsCode)
    1. [Ferramentas e Programas](Ferramentas-e-Programas)
    1. [Gnome Extensions](Gnome-Extensions)
+   1. [Instalação de Pacotes do Unstable](Instalação-de-Pacotes-do-Unstable)
    1. [Menus](Menus)

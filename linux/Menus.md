@@ -3,7 +3,7 @@
 Caso uma alteração seja feita num dos arquivos `.desktop` e o sistema não pegue essas alterações, ou caso hja algum problema de carga nos plug ins do gnome, faça:
 
 * Aperte `alf+F2`
-* Digite `r` + `enter`
+* Digite `r + enter`
 
 Isso vai reiniciar o gnome.
 
