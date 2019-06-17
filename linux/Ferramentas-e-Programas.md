@@ -69,6 +69,23 @@ flatpak --user install https://flatpak.citra-emu.org/citra-nightly.flatpakref
 flatpak run org.citra.citra-nightly
 ```
 
+### PCSXr
+
+Emulador de play 1
+
+Instala o emulador.
+
+```bash
+sudo apt install pcsxr
+```
+
+Copia as bios de `~/Instaladores/consoles/PSX/BIOS` para `~/.pcsxr/bios`
+
+Configura em `Configuração >> Extensões e BIOS`.
+
+* usa a BIOS 7001
+* Em misc seleciona `Scanlines, unfiltered mdecs`.
+
 ## Edição de imagens
 
 ```bash
