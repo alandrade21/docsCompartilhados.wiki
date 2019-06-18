@@ -1,0 +1,367 @@
+## Electron com angular
+
+No index html coloca `./` como base href, ao invés de `/`.
+
+Instala o electron no projeto
+
+```bash
+npm install electron --save-dev
+```
+
+Cria o arquivo `main.js` na raiz do projeto. Qdo for carregar o `index.html` usa:
+
+```typescript
+const mainWindow = new BrowserWindow({});
+ mainWindow.loadURL(`file://${__dirname}/dist/<nome do projeto>/index.html`);
+```
+
+Para mais detalhes, veja o meu projeto [angular-electron-boilerplate](https://github.com/alandrade21/angular-electron-boilerplate).
+
+## Comandos para compilar e rodar
+
+No arquivo `package.json`:
+
+* Cria uma entrada `"main": "main.js"` logo abaixo de `"version"`.
+
+* Na seção de scripts cria dois scripts:
+
+```json
+"electron": "electron ."
+"electron-build": "ng build && electron ."
+```
+
+Para mais detalhes, veja o meu projeto [angular-electron-boilerplate](https://github.com/alandrade21/angular-electron-boilerplate).
+
+## Problemas
+
+Com Angular 6, referenciando o electron dentro do angular, acontece um problema que não é possível referenciar as bibliotecas nativas do node. A solução:
+
+* Em `index.html`, coloque o seguinte código:
+
+```html
+<script>
+  var electron = require('electron');
+</script>
+```
+
+## Package.json
+
+Package,json tem 3 elementos obrigatórios: name (sem espaços), version e main (caminho para `main.js` relativo ao package.json).
+
+## Processos
+
+O processo principal (Main Process) é o que carrega o electron e dispara a janela principal.
+
+O processo de renderer (Renderer Process) é criado para cada janela aberta (browser window), e é responsável por rodar o app web embarcado no electron.
+
+## BrowserWindow
+
+Propriedades para criação:
+
+```typescript
+{ width: ,
+  height: ,
+  minWidth: ,
+  minHeight: ,
+  maxWidth: ,
+  maxHeight: ,   // --> (todos acima aceitam números ou porcentagens)
+  resizeable: ,
+  movable: ,
+  minimizable: ,
+  closable: ,
+  focusable: ,
+  fullscreenable: , // --> (todos booleanos, alguns não são implementados em linux)
+  icon: path.join(_dirname, 'myapp.png'),
+  title: 'My Title',
+  fullscreen: false,
+  frame: true,      // --> (frame false apaga a moldura da janela, com os botões de controle)
+  backgroundColor: '#eeeeee'}
+```
+
+Eventos `win.on(' ', () => {})`: `closed`, `maximize`, `minimize`, `resize`, `move`, `show`, `hide`.
+
+```typescript
+win.on('ready-to-show', () => {
+  win.show();
+});  // --> Esse código é comum para evitar o flicker de janelas que demoram demais pra carregar.
+```
+
+Métodos `win. ()`: `show`, `hide`, `focus`, `close`.
+
+## IPC
+
+### Comunicação do Renderer para o Main
+
+No Renderer Process
+
+```typescript
+electron.ipcRenderer.send('print-hello', 'John Doe');
+```
+
+No Main Process
+
+```typescript
+electron.ipcMain.on('print-hello', (event, argument) => {
+  console.log(`hello, $argument}!`);
+});
+```
+
+### Comunicação do Main para o Renderer
+
+No Main Process
+
+```typescript
+win.webContents.send('print-hello', 'John Doe');
+```
+
+No Renderer Process
+
+```typescript
+electron.ipcRenderer.on('print-hello', (event, argument) => {
+  console.log(`hello, $argument}!`);
+});
+```
+
+## Unsafe Content
+
+Toda vez que tiver que carregar uma página externa num app electron, considere essa página externa um *unsafe content*.
+
+No objeto de criação da janela onde será aberto o *unsafe content*, adicione o seguinte:
+
+```typescript
+new electron.BrowserWindow({
+  webPreferences: {
+    nodeIntegration: false,  // (Essa opção não permite ao código carregado na janela acessar o node, ou seja, a browser window vai funcionar como um browser normal.)
+    javascript: false // (Essa opção desliga o suporte ao js na nova janela. Essa opção pode ser deixada ligada.)
+  }
+});
+```
+
+## Dialogs
+
+4 tipos: `Open file`, `Save file`, `Message`, `Error`.
+
+### Criação:
+
+No Main:
+
+```typescript
+electron.dialog.showErrorBox('oops!', 'Somethig Happened!');
+```
+
+No Renderer
+
+```typescript
+electron.remote.dialog.showErrorBox('oops!', 'Somethig Happened!');
+```
+
+### Pegar referência da janela no renderer
+
+```typescript
+electron.remote.getCurrentWindow();
+electron.remote.BrowserWindow.getAllWindows();
+electron.remote.BrowserWindow.getFocusedWindow();
+```
+
+### Message Dialogs
+
+```typescript
+const currentWindow = electron.remote.getCurrentWindow();
+electron.remote.dialog.showMessageBox( currentWindow, {
+  type: 'warning', // or none, info, error, question
+  title: '',
+  message: '',
+  detail: '',
+  icon: path.join(__dirname, 'danger.png'),
+  buttons: ['OK', 'Cancel'],
+  defaultId: 0, // Id do default button
+  cancelId: 1,  // Id do cancel button
+  checkboxLabel: 'Don\'t warn me about this again',
+  checkboxChecked: false
+}, (response, checkboxChecked) => {
+  if (response === 0) console.log('User clicked OK');
+  if (checkboxChecked) console.log('Checkbox checked');
+});
+```
+
+### Open File Dialog
+
+```typescript
+const currentWindow = electron.remote.getCurrentWindow();
+electron.remote.dialog.showOpenDialog(currentWindow, {
+  title: '',
+  buttonLabel: 'Load File',
+  filters: [
+    {name: "Pictures", extensions: ["png", "jpg", "gif"]},
+    {name: "All Files", extensions: ["*"]}
+  ],
+  properties: ['openFile', 'openDirectory', 'multiSelections']
+}, (selectedFiles) => {
+  selectedFiles.forEach((selectedFile) => {
+    console.log(selectedFile);
+  });
+});
+```
+
+### Save File Dialog
+
+```typescript
+const currentWindow = electron.remote.getCurrentWindow();
+electron.remote.dialog.showSaveDialog(currentWindow, {
+  title: '',
+  buttonLabel: 'OK',
+  filters: [
+    {name: "Pictures", extensions: ["png", "jpg", "gif"]}
+  ]
+}, (filePath) => {
+  console.log(filePath);
+});
+```
+
+## Menu
+
+Tipos de itens de menu: `normal`, `separator`, `submenu`, `checkbox`, `radio`.
+
+### Normal
+
+```typescript
+{
+  type: 'normal',
+  label: '',
+  accelerator: 'CmdOrCrtl+Shift+A',
+  enabled: true,
+  visible: true,
+  click: () => {}
+}
+```
+
+### Separator
+
+```typescript
+{ type: 'separator' }
+```
+
+### Submenu
+
+```typescript
+{
+  label: '',
+  type: 'submenu',
+  submenu: [
+    { type: 'normal', label: ''}
+    { type: 'checkbox', label: '', checked: true}
+    ...
+  ]
+}
+```
+
+### Check
+
+```typescript
+{
+  type: 'checkbox',
+  label: '',
+  enabled: true,
+  visible: true,
+  checked: true,
+  click: (item) => {
+    if(item.checked) {
+    } else {
+    }
+  }
+}
+```
+
+### Radio
+
+```typescript
+[
+  {type: 'radio', label: ''},
+  {type: 'radio', label: '', checked: true},
+  ...
+]
+```
+
+### Accelerators
+
+Mods: `Cmd`, `Ctrl`, `CmdOrCtrl`, `Alt`, `Option`, `AltGr`, `Shift`, `Super`.
+
+Keys: `Space`, `Tab`, `Backspace`, `Delete`, `Insert`, `Enter`, `Up`, `Down`, `Left`, `Right`, `Escape`.
+
+### Criação e uso
+
+```typescript
+const myMenu = electron.Menu.buildFromTemplate([{...}, {...}, ...]);
+electron.Menu.setApplicationMenu(myMenu);
+```
+
+Faz isso só depois de app ready.
+
+### Menu de contexto
+
+```typescript
+const myMenu = electron.Menu.buildFromTemplate([{...}, {...}, ...]);
+window.addEventListener('contextmenu', () => {
+  myMenu.popup(electron.remote.getCurrentWindow());
+});
+```
+
+## Dicas de Estilização
+
+* Button Outlines: Tira com css
+
+  ```typescript
+  button:focus {
+    outline: none !important;
+  }
+  ```
+
+* User selections: Tira com css no elemento que não quer deixar selecionar
+
+  ```css
+  user-select: none;
+  ```
+
+  Por exemplo, numa sidebar:
+
+  ```css
+  #sidebar {
+    ...
+    user-select: none;
+  }
+  ```
+
+* Browser zoom: Limita no `index.html`, cria uma seção de script e coloca:
+
+  ```html
+  <script>
+    const electron = require('electron');
+    electron.webFrame.setZoomLevelLimits(1, 1);
+  </script>
+  ```
+
+## Shell
+
+```typescript
+const result = electron.shell.openExternal('');
+```
+
+Retorna um booleano. Recebe um endereço web, um arquivo via `file://`, ou um e-mail `mailto:`.
+
+```typescript
+const result = electron.shell.openFile('');
+```
+
+Recebe o path para o arquivo. Não precisa colocar `file://`.
+
+```typescript
+const result = electron.shell.showItemInFolder('');
+```
+
+Recebe o path para o arquivo.
+
+```typescript
+const result = electron.shell.moveItemToTrash('');
+```
+
+Recebe o path para o arquivo.

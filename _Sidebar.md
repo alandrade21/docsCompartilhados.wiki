@@ -1,6 +1,11 @@
 * [Home](Home)
 
 1. Desenv
+   1. [Angular](Angular)
+   1. [C++](CPP)
+   1. [Electron](Electron)
+   1. [Git](Git)
+   1. [TomCat](TomCat)
 1. Linux
    1. [Áudio](Áudio)
    1. [Comandos](Comandos)
