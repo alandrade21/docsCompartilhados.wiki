@@ -22,3 +22,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [NumLock](NumLock)
    1. [Pendriver de Instalação](Pendriver-de-Instalação)
    1. [Proxy](Proxy)
+   1. [Roteador Vivo](Roteador-Vivo)
+   1. [Samba](Samba)
+   1. [SSD](SSD)
+   1. [Xbox Controller](Xbox-Controller)
