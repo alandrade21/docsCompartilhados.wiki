@@ -2,7 +2,7 @@
 
 * Instalar nodeJs
 
-Veja [página específica](ModeJs).
+Veja [página específica](NodeJs).
 
 * Instala o angular cli
 
