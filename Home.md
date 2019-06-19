@@ -5,6 +5,10 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [C++](CPP)
    1. [Electron](Electron)
    1. [Git](Git)
+   1. [Html e Css](Html-e-Css)
+   1. [Ionic](Ionic)
+   1. [NodeJs](NodeJs)
+   1. [PgModeler Build](PgModelerBuild)
    1. [TomCat](TomCat)
 1. Linux
    1. [Áudio](Áudio)

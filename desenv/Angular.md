@@ -1,8 +1,8 @@
 ## Instalação
 
-* Instalar node JS
+* Instalar nodeJs
 
-Veja página específica.
+Veja [página específica](ModeJs).
 
 * Instala o angular cli
 

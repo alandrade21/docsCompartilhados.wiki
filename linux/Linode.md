@@ -93,7 +93,7 @@ sudo apt install tomcat8 tomcat8-docs tomcat8-admin
 
 Administração do serviço:
 
-```
+```bash
 sudo systemctl start tomcat8
 sudo systemctl stop tomcat8
 sudo systemctl restart tomcat8
