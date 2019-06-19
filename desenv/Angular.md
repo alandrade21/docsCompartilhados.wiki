@@ -24,4 +24,4 @@ ng -v
 
 * Instala o typescript
 
-Veja página específica.
+Veja [página específica](VsCode).
