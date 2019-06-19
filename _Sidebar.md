@@ -9,7 +9,10 @@
    1. [Ionic](Ionic)
    1. [NodeJs](NodeJs)
    1. [PgModeler Build](PgModelerBuild)
+   1. [SQLite](SQLite)
    1. [TomCat](TomCat)
+   1. [TypeScript](TypeScript)
+   1. [VsCode](VsCode)
 1. Linux
    1. [Áudio](Áudio)
    1. [Comandos](Comandos)
