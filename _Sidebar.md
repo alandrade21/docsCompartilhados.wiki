@@ -32,6 +32,7 @@
    1. [Multimídia](Multimídia)
    1. [Novo Documento TXT](Novo-Documento-TXT)
    1. [NumLock](NumLock)
+   1. [nVidia](nVidia)
    1. [Pendrive de Instalação](Pendrive-de-Instalação)
    1. [Proxy](Proxy)
    1. [Roteador Vivo](Roteador-Vivo)

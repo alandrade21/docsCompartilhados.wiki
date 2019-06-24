@@ -37,6 +37,8 @@ sudo update-apt-xapian-index -vf
 * screenruler: Régua para medir tela.
 * squirrel sql: Disparador de queries (java).
 * razorsql: Administração de banco (java).
+* Pencil: Prototipador wireframe (Download .deb na páina oficial).
+* StarUML: Modelagem UML (Download .imgapp na página oficial).
 
 ## Emuladores e Jogos
 
@@ -101,3 +103,13 @@ usa com botão direito na imagem no nautilus
 ```bash
 sudo apt-get install ttf-freefont ttf-mscorefonts-installer ttf-bitstream-vera ttf-dejavu ttf-liberation mathematica-fonts fonts-mathjax-extras fonts-stix
 ```
+
+## AppImage
+
+É uma aplicação linux empacotada com todas as dependências, para rodar em qq sistema linux.
+
+Para usar:
+
+1. Baixar o .AppImage.
+1. Marcá-lo como executável.
+1. Executar o .AppImg.
