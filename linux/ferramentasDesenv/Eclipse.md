@@ -2,7 +2,7 @@
 1. [Plugins](#plugins)
 1. [Configuração da IDE](#configuração-da-ide)
    1. [Exportando e Importando Configurações](#exportando-e-importando-configurações)
-   1. [Eclipse.ini](#eclipse.ini)
+   1. [Eclipse.ini](#eclipseini)
    1. [Tema Escuro](#tema-escuro)
    1. [Corretor Ortográfico](#corretor-ortográfico)
    1. [Encoding](#encoding)
