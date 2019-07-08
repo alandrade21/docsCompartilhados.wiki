@@ -117,6 +117,10 @@ Utiliza `normalize.css` para fazer com que os browsers renderizem os elementos d
 
 ![Combinação de Julius Sans One com Archivo Narrow](img/juliusArchiva.png)
 
+Referências:
+
+* [Update or Die](https://www.updateordie.com/2017/04/18/30-pareamentos-de-fontes-para-deixar-seus-projetos-harmonicos/)
+
 ### Cores
 
 * Use apenas uma cor de base.
