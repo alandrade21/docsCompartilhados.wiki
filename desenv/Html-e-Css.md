@@ -111,6 +111,10 @@ Utiliza `normalize.css` para fazer com que os browsers renderizem os elementos d
 * Use 45 a 90 caracteres por linha. Use 2-3 alfabetos em caixa baixa para fazer a contagem.
 * Olhe google fonts
 
+#### Combinações de Fontes
+
+![Combinação de Julius Sans One com Archivo Narrow](img/juliusArchiva.png)
+
 ### Cores
 
 * Use apenas uma cor de base.

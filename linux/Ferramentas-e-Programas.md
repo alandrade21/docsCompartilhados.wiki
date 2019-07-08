@@ -22,13 +22,48 @@ sudo dpkg --add-architecture i386
 * filezilla: Ftp client.
 * bum: Bootup manager.
 * nixnote2: Cliente evernote.
+* wps-office: Pacote office free.
 
-## Barra de busca do synaptics
+### Barra de busca do synaptics
 
 ```bash
 sudo apt install apt-xapian-index
 sudo update-apt-xapian-index -vf
 ```
+
+### Edição de imagens
+
+```bash
+sudo apt install imagemagick
+sudo apt install nautilus-image-converter
+nautilus -q
+```
+
+usa com botão direito na imagem no nautilus
+
+### Fontes
+
+```bash
+sudo apt-get install ttf-freefont ttf-mscorefonts-installer ttf-bitstream-vera ttf-dejavu ttf-liberation mathematica-fonts fonts-mathjax-extras fonts-stix
+```
+
+Instala a ferramenta `typecatcher` para instalar fontes do google.
+
+Para instalar as fontes para o WPS office:
+
+* `git clone https://github.com/iamdh4/ttf-wps-fonts.git`
+* Rode o script `install.sh` como sudo.
+* Apague o diretório criado peo clone.
+
+### AppImage
+
+É uma aplicação linux empacotada com todas as dependências, para rodar em qq sistema linux.
+
+Para usar:
+
+1. Baixar o .AppImage.
+1. Marcá-lo como executável.
+1. Executar o .AppImg.
 
 ## Ferramentas de desenv
 
@@ -87,29 +122,3 @@ Configura em `Configuração >> Extensões e BIOS`.
 
 * usa a BIOS 7001
 * Em misc seleciona `Scanlines, unfiltered mdecs`.
-
-## Edição de imagens
-
-```bash
-sudo apt install imagemagick
-sudo apt install nautilus-image-converter
-nautilus -q
-```
-
-usa com botão direito na imagem no nautilus
-
-## Fontes
-
-```bash
-sudo apt-get install ttf-freefont ttf-mscorefonts-installer ttf-bitstream-vera ttf-dejavu ttf-liberation mathematica-fonts fonts-mathjax-extras fonts-stix
-```
-
-## AppImage
-
-É uma aplicação linux empacotada com todas as dependências, para rodar em qq sistema linux.
-
-Para usar:
-
-1. Baixar o .AppImage.
-1. Marcá-lo como executável.
-1. Executar o .AppImg.
