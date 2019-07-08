@@ -34,6 +34,7 @@ se colocar a propriedade target, é possível dizer em qual aba ou janela será 
 
 ### Box Model
 
+```txt
  ------------------------------------------------------
  \
  \             __________________________________
@@ -57,6 +58,7 @@ se colocar a propriedade target, é possível dizer em qual aba ou janela será 
  \             |_________________________________|
  \
  --------------------------------------------------------
+ ```
 
 ### Centralizar uma div
 
