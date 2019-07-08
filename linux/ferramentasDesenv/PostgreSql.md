@@ -1,3 +1,24 @@
+1. [Verificando Versão Instalada](#verificando-versão-instalada)
+1. [Desinstalação](#desinstalação)
+1. [Instalação](#instalação)
+1. [Senha Primeiro Acesso](#senha-primeiro-acesso)
+1. [Impedindo Start Automático](#impedindo-start-automático)
+1. [Serviço](#serviço)
+1. [Mover Diretório de Dados de lugar](#mover-diretório-de-dados-de-lugar)
+1. [Preparar servidor para acesso remoto](#preparar-servidor-para-acesso-remoto)
+
+## Verificando Versão Instalada
+
+```bash
+dpkg -l | grep postgres
+```
+
+## Desinstalação
+
+```bash
+sudo apt remove --purge <lista de pacotes>
+```
+
 ## Instalação
 
 Adiciona no sources.list
@@ -20,7 +41,7 @@ sudo apt install postgresql-11
 sudo apt install pgadmin4
 ```
 
-## Senha Primeiro acesso
+## Senha Primeiro Acesso
 
 ```bash
 sudo passwd postgres
@@ -40,7 +61,7 @@ sudo pg_ctlcluster 11 main stop
 sudo pg_ctlcluster 11 main start
 ```
 
-## Mover Diretório de Dados de lugar
+## Mover Diretório de Dados de Lugar
 
 Confere o lugar atual
 
@@ -108,7 +129,7 @@ Remove o diretório anterior
 sudo rm -Rf /var/lib/postgresql/11/main.bak
 ```
 
-## Preparar servidor para acesso remoto
+## Preparar Servidor para Acesso Remoto
 
 edite /etc/postgresql/11/main/postgresql.conf e localize a entrada listen_addresses e descomente-a. Configure-a para: `listen_addresses = '*'`
 
