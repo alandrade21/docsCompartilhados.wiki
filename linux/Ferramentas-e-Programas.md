@@ -24,6 +24,15 @@ sudo dpkg --add-architecture i386
 * nixnote2: Cliente evernote.
 * wps-office: Pacote office free.
 
+### Outros
+
+* CINELERRA: Edição de vídeo (adobe premiere)
+* Audacity: Editor de áudio.
+* Inkscape: Opção ao adobe ilustrator.
+* Freecad: Programa de cad.
+* BLENDER: Modelagem 3D.
+* MUMBLE: Voice chat (Team speak)
+
 ### Barra de busca do synaptics
 
 ```bash
@@ -74,6 +83,7 @@ Para usar:
 * razorsql: Administração de banco (java).
 * Pencil: Prototipador wireframe (Download .deb na páina oficial).
 * StarUML: Modelagem UML (Download .imgapp na página oficial).
+* Calligra: Desenhador de fluxos (no unstable).
 
 ## Emuladores e Jogos
 

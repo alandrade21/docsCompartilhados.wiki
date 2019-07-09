@@ -7,6 +7,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [Git](Git)
    1. [Html e Css](Html-e-Css)
    1. [Ionic](Ionic)
+   1. [Licenciamento](Licença)
    1. [NodeJs](NodeJs)
    1. [PgModeler Build](PgModelerBuild)
    1. [SQLite](SQLite)
@@ -15,6 +16,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [VsCode](VsCode)
 1. Linux
    1. [Áudio](Áudio)
+   1. [Brave Browser](Brave-Browser)
    1. [Comandos](Comandos)
    1. [Desabilitar Tracker](Desabilitar-Tracker)
    1. Ferramentas de Desenvolvimento
