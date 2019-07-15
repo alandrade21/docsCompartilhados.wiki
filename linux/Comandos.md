@@ -1,3 +1,17 @@
+## Instalador de pacotes
+
+Forçar reinstalação de um pacote
+
+```bash
+sudo apt install --reinstall <pacote>
+```
+
+Forçar o `DPKG` a sobrescrever um arquivo instalado por outro pacote
+
+```bash
+sudo apt install -o Dpkg::Options::="--force-overwrite" <pacote>
+```
+
 ## Listar todos os dispositivos montados
 
 ```bash
