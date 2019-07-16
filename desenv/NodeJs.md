@@ -1,7 +1,7 @@
 ## Instalar nodeJs
 
 ```bash
-curl -sL https://deb.nodesource.com/setup_11.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
 sudo apt install nodejs
 sudo apt install build-essential
 ```
@@ -140,3 +140,10 @@ Para apagar o link global, vai para o diretório do componente e roda:
 ```bash
 npm uninstall
 ```
+
+## Números de Versão no package.json
+
+Número de versão composto por `Major.Minor.Patch`.
+
+* `~`: Atualiza para versões mais novas que tenham trocado apenas o patch number.
+* `^`: Atualiza para versões mais novas que tenham trocado ou o patch number ou minor number.

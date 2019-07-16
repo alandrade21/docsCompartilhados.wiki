@@ -25,3 +25,7 @@ ng -v
 * Instala o typescript
 
 Veja [página específica](VsCode).
+
+## CLI
+
+Digitar `ng` no terminal retorna uma página de ajuda.
