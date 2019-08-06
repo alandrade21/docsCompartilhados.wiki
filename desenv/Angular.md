@@ -29,3 +29,7 @@ Veja [página específica](VsCode).
 ## CLI
 
 Digitar `ng` no terminal retorna uma página de ajuda.
+
+## Interações entre Model e View
+
+* Interpolation: Imprime dado do model na view. `{{nome-variavel}}`
