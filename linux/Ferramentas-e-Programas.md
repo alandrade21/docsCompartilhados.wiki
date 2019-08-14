@@ -15,6 +15,7 @@ sudo dpkg --add-architecture i386
 * gnome-disk-utility
 * TestDisk: Recuperar partições.
 * PhotoRec: Recuperar arquivos apagados.
+* deepin-screenshot: Captura de tela.
 * shutter: Captura de tela.
 * nautilus-dropbox: Dropbox integrado no nautilus.
 * menulibre: Editor de menus.
