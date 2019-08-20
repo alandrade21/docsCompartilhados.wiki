@@ -59,6 +59,12 @@ sudo apt-get install ttf-freefont ttf-mscorefonts-installer ttf-bitstream-vera t
 
 Instala a ferramenta `typecatcher` para instalar fontes do google.
 
+```bash
+sudo add-apt-repository ppa:andrewsomething/typecatcher
+sudo apt update
+sudo apt install typecatcher
+```
+
 Para instalar as fontes para o WPS office:
 
 * `git clone https://github.com/iamdh4/ttf-wps-fonts.git`

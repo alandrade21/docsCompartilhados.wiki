@@ -12,6 +12,12 @@ Forçar o `DPKG` a sobrescrever um arquivo instalado por outro pacote
 sudo apt install -o Dpkg::Options::="--force-overwrite" <pacote>
 ```
 
+Inserir chave de um ppa no repositório APT (trocar o último elemento do comando abaixo pela chave a ser inserida)
+
+```bash
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886
+```
+
 ## Listar todos os dispositivos montados
 
 ```bash
