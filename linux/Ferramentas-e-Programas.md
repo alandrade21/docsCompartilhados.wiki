@@ -1,4 +1,4 @@
-## Pré-requisits
+## Pré-requisitos
 
 ```bash
 sudo dpkg --add-architecture i386
@@ -24,6 +24,7 @@ sudo dpkg --add-architecture i386
 * bum: Bootup manager.
 * nixnote2: Cliente evernote.
 * wps-office: Pacote office free.
+* kpat: Jogos de cartas.
 
 ### Outros
 
@@ -81,7 +82,25 @@ Para usar:
 1. Marcá-lo como executável.
 1. Executar o .AppImg.
 
-## Ferramentas de desenv
+### Snap
+
+```bash
+sudo apt install snapd
+```
+
+Inslatar pacotes snap com:
+
+```bash
+sudo snap install <pacote>
+```
+
+Rodar programa instalado com:
+
+```bash
+snap run <pacote>
+```
+
+## Ferramentas de Desenv
 
 * gitg: Clente GIT.
 * jdraw: Desenhador de ícones (java).

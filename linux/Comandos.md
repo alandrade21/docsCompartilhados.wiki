@@ -6,6 +6,12 @@ Forçar reinstalação de um pacote
 sudo apt install --reinstall <pacote>
 ```
 
+Instalar pacotes sugeridos
+
+```bash
+sudo apt install --install-suggest <pacote>
+```
+
 Forçar o `DPKG` a sobrescrever um arquivo instalado por outro pacote
 
 ```bash
