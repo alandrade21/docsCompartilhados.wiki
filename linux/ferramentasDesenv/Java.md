@@ -1,4 +1,4 @@
-## Intalando Open JDK
+## Instalando Open JDK
 
 Se o Java da Oracle estiver instalado, é necessário desinstalá-lo primeiro. Caso ele tenha sido instalado pelo pacote `oracle-java8-installer` ou similares, o processo de sinstalação está documentado nesta página, na seção [Desinstalando o Pacote oracle-java8-installer](#desinstalando-o-pacote-oracle-java8-installer).
 
@@ -7,6 +7,25 @@ Para instalar o open jdk 8:
 ```bash
 sudo apt install openjdk-8-jdk
 ```
+
+Para trocar a versão default do java:
+
+```bash
+sudo update-alternatives –config java
+```
+
+Esse comando vai listar todas as versões instaladas para você escolher qual usar.
+
+Para configurar a variável de ambiente `JAVA_HOME` é necessário alterar o arquivo `/etc/environment`:
+
+```bash
+sudo su
+echo "JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64/" >> /etc/environment
+source /etc/environment
+exit
+```
+
+Para verificar o conteúdo da variável de ambiente `JAVA_HOME`, use o comando `echo $JAVA_HOME`.
 
 ## Instalando Java Oracle
 
@@ -23,7 +42,7 @@ Agora, vamos instalar o Java Oracle (JDK 8).
 ```bash
 echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu xenial main" | sudo tee -a /etc/apt/sources.list
 echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu xenial main" | sudo tee -a /etc/apt/sources.list
-sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886 
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886
 ```
 
 Se der problema no último comando, rode:
@@ -36,10 +55,10 @@ A partir da java 10 o repositório muda para:
 
 ```bash
 sudo add-apt-repository ppa:linuxuprising/java
-sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EA8CACC073C3DB2A 
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EA8CACC073C3DB2A
 ```
 
-Após adicionar os repositórios e a key, atualize a lista de pacotes: 
+Após adicionar os repositórios e a key, atualize a lista de pacotes:
 
 ```bash
 sudo apt update
