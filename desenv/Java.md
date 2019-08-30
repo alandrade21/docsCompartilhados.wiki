@@ -39,3 +39,29 @@ São interfaces que contém apenas um método abstrato.
 O compilador java a partir da versão 8 permite que functional interfaces sejam implementadas como *lambda functions*.
 
 Existe a anotação `@FunctionalInterface`, que faz com que o compilador verifique se a classe anotada atende às especificações de uma functional interface (ser uma interface e conter apenas um único método abstrato).
+
+No pacote `java.util.function` existem várias interfaces funcionais já criadas.
+
+## Method Reference
+
+É uma forma ainda mais resumida de se escrever uma lambda.
+
+Exemplo com lambda:
+
+```java
+Function<String, String> toUpperCaseLambda = (s) -> s.toUpperCase();
+```
+
+O mesmo exemplo com method reference:
+
+```java
+Function<String, String> toUpperCaseMethodReference = String::toUpperCase;
+```
+
+Muito útil para chamar `System.out::println`:
+
+```java
+Consumer<String> consolePrinter = System.out::println;
+```
+
+É possível chamar um construtor do mesmo jeito: `Classname::new`. Isso é chamado de *Constructor Reference*. Só funciona com construtor padrão.
