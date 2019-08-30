@@ -64,4 +64,4 @@ Muito útil para chamar `System.out::println`:
 Consumer<String> consolePrinter = System.out::println;
 ```
 
-É possível chamar um construtor do mesmo jeito: `Classname::new`. Isso é chamado de *Constructor Reference*. Só funciona com construtor padrão.
+É possível chamar um construtor do mesmo jeito: `Classname::new`. Isso é chamado de *Constructor Reference*.
