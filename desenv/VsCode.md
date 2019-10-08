@@ -15,7 +15,7 @@ Para aumentar fontes do ambiente:
 "window.zoomLevel": 2
 ```
 
-Para resolver problemas de identação no código:
+Para resolver problemas de endentação no código:
 
 ```json
 "editor.tabSize": 2
