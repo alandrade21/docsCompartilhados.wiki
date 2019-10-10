@@ -41,4 +41,7 @@ Visão é um ponto, uma posição de mercado, onde se quer chegar no curto ou m�
 
 | Etapa | Componentes |
 | ----- | ----------- |
-| Mapa Estratégico | * Missão <br> * Valores <br> * Visão <br> * S.W.O.T. |
+| Referencial Estratégico | Missão <br> Valores <br> Visão <br> S.W.O.T. |
+| Mapa Estratégico | Objetivos estratégicos |
+| Balanced Scorecard <br> (Painel de Medidas) | Metas <br> Indicadores |
+| Iniciativas Estratégicas | Processos <br> Projetos <br> Programas |
