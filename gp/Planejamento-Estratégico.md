@@ -27,10 +27,18 @@ O **referencial estratégico** é composto por uma missão motivadora e por uma 
 
 Os **objetivos estratégicos** são metas a serem atingidas. Podem ser de curto, médio ou longo prazo. Podem ser gerais ou específicas.
 
-## Missão e Visão
+### Missão e Visão
 
 Missão deve dizer o que faz (competências), de que forma faz (valores), para quem faz (os interessados) e a finalidade no longo prazo (impacto).
 
 Mas isso fica muito grande e de difícil comunicação. Assim foi simplificado para:
 
 Qual o meu negócio e qual a finalidade dele.
+
+Visão é um ponto, uma posição de mercado, onde se quer chegar no curto ou médio prazo (usualmente entre 3 e 10 anos).
+
+## Metodologias
+
+| Etapa | Componentes |
+| ----- | ----------- |
+| Mapa Estratégico | * Missão <br> * Valores <br> * Visão <br> * S.W.O.T. |
