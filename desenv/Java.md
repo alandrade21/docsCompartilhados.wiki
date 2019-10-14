@@ -65,3 +65,13 @@ Consumer<String> consolePrinter = System.out::println;
 ```
 
 É possível chamar um construtor do mesmo jeito: `Classname::new`. Isso é chamado de *Constructor Reference*.
+
+## Java Shell
+
+Ambiente REPL (Read Evaluate Print Loop), para testar a linguagem.
+
+Roda com `jshell -v`. `-v` liga o verbose mode.
+
+Se o jshell entrar em loop infinito em uma execução, interrompe a execução com `ctrl + c`.
+
+Sai do jshell com `/exit`.
