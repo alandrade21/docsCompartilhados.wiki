@@ -32,7 +32,7 @@ Digitar `ng` no terminal retorna uma página de ajuda.
 
 ## Interações entre Model e View
 
-### Interpolation 
+### Interpolation
 
 Imprime dado do model na view. `{{nome-variavel}}`
 
@@ -47,7 +47,8 @@ Liga um campo da view com um dado da model. Two-way data binding.
 ```html
 <input [value]="data.title">
 ```
-Esse exemplo liga o conteúdo da imput ao campo title do objeto data da model. Qdo usa a sintaxe de colchetes no nome da propriedade, o conteúdo da propriedade é código js que será avaliado em tempo de execução.
+
+Esse exemplo liga o conteúdo da input ao campo title do objeto data da model. Qdo usa a sintaxe de colchetes no nome da propriedade, o conteúdo da propriedade é código js que será avaliado em tempo de execução.
 
 Se quiser passar uma constante para a propriedade, faz assim: `[value]="'texto plano'"`. Ou seja, coloca aspas simples dentro das aspas duplas. Isso é equivalente a não usar os colchetes.
 
@@ -69,4 +70,4 @@ O código acima chama o método `onLogoClicked()` da model no evento de click da
 <input #titleInput ...>
 ```
 
-Agora esse imput pode ser referenciado pelo nome `titleInput`. Por exemplo, `titleInput.value` retorna o conteúdo desse input.
+Agora esse input pode ser referenciado pelo nome `titleInput`. Por exemplo, `titleInput.value` retorna o conteúdo desse input.
