@@ -243,7 +243,7 @@ Tipos de itens de menu: `normal`, `separator`, `submenu`, `checkbox`, `radio`.
 {
   type: 'normal',
   label: '',
-  accelerator: 'CmdOrCrtl+Shift+A',
+  accelerator: 'CommandOrControl+Shift+A',
   enabled: true,
   visible: true,
   click: () => {}
@@ -299,7 +299,7 @@ Tipos de itens de menu: `normal`, `separator`, `submenu`, `checkbox`, `radio`.
 
 ### Accelerators
 
-Mods: `Cmd`, `Ctrl`, `CmdOrCtrl`, `Alt`, `Option`, `AltGr`, `Shift`, `Super`.
+Mods: `Command`, `Control`, `CommandOrControl`, `Alt`, `Option`, `AltGr`, `Shift`, `Super`.
 
 Keys: `Space`, `Tab`, `Backspace`, `Delete`, `Insert`, `Enter`, `Up`, `Down`, `Left`, `Right`, `Escape`.
 
