@@ -30,7 +30,9 @@ Veja [página específica](VsCode).
 
 Digitar `ng` no terminal retorna uma página de ajuda.
 
-## Interações entre Model e View
+* `ng generate component <<nome-componente>>`: cria um novo componente no diretório atual.
+
+## View Elements
 
 ### Interpolation
 
@@ -70,4 +72,97 @@ O código acima chama o método `onLogoClicked()` da model no evento de click da
 <input #titleInput ...>
 ```
 
-Agora esse input pode ser referenciado pelo nome `titleInput`. Por exemplo, `titleInput.value` retorna o conteúdo desse input.
+Agora esse input pode ser referenciado pelo nome `titleInput`. Por exemplo, `titleInput.value` retorna o conteúdo desse input. Template Reference aponta para o elemento do DOM que recebeu o nome.
+
+## Componentes
+
+Cria um novo com o comando CLI `ng generate component <<nome-componente>>`. Cria no diretório atual.
+
+Um componente é composto por um arquivo ts, um html e um css. No ts a classe é decorada com:
+
+```typescript
+@Component({
+    selector: '<<nome do seletor html onde o componente será plotado>>',
+    templateURL: '<<caminho para o arquivo html com o html que será plotado no seletor>>',
+    styleUrls: ['<<caminho para o arquivo css com os estilos usados no template do componente>>']
+})
+```
+
+### Inputs para Componentes
+
+Para passar dados para um componente, no ts do componente deve haver uma variável para receber esse input decorada com `@Input`, por exemplo:
+
+```typescript
+@Component({
+    selector: 'course-card',
+    templateURL: './course-card.component.html',
+    styleUrls: ['./course-card.component.css']
+})
+export class CourseCardComponent implements OnInit {
+    @Input()
+    title: string;
+
+    ...
+}
+```
+
+O dado a ser passado para o componente aparece no seletor desse componente. Por exemplo:
+
+```html
+<course-card [title]="Core Deep Dive"></course-card>
+```
+
+### Eventos Emitidos por Componentes
+
+Eventos de browser sobem pela árvore de componentes, mesmo tendo sido capturados em níveis mais baixos. Eventos customizados não.
+
+Para disparar um evento customizado em um componente,  primeiro é necessário definir o evento:
+
+```typescript
+@Output()
+courseSelected = new EventEmitter<Course>();
+```
+
+O evento deve ser decorado com `@Output` para que ele possa sair do componente. O evento é um objeto da classe `EventEmitter` do Angular, e o componente genérico é o elemento que será emitido no evento, no caso do exemplo, um objeto da classe `Course`.
+
+Em algum lugar no código do componente, esse evento precisa ser disparado. Por exemplo:
+
+```typescript
+onCourseViewed() {
+    ...
+
+    this.courseSelected.emit(this.course);
+
+    ...
+}
+```
+
+Esse tipo de evento é capturado no seletor do componente que o gera:
+
+```html
+<course-card (courseSelected)="onCourseSelected($event)"></course-card>
+```
+
+No html, o elemento emitido é representado pelo `$event`.
+
+O nome do evento customizado é o mesmo da variável que define o emitter. Para mudar, pode ser fornecido um novo nome no decorator `@Output`, assim: `@Output('<<novo-nome>>')`.
+
+## Core Directives
+
+### ngFor
+
+```html
+<course-card *ngFor="let course of courses; index as i; first; last; even; odd"
+    [class.is-first]="first"
+    [curso]="course" [cardIndex]="i + 1"></course-card>
+```
+
+Courses é uma variável presente no componente ts.
+
+Para publicar o índice para ser usado no html, basta colocar a variável `index` no ngFor. Ela pode ser renomeada com `as alguma-coisa`.
+
+`first` é um booleano que informa se o elemento é o primeiro da interação. Usado para aplicar condicionalmente uma classe css. A sintaxe `[class.is-first]=` espera receber um booleano. No caso de `true`, aplica a classe ao elemento.
+
+`last`, de forma similar, identifica o último elemento.
+
+`even` e `odd` identificam se a interação é par ou ímpar.
