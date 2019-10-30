@@ -166,3 +166,154 @@ Para publicar o índice para ser usado no html, basta colocar a variável `index
 `last`, de forma similar, identifica o último elemento.
 
 `even` e `odd` identificam se a interação é par ou ímpar.
+
+### ngIf
+
+```html
+<img width="300" alt="Angular Logo" *ngIf="course.iconUrl"
+    [src]="course.iconUrl">
+```
+
+Se o elemento avaliado resultar em `undefined`, a tag img não será montada no DOM da página resultante.
+
+Casos de interpolation que usam atributos que podem ser nulos podem quebrar a carga de uma página. Um dos meios de evitar isso é utilizar o operador `?`, conforme mostrado abaixo:
+
+```html
+<div class="course-title">
+    {{cardIndex + ' ' + course?.description}}
+</div>
+```
+
+Outra forma de fazer a mesma coisa, impedindo que o operador `?` apareça em vários lugares do template, é utilizar uma `div` externa que contenha toda a parte do template que dependa da propriedade que pode ser nula, e colocar um `ngIf` nessa diretiva:
+
+```html
+<div class="course-card" *ngIf="course">
+
+    <div class="course-title">
+        {{cardIndex + ' ' + course.description}}
+    </div>
+
+    ...
+
+</div>
+```
+
+É possível usar um `else` no `ngIf`:
+
+```html
+<img width="300" alt="Angular Logo" *ngIf="course.iconUrl; else noImage"
+    [src]="course.iconUrl">
+
+<ng-template #noImage>
+    <p>No image is available</p>
+</ng-template>
+```
+
+### ngClass
+
+Usa para aplicar uma classe css de forma condicional.
+
+```css
+.course-card.beginner {
+    background: lightsalmon;
+}
+```
+
+`ngClass` pode receber uma string contendo nomes de classes css, um array contendo strings com nomes de classes ou um objeto de configuração no formato `{nomeClasse: booleano}`. Faz o `ngClass` chamar um método que retorne algum desses elementos.
+
+```html
+<div class="course-card" *ngIf="course" [ngClass]="cardClasses()">
+
+    ...
+
+</div>
+```
+
+```typescript
+cardClasses() {
+    return {
+        'beginner': this.course.category == 'BEGINNER'
+    }
+}
+```
+
+Outra maneira:
+
+```typescript
+cardClasses() {
+
+    if (this.course.category == 'BEGINNER')
+    return 'beginner';
+}
+```
+
+### ngStyle
+
+Usa para aplicar um estilo css de forma condicional.
+
+Uma maneira de aplicar um estilo é:
+
+```html
+<div class="course-title" [style.text-decoration]="'underline'">
+    {{cardIndex + ' ' + course.description}}
+</div>
+```
+
+Essa forma escreve direto no DOM HTML, e não utiliza uma diretiva angular.
+
+`ngStyle` recebe um objeto de configuração:
+
+```html
+<div class="course-title" [ngStyle]="{'text-decoration': 'underline'}">
+    {{cardIndex + ' ' + course.description}}
+</div>
+```
+
+Para fazer condicional, chama uma função:
+
+```html
+<div class="course-title" [ngStyle]="cardStyles()">
+    {{cardIndex + ' ' + course.description}}
+</div>
+```
+
+### ngSwitch
+
+Para os casos em que a decisão condicional tem mais que duas opções.
+
+```html
+<div class="course-category" [ngSwitch]="course.category">
+
+    <div class="category" *ngSwitchCase="'BEGINNER'">Beginner</div>
+
+    <div class="category" *ngSwitchCase="'INTERMEDIATE'">Intermediate</div>
+
+    <div class="category" *ngSwitchCase="'ADVANCED'">Advanced</div>
+
+    <div class="category" *ngSwitchDefault>All Levels</div>
+</div>
+```
+
+### ng-container
+
+Quando não há uma tag que seja mãe de toda um estrutura que precisa ser acionada condicionalmente, é muito comum criar uma nova `div` mãe apenas para aplicar as diretivas que devem incidir sobre todas as tags filhas.
+
+Ao invés de criar uma `div`, crie uma `<ng-container></ng-container>`. Essa diretiva tem a vantagem de não gerar elementos DOM adicionais.
+
+## Pipes
+
+Funções de formatação de dados na tela.
+
+```html
+<div>Start Date: {{startDate | date: 'dd/MM/yyyy'}}</div>
+```
+
+Se o pipe tiver vários argumentos, separa cada argumento com `:`.
+
+Pipes: uppercase, lowercase, titlecase, number (: '3.3-5' -> 3 dígitos inteiros e no mínimo 3 e no máximo 5 casas decimais), currency (: 'EUR' -> Qual moeda utilizar), percent, slice (:0:2 -> faz um slice numa coleção, começando no elemento 0 e terminando no elemento 2, não inclusivo), json (imprime uma coleção na forma de um objeto json. Útil para debug), keyvalue (aplicado a um objeto, cria um array com todas as propriedades do objeto e seus valores).
+
+```html
+<div *ngFor="let pair of course | keyvalue">
+    {{pair.key + ': ' + pair.value}}
+</div>
+```
