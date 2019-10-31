@@ -72,3 +72,42 @@ Os objetivos dessa figura podem ser lidos da seguinte forma:
 * Matriz lógica
 * Planejamento Estratégico Situacional - PES
 * Modelo lógico ou cadeia de transformação de valor
+
+## Elaboração da Missão
+
+**Referencial Estratégico**: representa a missão, visão e valores. Estabelece o que a organização faz e com que finalidade e estabelece uma estratégia alinhada com a missão.
+
+### Definição
+
+* Representa a razão da existência da organização, transmitindo seus valores.
+* Deve ter credibilidade e todos que trabalham na empresa devem conhecê-la, sentir-se atraídos por ela, compreendê-la e vivê-la. Todos devem sentir-se comprometidos com a missão.
+
+### Componentes da Missão
+
+#### Competências
+
+Definem os limites da atuação da empresa. No governo, são definidas por lei.
+
+A partir das competências, define-se o negócio.
+
+#### Valores
+
+Dizem como (de que forma) a empresa realiza suas competências.
+
+#### Impactos
+
+Dizem como a realidade será transformada a longo prazo para o público alvo.
+
+#### Stakeholders
+
+Todos aqueles que afetam e/ou são afetados pela organização.
+
+### Como Fazer
+
+1. Analisar se a organização tem normativos legais que definem sua competência.
+1. Analisar e entender as competências.
+1. Definir as palavras chave que resumem as competências.
+1. Analisar os valores já definidos pela organização.
+1. Resumir os valores em uma frase ou poucas palavras.
+1. Identificar os stakeholders e, se for o caso, definir qual o principal.
+1. Definir o impacto de longo prazo que se deseja causar no público alvo.
