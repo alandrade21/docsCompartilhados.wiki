@@ -1,3 +1,12 @@
+Índice das informações sobre Angular:
+
+1. [Instalação](#instalação)
+1. [CLI](#cli)
+1. [View Elements](#view-elements)
+1. [Componentes](#componentes)
+1. [Core Directives](#core-directives)
+1. [Pipes](#pipes)
+
 ## Instalação
 
 * Instalar nodeJs
@@ -31,6 +40,7 @@ Veja [página específica](VsCode).
 Digitar `ng` no terminal retorna uma página de ajuda.
 
 * `ng generate component <<nome-componente>>`: cria um novo componente no diretório atual.
+* `ng g directive <<nome-diretiva>>`: cria uma nova diretiva no diretório atual.
 
 ## View Elements
 
@@ -154,7 +164,8 @@ O nome do evento customizado é o mesmo da variável que define o emitter. Para 
 ```html
 <course-card *ngFor="let course of courses; index as i; first; last; even; odd"
     [class.is-first]="first"
-    [curso]="course" [cardIndex]="i + 1"></course-card>
+    [curso]="course" [cardIndex]="i + 1">
+</course-card>
 ```
 
 Courses é uma variável presente no componente ts.
