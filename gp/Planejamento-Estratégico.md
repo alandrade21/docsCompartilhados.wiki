@@ -111,3 +111,55 @@ Todos aqueles que afetam e/ou são afetados pela organização.
 1. Resumir os valores em uma frase ou poucas palavras.
 1. Identificar os stakeholders e, se for o caso, definir qual o principal.
 1. Definir o impacto de longo prazo que se deseja causar no público alvo.
+
+## Elaboração da Visão
+
+A visão apresenta a forma como a empresa deseja ser reconhecida. É uma declaração de futuro próximo (3 a 5 anos). É comum haverem sucessivas visões (criadas em vários planejamentos estratégicos) ao longo dos anos (uma a cada período de 3 a 5 anos).
+
+Composta por:
+
+* Meta ambiciosa.
+* Definição de nicho de atuação.
+* Horizonte temporal.
+
+### Stakeholders
+
+Sentido amplo: Toda pessoa que influencia ou é influenciado pelos objetivos da organização.
+
+Sentido estrito: Pessoas de quem a organização depende para sobreviver.
+
+É possível agrupar os stakeholders dependendo da combinação dos seguintes atributos: Poder sobre a empresa, legitimidade na organização, urgência pelo produto ou serviço da organização.
+
+O negócio da empresa gira em torno de seus stakeholders. Stakeholder é toda pessoa que interage com sua cadeia de valor, para quem a empresa precisa entregar valor.
+
+O mapa de stakeholders identifica todos os stakeholder e seus interesses.
+
+### Diretrizes Estratégicas
+
+São indicadores de rumo a seguir pela instituição, traçadas ouvindo as demandas dos stakeholders. É importante perceber que uma mesma diretriz pode ter significados diversos (e até mesmo opostos) para dois grupos de stakeholders. É importante listar essas ambiguidades (e fazer escolhas em casos de conflito) durante as definições de diretrizes.
+
+As *diretrizes estratégicas*, as *demandas dos stakeholders* e o *mapa de stakeholders* junto com a *missão* são os insumos para se construir a visão.
+
+### Matriz S.W.O.T.
+
+Strengths (pontos fortes), Weakness (pontos fracos), Opportunities (oportunidades), Threats (Ameaças). Ferramenta para fazer um diagnóstico da organização. Compatibiliza o ambiente externo com o interno e apoia a construção da proposta de valor.
+
+Ambiente externo: oportunidades e ameaças. Ambiente interno: Pontos fortes e fracos. Sempre que existir uma ameaça, deve haver uma força para mitigá-la, caso contrário, deve-se transformar uma fraqueza em força. Na ocorrência de oportunidades, deve-se apoiar numa força para aproveitá-la. Não havendo força, deve-se transformar uma fraqueza em força.
+
+![Matriz S.W.O.T.](img/matrizSWOT.png)
+
+Primeiro analisa o ambiente interno (microanálise), depois o externo (macroanálise).
+
+Análise externa de fatores P.E.S.T.A.L.: Fatores Políticos, Econômicos, Sociais, Tecnológicos, Ambientais e Legais.
+
+A figura abaixo mostra uma escala a ser utilizada na construção da matriz SWOT.
+
+![Escala da matriz SWOT](img/escalaSWOT.png)
+
+Matriz SWOT cruzada são 4 estratégias de análise da matriz SWOT:
+
+* Estratégia ofensiva, analisa oportunidades vs. pontos fortes.
+* Estratégia de confronto, analisa ameaças vs. pontos fortes.
+* Estratégia de reforço, analisa oportunidades vs. pontos fracos.
+* Estratégia defensiva, analisa ameaças vs. pontos fracos.
+
