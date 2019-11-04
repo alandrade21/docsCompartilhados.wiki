@@ -39,8 +39,9 @@ Veja [página específica](VsCode).
 
 Digitar `ng` no terminal retorna uma página de ajuda.
 
-* `ng generate component <<nome-componente>>`: cria um novo componente no diretório atual.
-* `ng g directive <<nome-diretiva>>`: cria uma nova diretiva no diretório atual.
+* `ng generate component <<nome-componente>>`: cria um novo componente no diretório atual ou caminho fornecido.
+* `ng g directive <<nome-diretiva>>`: cria uma nova diretiva no diretório atual ou caminho fornecido.
+* `ng g service <<nome-serviço>>`: cria novo serviço no diretório atual ou caminho fornecido.
 
 ## View Elements
 
@@ -328,3 +329,56 @@ Pipes: uppercase, lowercase, titlecase, number (: '3.3-5' -> 3 dígitos inteiros
     {{pair.key + ': ' + pair.value}}
 </div>
 ```
+
+## Services
+
+Um serviço é injetado no construtor de um componente:
+
+```typescript
+constructor(private http: HttpClient){}
+```
+
+### Async Pipe
+
+Serviços como `HttpClient`, geralmente retornam um `Observable`, que necessitam de um `subscribe` para terem seus dados acessados. A maneira mais fácil de fazer esse subscribe é definida abaixo:
+
+```typescript
+courses$: Observable<Course[]>;
+
+...
+
+this.courses$ = this.http.get<Course[]>(...);
+```
+
+Na variável `courses$`, o `$` indica que o conteúdo dessa variável é um observable. No template:
+
+```html
+<course-card *ngFor="let course of (courses$ | async)">
+</course-card>
+```
+
+O pipe `async` faz o subscribe e fornece os valores ao template. Outra opção com `*ngIf`:
+
+```html
+<div *ngIf=courses$ | async as courses>
+    <course-card *ngFor="let course of courses">
+    </course-card>
+</div>
+```
+
+A vantagem do uso de async pipe é que ele faz o unsubscribe do observable quando o componente é destruído, evitando memory leaks.
+
+### Serviços Customizados
+
+A classe de serviço deve ser decorada com `@Injectable`.
+
+```typescript
+@Injectable({
+    providedIn: 'root'
+})
+export class CourseService {
+    ...
+}
+```
+
+Isso significa que será criado um singleton dessa classe e esse singleton estará disponível na raiz do sistema de injeção de dependências. A partir desse momento, essa classe pode ser injetada nos construtores dos componentes.
