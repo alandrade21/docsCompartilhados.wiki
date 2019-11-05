@@ -382,3 +382,16 @@ export class CourseService {
 ```
 
 Isso significa que será criado um singleton dessa classe e esse singleton estará disponível na raiz do sistema de injeção de dependências. A partir desse momento, essa classe pode ser injetada nos construtores dos componentes.
+
+Se o `providedIn` não for informado, é necessário fornecer um `provider` ao componente que necessita ter o serviço injetado. Isso é feito no decorator `@Component`. Qdo um provider é fornecido a um componente, é criada uma instância da classe de serviço para cada instância do componente. Essa instância da classe de serviço está disponível para toda sub-árvore de componentes a partir do componente que recebeu o provider.
+
+```typescript
+@Component({
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls:['./app.component.css'],
+    providers: [
+        CourseService
+    ]
+})
+```
