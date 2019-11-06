@@ -163,3 +163,34 @@ Matriz SWOT cruzada são 4 estratégias de análise da matriz SWOT:
 * Estratégia de reforço, analisa oportunidades vs. pontos fracos.
 * Estratégia defensiva, analisa ameaças vs. pontos fracos.
 
+## Definindo a Estratégia
+
+O planejamento traça objetivos e metas com base na visão. A estratégia é a empresa buscando atingir esses objetivos e metas.
+
+Planejar a estratégia é composto por:
+
+* **Temas estratégicos**: Áreas temáticas escolhidas com base na visão (ex: tempestividade, eficiência, eficácia, custos, cultura organizacional, transparência, educação, efetividade).
+* **Objetivos estratégicos**: Para cada tema, define entregáveis a serem produzidos. Produtos objetivos a serem construídos. Resultados esperados que refletem a modificação (melhoria) da situação atual.
+* Indicadores
+* Metas
+* Iniciativas estratégicas
+
+### Proposta de valor
+
+Comunica aos clientes os benefícios de adquirir um produto ou serviço seu ao invés de um do concorrente. Descreve as razões de porque o cliente prefere os seus produtos e serviços. É o seu diferencial no mercado.
+
+A proposta de valor faz a transição dos objetivos estratégicos para a visão.
+
+Chaves para elaborar:
+
+* **Ressonância**: Os stakeholdders devem pensar: Eu quero, eu preciso. A proposta de valor deve façar às necessidades dos stakeholders.
+* **Diferencial**: Deve informar porque sua proposta de valor é melhor que a de seus concorrentes.
+* **Evidências**: Os stakeholders tem que acreditar que você consegue entregar o que promete.
+
+Atributos comuns a toda proposta de valor:
+
+* Produtos e serviços: Proposta de excelência operacional.
+* Imagem: Proposta de inovação.
+* Relacionamento: Proposta de atendimento e solução das solicitações dos clientes.
+
+A proposta de valor traduz a visão em termos mais específicos e mensuráveis, descrevendo como a empresa irá atender a seus stakeholders no tocante aos resultados esperados.

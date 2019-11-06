@@ -42,6 +42,7 @@ Digitar `ng` no terminal retorna uma página de ajuda.
 * `ng generate component <<nome-componente>>`: cria um novo componente no diretório atual ou caminho fornecido.
 * `ng g directive <<nome-diretiva>>`: cria uma nova diretiva no diretório atual ou caminho fornecido.
 * `ng g service <<nome-serviço>>`: cria novo serviço no diretório atual ou caminho fornecido.
+* `ng g module <<nome-modulo>>`: cria novo módulo no diretório atual ou caminho fornecido.
 
 ## View Elements
 
@@ -360,7 +361,7 @@ Na variável `courses$`, o `$` indica que o conteúdo dessa variável é um obse
 O pipe `async` faz o subscribe e fornece os valores ao template. Outra opção com `*ngIf`:
 
 ```html
-<div *ngIf=courses$ | async as courses>
+<div *ngIf="(courses$ | async) as courses">
     <course-card *ngFor="let course of courses">
     </course-card>
 </div>
