@@ -396,3 +396,57 @@ Se o `providedIn` não for informado, é necessário fornecer um `provider` ao c
     ]
 })
 ```
+
+## Módulos
+
+Unidade organizacional que agrupa componentes, diretivas, pipes e serviços.
+
+Um módulo pode ser pulicado independente de uma aplicação.
+
+```typescript
+@NgModule({
+  declarations: [
+    AppComponent,
+    CourseCardComponent,
+    CourseImageComponent,
+    HighlightedDirective,
+    NgxUnlessDirective
+  ],
+  imports: [
+    BrowserModule,
+    BrowserAnimationsModule,
+    HttpClientModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```
+
+A seção `declarations` contém tudo o que foi construído dentro do módulo.
+
+`imports` lista os módulos externos dos quais o código do módulo atual depende.
+
+`bootstrap` identifica o componente que contém o seletor raiz a ser colocado no html, a partir do qual toda a árvore de componentes será montada.
+
+```typescript
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent implements OnInit {
+
+    ...
+}
+```
+
+```html
+<body>
+    <app-root></app-root>
+</body>
+```
+
+Se o index.html possuir mais de um seletor, então a seção `bootstrap` terá mais de um elemento.
+
+Ao criar um módulo, é necessário dizer quais as partes desse módulo são visíveis fora dele. Para isso, é preciso colocar a propriedade `exports: []` na `@NgModule` com os elementos da `declarations: []` que são públicos.
