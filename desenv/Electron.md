@@ -1,3 +1,35 @@
+Documento com registros úteis para desenvolvimento na plataforma electron.
+
+1. [Pós Instalação](#pós-instalação)
+1. [Electron com Angular](#electron-com-angular)
+1. [Comandos para Compilar e Rodar](#comandos-para-compilar-e-rodar)
+1. [Problemas](#problemas)
+1. [Package.json](#packagejson)
+1. [Processos](#processos)
+1. [BrowserWindow](#browserwindow)
+1. [IPC](#ipc)
+   1. [Comunicação do Renderer para o Main](#comunicação-do-renderer-para-o-main)
+   1. [Comunicação do Main para o Renderer](#comunicação-do-main-para-o-renderer)
+1. [Unsafe Content](#unsafe-content)
+1. [Dialogs](#dialogs)
+   1. [Criação:](#criação)
+   1. [Pegar referência da janela no renderer](#pegar-referência-da-janela-no-renderer)
+   1. [Message Dialogs](#message-dialogs)
+   1. [Open File Dialog](#open-file-dialog)
+   1. [Save File Dialog](#save-file-dialog)
+1. [Menu](#menu)
+   1. [Normal](#normal)
+   1. [Separator](#separator)
+   1. [Submenu](#submenu)
+   1. [Check](#check)
+   1. [Radio](#radio)
+   1. [Accelerators](#accelerators)
+   1. [Criação e uso](#criação-e-uso)
+   1. [Menu de contexto](#menu-de-contexto)
+1. [Dicas de Estilização](#dicas-de-estilização)
+1. [Shell](#shell)
+1. [i18n](#i18n)
+
 ## Pós Instalação
 
 A partir do electron 5, após rodar o `npm install`, vai em `node_modules/electron/dist` e localiza o arquivo `chrome-sandbox`. Roda os seguintes comandos:
@@ -13,7 +45,7 @@ Sem isso o electron não roda. Se rodar sem isso, vai dar o seguinte erro:
 [18371:0715/222931.349917:FATAL:setuid_sandbox_host.cc(157)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that /home/andre/Desenv/templates/angular-electron-sqlite-alandrade21/node_modules/electron/dist/chrome-sandbox is owned by root and has mode 4755.
 ```
 
-## Electron com angular
+## Electron com Angular
 
 No index html coloca `./` como base href, ao invés de `/`.
 
@@ -32,7 +64,7 @@ const mainWindow = new BrowserWindow({});
 
 Para mais detalhes, veja o meu projeto [angular-electron-boilerplate](https://github.com/alandrade21/angular-electron-boilerplate).
 
-## Comandos para compilar e rodar
+## Comandos para Compilar e Rodar
 
 No arquivo `package.json`:
 
@@ -380,3 +412,11 @@ const result = electron.shell.moveItemToTrash('');
 ```
 
 Recebe o path para o arquivo.
+
+## i18n
+
+A implementação de internationalization é feita com as libs `i18next` e `i18next-node-fs-backend`, que devem ser instaladas com a opção -S.
+
+```bash
+npm install --save i18next i18next-node-fs-backend
+```
