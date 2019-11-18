@@ -63,5 +63,5 @@ Configure o arquivo `/etc/samba/smb.conf`. Exemplo abaixo:
 ```
 
 ```bash
-sudo /etc/init.d/samba restart
+sudo sudo service smbd restart
 ```
