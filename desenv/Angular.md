@@ -7,6 +7,8 @@
 1. [Core Directives](#core-directives)
 1. [Pipes](#pipes)
 
+# Core
+
 ## Instalação
 
 * Instalar nodeJs
@@ -450,3 +452,40 @@ export class AppComponent implements OnInit {
 Se o index.html possuir mais de um seletor, então a seção `bootstrap` terá mais de um elemento.
 
 Ao criar um módulo, é necessário dizer quais as partes desse módulo são visíveis fora dele. Para isso, é preciso colocar a propriedade `exports: []` na `@NgModule` com os elementos da `declarations: []` que são públicos.
+
+# Router
+
+## Setup Inicial
+
+No `index.html` coloca a tag `<case href="/">`. Essa tag aponta para o ponto de entrada da aplicação.
+
+Vai no `AppModule` (root module), e importa o router:
+
+```typescript
+@NgModule({
+  declarations: [
+    App,
+    LessonsList,
+    CoursesList
+  ],
+  imports: [
+    BrowserModule,
+    RouterModule.forRoot(routeConfig)
+  ],
+  bootstrap: [App]
+})
+export class AppModule { }
+```
+
+Vai no html do componente raiz (App) e coloca `<router-outlet></router-outlet>` na posição da página onde os outlets das rotas devem ser injetados. Outlets são as seções que serão injetadas na página quando a rota mudar.
+
+No arquivo `router-config.ts` é definido um array de rotas. Cada rota é um objeto contendo um path e um componente a ser inserido para aquela rota.
+
+```typescript
+export const routeConfig = [
+    {
+        path: 'home',
+        component: Home
+    }
+]
+```

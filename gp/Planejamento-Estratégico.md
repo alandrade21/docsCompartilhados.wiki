@@ -183,7 +183,7 @@ A proposta de valor faz a transição dos objetivos estratégicos para a visão.
 
 Chaves para elaborar:
 
-* **Ressonância**: Os stakeholdders devem pensar: Eu quero, eu preciso. A proposta de valor deve façar às necessidades dos stakeholders.
+* **Ressonância**: Os stakeholders devem pensar: Eu quero, eu preciso. A proposta de valor deve focar às necessidades dos stakeholders.
 * **Diferencial**: Deve informar porque sua proposta de valor é melhor que a de seus concorrentes.
 * **Evidências**: Os stakeholders tem que acreditar que você consegue entregar o que promete.
 
