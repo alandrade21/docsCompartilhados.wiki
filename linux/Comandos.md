@@ -24,6 +24,12 @@ Inserir chave de um ppa no repositório APT (trocar o último elemento do comand
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886
 ```
 
+## Inserir chave de repositório
+
+```bash
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys <<chave>>
+```
+
 ## Listar todos os dispositivos montados
 
 ```bash
