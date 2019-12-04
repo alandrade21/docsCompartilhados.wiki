@@ -17,6 +17,10 @@
 * rxjs-snippets.
 * TSLint.
 * vscode-icons
+* Visual Studio Intellicode
+* Prettier
+* Path Intellisense
+* Debugger for Chrome
 
 ## Configuração Markdownlint
 
