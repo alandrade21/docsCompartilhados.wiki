@@ -28,7 +28,6 @@ Documento com registros úteis para desenvolvimento na plataforma electron.
    1. [Menu de contexto](#menu-de-contexto)
 1. [Dicas de Estilização](#dicas-de-estilização)
 1. [Shell](#shell)
-1. [i18n](#i18n)
 
 ## Pós Instalação
 
@@ -412,11 +411,3 @@ const result = electron.shell.moveItemToTrash('');
 ```
 
 Recebe o path para o arquivo.
-
-## i18n
-
-A implementação de internationalization é feita com as libs `i18next` e `i18next-node-fs-backend`, que devem ser instaladas com a opção -S.
-
-```bash
-npm install --save i18next i18next-node-fs-backend
-```
