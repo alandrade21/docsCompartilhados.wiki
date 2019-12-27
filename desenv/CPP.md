@@ -98,8 +98,8 @@ Cria o arquivo `launch.json` em `.vscode`.
       "name": "(gdb) Launch",
       "type": "cppdbg",
       "request": "launch",
-      "preLaunchTask": "build",                       --> Isso faz recompilar. É a task criada acima
-      "program": "${workspaceFolder}/hello",          --> Configura isso.
+      "preLaunchTask": "build",    --> Isso faz recompilar. É a task criada acima
+      "program": "${workspaceFolder}/hello",    --> Configura isso.
       "args": [],
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
@@ -119,3 +119,17 @@ Cria o arquivo `launch.json` em `.vscode`.
 ```
 
 O debug roda num terminal em separado.
+
+## Main Function
+
+O método `int main()` é o ponto de entrada do programa. Se ele não retornar nada, o valor 0 é automaticamente retornado.
+
+Para passar parâmetros via linha de comando, o método main foca assim: `int main(int argc, char *argv[])`.
+
+`argc` é a quantidade de parâmetros passados, uma vez que será necessário acessar memória via o array de ponteiros para strings `argv`.
+
+## Includes
+
+Um include com `<>`, por exemplo `#include <iostrem>`, indica que o arquivo inserido deve ser buscado no diretório padrão do sistema em os arquivos de cabeçalho são armazenados. Tb é possível fornecer um caminho relativo para o cabeçalho importado, nesse caso, ao incés de `<>` usa-se `""`.
+
+Cabeçalhos do C++ geralmente não tem a extensão `.h`, como os do C.
