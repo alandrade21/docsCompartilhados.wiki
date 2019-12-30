@@ -120,6 +120,14 @@ Cria o arquivo `launch.json` em `.vscode`.
 
 O debug roda num terminal em separado.
 
+### Easy C++ Project Extension
+
+Instala a extensão `easy c++ projects`. Essa extensão cria um novo projeto com uma estrutura de pastas padrão e um arquivo make.
+
+Para criar um novo projeto, crie a pasta no disco e abra-a na IDE. Aperte `F1` para abrir o prompt de comando da IDE e digite easy. Localize a opção `Create new C++ project`. Ele vai perguntar qual compilador utilizar e qual pasta utilizar.
+
+Para rodar o projeto, utilize a opção `Build & Run` na barra de status.
+
 ## Main Function
 
 O método `int main()` é o ponto de entrada do programa. Se ele não retornar nada, o valor 0 é automaticamente retornado.
