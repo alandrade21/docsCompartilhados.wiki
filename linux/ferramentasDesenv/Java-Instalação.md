@@ -27,6 +27,12 @@ exit
 
 Para verificar o conteúdo da variável de ambiente `JAVA_HOME`, use o comando `echo $JAVA_HOME`.
 
+## Outras Libs
+
+```bash
+sudo apt-get install libcanberra-gtk-module
+```
+
 ## Instalando Java Oracle
 
 **Este processo de instalação está deprecado por restrições de licença da Oracle.**
