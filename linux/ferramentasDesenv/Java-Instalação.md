@@ -1,11 +1,11 @@
 ## Instalando Open JDK
 
-Se o Java da Oracle estiver instalado, é necessário desinstalá-lo primeiro. Caso ele tenha sido instalado pelo pacote `oracle-java8-installer` ou similares, o processo de sinstalação está documentado nesta página, na seção [Desinstalando o Pacote oracle-java8-installer](#desinstalando-o-pacote-oracle-java8-installer).
+Se o Java da Oracle estiver instalado, é necessário desinstalá-lo primeiro. Caso ele tenha sido instalado pelo pacote `oracle-java8-installer` ou similares, o processo de instalação está documentado nesta página, na seção [Desinstalando o Pacote oracle-java8-installer](#desinstalando-o-pacote-oracle-java8-installer).
 
-Para instalar o open jdk 8:
+Para instalar o open jdk 11:
 
 ```bash
-sudo apt install openjdk-8-jdk
+sudo apt install openjdk-11-jdk
 ```
 
 Para trocar a versão default do java:
@@ -32,6 +32,30 @@ Para verificar o conteúdo da variável de ambiente `JAVA_HOME`, use o comando `
 ```bash
 sudo apt-get install libcanberra-gtk-module
 ```
+
+## Instalando versões antigas da OpenJDK
+
+Adicione o repositório da AdoptOpenJDK:
+
+```bash
+wget -qO - https://adoptopenjdk.jfrog.io/adoptopenjdk/api/gpg/key/public | sudo apt-key add -
+sudo add-apt-repository --yes https://adoptopenjdk.jfrog.io/adoptopenjdk/deb/
+```
+
+Instale a versão desejada:
+
+```bash
+sudo apt update
+sudo apt install adoptopenjdk-8-hotspot
+```
+
+Para trocar a versão default do java:
+
+```bash
+sudo update-alternatives –config java
+```
+
+Esse comando vai listar todas as versões instaladas para você escolher qual usar.
 
 ## Instalando Java Oracle
 
@@ -91,7 +115,7 @@ Verifique a versão instalada:
 sudo dpkg --list | grep -i jdk
 ```
 
-Desisntale:
+Desinstale:
 
 ```bash
 sudo apt purge oracle-java8-installer
