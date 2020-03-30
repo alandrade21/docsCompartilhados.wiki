@@ -6,34 +6,54 @@ sudo dpkg --add-architecture i386
 
 ## Ferramentas
 
+### Uso corrente
+
 * gnome-system-tools: Ferramentas de administração do gnome.
 * dirmngr: Requisito para outros pacotes funcionarem.
 * rar
 * net-tools: Ferramentas de rede.
-* acetoneiso: Gravador de iso's.
 * gparted: Particionamento de disco.
 * gnome-disk-utility
-* TestDisk: Recuperar partições.
-* PhotoRec: Recuperar arquivos apagados.
 * deepin-screenshot: Captura de tela.
-* shutter: Captura de tela.
 * nautilus-dropbox: Dropbox integrado no nautilus.
 * menulibre: Editor de menus.
-* uget: Gerenciador de downloads.
 * filezilla: Ftp client.
-* bum: Bootup manager.
 * nixnote2: Cliente evernote.
-* wps-office: Pacote office free.
 * kpat: Jogos de cartas.
 
+```bash
+sudo apt install gnome-system-tools dirmngr rar net-tools gparted gnome-disk-utility deepin-screenshot nautilus-dropbox menulibre filezilla nixnote2 kpat
+```
+
+### Game Engine
+
+* Unity 3D: Paga, tem para linux.
+* Godot
+
 ### Outros
+
+* shutter: Captura de tela. (Foi removido do debian por não atualizar a versão do pyton).
+* acetoneiso: Gravador de iso's.
+* wps-office: Pacote office free.
+* bum: Bootup manager.
+* uget: Gerenciador de downloads.
+* TestDisk: Recuperar partições.
+* PhotoRec: Recuperar arquivos apagados.
+* MUMBLE: Voice chat (Team speak)
+* keybase: Messager
+* Xournal: Notas manuais, rascunho.
+
+### Arte, Modelage, etc.
 
 * CINELERRA: Edição de vídeo (adobe premiere)
 * Audacity: Editor de áudio.
 * Inkscape: Opção ao adobe ilustrator.
 * Freecad: Programa de cad.
 * BLENDER: Modelagem 3D.
-* MUMBLE: Voice chat (Team speak)
+* Krita: painting program. (photoshop)
+* Scribus: page layout program (pagemaker)
+* ImageMagic: command line tool para manipulação de imagens.
+* Shotwell: photo manager.
 
 ### Barra de busca do synaptics
 
