@@ -15,6 +15,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [Gnome Extensions](Gnome-Extensions)
    1. [Impressoras](Impressoras)
    1. [Instalação de Pacotes do Unstable](Instalação-de-Pacotes-do-Unstable)
+   1. [LaTex](LaTex)
    1. [Linode](Linode)
    1. [Menus](Menus)
    1. [Multimídia](Multimídia)
