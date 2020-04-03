@@ -6,6 +6,12 @@ Para lembrar as credenciais digitadas durante um tempo
 git config --global credential.helper cache
 ```
 
+Para determinar o tempo de cache para 8 horas:
+
+```bash
+git config --global credential.helper 'cache --timeout=28800'
+```
+
 Lista as mudanças feitas na pasta de trabalho
 
 ```bash
