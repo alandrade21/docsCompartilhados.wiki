@@ -141,3 +141,23 @@ Para passar parâmetros via linha de comando, o método main foca assim: `int ma
 Um include com `<>`, por exemplo `#include <iostrem>`, indica que o arquivo inserido deve ser buscado no diretório padrão do sistema em os arquivos de cabeçalho são armazenados. Tb é possível fornecer um caminho relativo para o cabeçalho importado, nesse caso, ao incés de `<>` usa-se `""`.
 
 Cabeçalhos do C++ geralmente não tem a extensão `.h`, como os do C.
+
+## Libs Interessantes
+
+### Tipos
+
+coloca `unsigned` na frente do tipo para não permitir valores negativos:
+
+```cpp
+unsigned int idade;
+```
+
+### limits
+
+Tem constantes referentes aos valores máximos e mínimos de cada tipo.
+
+operador sizeof diz o tamanho em bytes de um tipo:
+
+```cpp
+cout << "Size of int: " << sizeof(int) << endl;
+```
