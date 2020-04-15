@@ -152,6 +152,27 @@ coloca `unsigned` na frente do tipo para não permitir valores negativos:
 unsigned int idade;
 ```
 
+Arrays basta serem declarados. Não é necessário criar como em java.
+
+```cpp
+int values[3]; // Cria um array de 3 posições.
+values[0] = 88;
+```
+
+As posições dos arrays não são inicializadas. Após a criação elas contém lixo. A linha abaixo cria e inicializa um array:
+
+```cpp
+int values[3] = {88, 123, 7};
+```
+
+Para inicializar com o valor default do tipo:
+
+```cpp
+int values[3] = {};
+```
+
+C++ não tem um array index out of bounds. Se vc acessar uma posição além do final do array, ele vai permitir o acesso a uma posição de memória que contém lixo.
+
 ### limits
 
 Tem constantes referentes aos valores máximos e mínimos de cada tipo.
