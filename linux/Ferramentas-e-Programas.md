@@ -46,6 +46,7 @@ sudo apt install gnome-system-tools dirmngr rar net-tools gparted gnome-disk-uti
 ### Arte, Modelage, etc.
 
 * CINELERRA: Edição de vídeo (adobe premiere)
+* shotcut: Edição de vídeo. Mais simples que o cine.
 * Audacity: Editor de áudio.
 * Inkscape: Opção ao adobe ilustrator.
 * Freecad: Programa de cad.
