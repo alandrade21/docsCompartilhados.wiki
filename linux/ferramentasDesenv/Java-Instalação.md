@@ -59,7 +59,39 @@ Esse comando vai listar todas as versões instaladas para você escolher qual us
 
 ## Instalando Java Oracle
 
-**Este processo de instalação está deprecado por restrições de licença da Oracle.**
+Baixe o JDK na (página da Oracle)[https://www.oracle.com/java/technologies/javase-downloads.html]. Será necessário ter uma conta. Nas versões mais novas, já há um instalador .deb.
+
+### Instalando via arquivo compactado
+
+Descompacte o arquivo com o comando:
+
+```bash
+sudo tar -zxvf jdk-8u251-linux-x64.tar.gz -C /usr/lib/jvm/
+```
+
+Faça um update alternatives:
+
+```bash
+sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk1.8.0_251/bin/java 3
+```
+
+Escolha a verão default do operacional:
+
+```bash
+sudo update-alternatives --config java
+```
+
+Verifique a versão do java:
+
+```bash
+java -version
+```
+
+### Instalando via .deb
+
+### Métodos antigos
+
+**Este processo de instalação está depreciado por restrições de licença da Oracle.**
 
 Para a instalação do Java Oracle, devemos remover o OpenJDK.
 
