@@ -20,6 +20,7 @@ sudo dpkg --add-architecture i386
 * filezilla: Ftp client.
 * nixnote2: Cliente evernote.
 * kpat: Jogos de cartas.
+* heimer: mapa mental (sudo snap install heimer)
 
 ```bash
 sudo apt install gnome-system-tools dirmngr rar net-tools gparted gnome-disk-utility deepin-screenshot nautilus-dropbox menulibre filezilla nixnote2 kpat
@@ -109,6 +110,12 @@ Para usar:
 sudo apt install snapd
 ```
 
+Pesquisar pacote
+
+```bash
+snap search <search string>
+```
+
 Inslatar pacotes snap com:
 
 ```bash
@@ -119,6 +126,24 @@ Rodar programa instalado com:
 
 ```bash
 snap run <pacote>
+```
+
+Listar pacotes instalados
+
+```bash
+snap list
+```
+
+Listar pacotes com atualização
+
+```bash
+snap refresh --list
+```
+
+Remover pacote
+
+```bash
+snap remove <pacote>
 ```
 
 ## Ferramentas de Desenv
