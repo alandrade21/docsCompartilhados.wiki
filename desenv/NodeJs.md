@@ -13,6 +13,109 @@ node -v
 npm -v
 ```
 
+### Várias versões de Node na máquina
+
+Informações retiradas [dessa](https://www.treinaweb.com.br/blog/instalando-e-gerenciando-varias-versoes-do-node-js-com-nvm/) página.
+
+Vamos utilizar o **NVM**.
+
+Veja qual a versão mais recente no repositório [github](https://github.com/nvm-sh/nvm) da ferramenta. Para instalar:
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash
+```
+
+Esse comando baixa o script de instalação e instala o NVM em `~/.nvm/`. As versões diferentes do node serão instaladas nesse diretório tb.
+
+Essa instalação acrescenta as linhas abaixo no arquivo `~/.bashrc`:
+
+```bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+```
+
+Logo após a instalação, pode ser necessário abrir um novo terminal para o NVM ser reconhecido.
+
+Comandos NVM:
+
+* Listar versões instaladas:
+
+```bash
+nvm ls
+```
+
+* Listar versões disponíveis para instalação
+
+```bash
+nvm ls-remote
+```
+
+* Instalar uma versão
+
+```bash
+nvm install vX.X.X
+```
+
+* Instalar a versão mais recente
+
+```bash
+nvm install node
+```
+
+* Desinstalar uma versão
+
+```bash
+nvm uninstall vX.X.X
+```
+
+* Usar uma versão
+
+```bash
+nvm use vX.X.X
+```
+
+* Usar a versão mais recente
+
+```bash
+nvm use node
+```
+
+* Definir nome para uma versão
+
+```bash
+nvm alias meunome vX.X.X
+nvm use meunome
+```
+
+* Remover um nome de versão
+
+```bash
+nvm unalias meunome
+```
+
+* Definir uma versão padrão
+
+```bash
+nvm alias default vX.X.X
+```
+
+* Definir a versão mais nova versão padrão
+
+```bash
+nvm alias default node
+```
+
+* Saber a versão atual
+
+```bash
+nvm current
+```
+
+* Definir versão por projeto
+
+Crie um arquivo `.nvmrc` na raiz do projeto e coloque dentro dele a versão do node. Ex: `v12.4.0`. Com isso, ao abrir o terminal dentro dessa pasta, o NVM vai utilizar a versão indicada.
+
 ## Configurar npm
 
 Roda os comandos abaixo depois de instalar o npm.
