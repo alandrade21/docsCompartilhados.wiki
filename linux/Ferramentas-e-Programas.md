@@ -52,10 +52,11 @@ sudo apt install gnome-system-tools dirmngr rar net-tools gparted gnome-disk-uti
 * Inkscape: Opção ao adobe ilustrator.
 * Freecad: Programa de cad.
 * BLENDER: Modelagem 3D.
-* Krita: painting program. (photoshop)
+* [Krita](https://krita.org/en/): painting program. (photoshop, ilustrator)
 * Scribus: page layout program (pagemaker)
 * ImageMagic: command line tool para manipulação de imagens.
 * Shotwell: photo manager.
+* [RawTherapee](https://rawtherapee.com/): Photo editor para iniciantes. Open source.
 
 ### Barra de busca do synaptics
 
