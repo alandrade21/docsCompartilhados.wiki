@@ -1,6 +1,10 @@
+1 - [Instalando Open JDK](#instalando-open-jdk)
+  1 - [Instalando versões antigas da OpenJDK](#instalando-versões-antigas-da-openjdk)
+1 - [Instalando Java Oracle](#instalando-java-oracle)
+
 ## Instalando Open JDK
 
-Se o Java da Oracle estiver instalado, é necessário desinstalá-lo primeiro. Caso ele tenha sido instalado pelo pacote `oracle-java8-installer` ou similares, o processo de instalação está documentado nesta página, na seção [Desinstalando o Pacote oracle-java8-installer](#desinstalando-o-pacote-oracle-java8-installer).
+Se o Java da Oracle estiver instalado, é necessário desinstalá-lo primeiro. Caso ele tenha sido instalado pelo pacote `oracle-java8-installer` (não existe mais) ou similares, o processo de instalação está documentado nesta página, na seção [Desinstalando o Pacote oracle-java8-installer](#desinstalando-o-pacote-oracle-java8-installer).
 
 Para instalar o open jdk 11:
 
@@ -27,13 +31,13 @@ exit
 
 Para verificar o conteúdo da variável de ambiente `JAVA_HOME`, use o comando `echo $JAVA_HOME`.
 
-## Outras Libs
+### Outras Libs
 
 ```bash
 sudo apt-get install libcanberra-gtk-module
 ```
 
-## Instalando versões antigas da OpenJDK
+### Instalando versões antigas da OpenJDK
 
 Adicione o repositório da AdoptOpenJDK:
 
@@ -59,7 +63,7 @@ Esse comando vai listar todas as versões instaladas para você escolher qual us
 
 ## Instalando Java Oracle
 
-Baixe o JDK na (página da Oracle)[https://www.oracle.com/java/technologies/javase-downloads.html]. Será necessário ter uma conta. Nas versões mais novas, já há um instalador .deb.
+Baixe o JDK na (página da Oracle)[https://www.oracle.com/java/technologies/javase-downloads.html]. Será necessário ter uma conta. Nas versões mais novas, já há um instalador `.deb`. Versões muito antigas (7 para trás) precisam ser baixadas da seção `java archives`.
 
 ### Instalando via arquivo compactado
 
@@ -139,7 +143,7 @@ java -version
 javac -version
 ```
 
-### Desinstalando o Pacote oracle-java8-installer
+#### Desinstalando o Pacote oracle-java8-installer
 
 Verifique a versão instalada:
 
