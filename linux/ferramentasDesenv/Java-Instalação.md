@@ -1,8 +1,8 @@
 ## Índice
 
-1 - [Instalando Open JDK](#instalando-open-jdk)
-  1 - [Instalando versões antigas da OpenJDK](#instalando-versões-antigas-da-openjdk)
-1 - [Instalando Java Oracle](#instalando-java-oracle)
+1. [Instalando Open JDK](#instalando-open-jdk)
+   1. [Instalando versões antigas da OpenJDK](#instalando-versões-antigas-da-openjdk)
+1. [Instalando Java Oracle](#instalando-java-oracle)
 
 ## Instalando Open JDK
 
