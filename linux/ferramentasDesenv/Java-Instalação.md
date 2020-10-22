@@ -26,10 +26,12 @@ Para configurar a variável de ambiente `JAVA_HOME` é necessário alterar o arq
 
 ```bash
 sudo su
-echo "JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64/" >> /etc/environment
+echo "JAVA_HOME=JAVA_HOME=$(readlink -f /usr/bin/java | sed "s:bin/java::")" >> /etc/environment
 source /etc/environment
 exit
 ```
+
+O código acima configura a variável com base no link simbólico utilizado pelo sistema de alternativas.
 
 Para verificar o conteúdo da variável de ambiente `JAVA_HOME`, use o comando `echo $JAVA_HOME`.
 
