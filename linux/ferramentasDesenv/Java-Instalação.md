@@ -17,7 +17,7 @@ sudo apt install openjdk-11-jdk
 Para trocar a versão default do java:
 
 ```bash
-sudo update-alternatives –config java
+sudo update-alternatives --config java
 ```
 
 Esse comando vai listar todas as versões instaladas para você escolher qual usar.
