@@ -39,7 +39,7 @@ Outras taxas são a taxa de custódia de 0,25% a.a. para estoque acima de R$10.0
 
 ## Riscos
 
-De Mercado: Fatores de mercado que causam variação no proço do título (afeta muito ações).
+De Mercado: Fatores de mercado que causam variação no preço do título (afeta muito ações).
 
 De Liquidez: São causados pela carência do título (período no qual o título não pode ser quitado e transformado em liquidez).
 
@@ -107,3 +107,45 @@ Aumentam o rating da empresa, e por isso oferecem taxas menores.
 * Estrutura de Subordinação: Divisão das cotas entre sênior e subordinada. As cotas sênior tem preferência no pagamento em caso de default. Uma % do investimento é em cota subordinada.
 * Sobrecolaterização: Ocorre qdo a empresa capta mais do que empresta. Então ela tem caixa pra arcar com a dívida.
 * Seguro de Performance: Caso a construtura não consiga entregar o imóvel, há um seguro para que uma nova construtura seja contratada.
+
+## Objetivos de Investimento
+
+* Objetivos Financeiros:
+  * Aumento de patrimônio.
+  * Geração de renda.
+
+Se o objetivo é **aumentar patrimônio**, escolhe títulos que não pagam cupons. Assim o imposto é cobrado uma única vez no resgate.
+
+Se o objetivo é **gerar renda**, escolhe títulos que pagam cupons mensais, gerando fluxo de caixa.
+
+* Objetivos de Rentabilidade:
+  * Expectativa de alta de juros.
+  * Expectativa de queda de juros.
+  * Expectativa de aumento da inflação.
+  * Expectativa indefinida.
+
+Se a expectativa é de **alta de juros**, priorizar títulos vinculados à SELIC e CDI.O risco está na taca não subir ou cair, diminuindo a restabilidade, mas não há risco de deságio.
+
+Se a expectativa é de **queda de juros**, priorizar os préfixados (travando o rendimento). Não perde rendimento se os juros caíres, mas também não ganha se os juros aumentarem. O risco está na venda antecipada. Vender num período de juros subindo haverá deságio (risco de mercado). Vender num período de juros caindo pode gerar lucro extra.
+
+Se a expectativa é de **aumento da inflação**, priorizar títulos indexados à inflação. Pode haver risco de mercado em caso de venda antecipada (ver o parágrafo anterior). Quanto maior o prazo do título, maior o risco. Como esses títulos costumam ter prazos muito longos, podem gerar grandes perdas ou lucros excepcionais em venda antecipada.
+
+Se a expectativa for **indefinida**, montar uma carteira equilibrada, dando prioridade para outros tipos de objetivos.
+
+* Objetivos de Prazo:
+  * Ladder (escada).
+  * Bullet (bala).
+  * Barbell (halter).
+
+Na **ladder**, adquire títulos com durações diferentes, pra criar um fluxo de caixa regular com os vencimentos dos títulos. Tem flexibilidade para explorar cenários econômicos reinvestindo o dinheiro dos títulos que vão vencendo. Ou simplesmente para gerar fluxo de caixa. Ex.: usar o IPCA+, onde os vencimentos se renovam no longo prazo. No médio prazo usa os títulos privados.
+
+Na **bullet**, adquire títulos com o mesmo vencimento ao longo do tempo para receber o valor de todos de uma única vez.Para quem já tem um objetivo claro, como comprar um bem em uma data específica.
+
+Na **barbell**, divide o patrimônio em dois blocos. Um bloco com títulos de curto prazo para formar reserva de liquidez. Outro é investido em títulos de longo prazo. Ex.: 30% em Tesouro Selic (liquidez sem risco - tira imprevistos daqui sem risco de deságio) e 70% em Tesouro IPCA+ Principal de longo prazo (boa remuneração e protege o dinheiro contra a inflação). Essa é uma estratégia que concentra os rendimentos nos extremos, ignorando o médio prazo.
+
+* Objetivos de Proteção:
+  * 20% em ações
+  * 20% títulos privados
+  * 20% fundos
+  * 40% títulos públicos
+  
