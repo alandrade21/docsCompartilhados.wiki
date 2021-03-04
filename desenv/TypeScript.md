@@ -21,7 +21,7 @@ tsc -init
 ligar a compilação automática
 
 ```bash
-$ tsc -w
+tsc -w
 ```
 
 ### Instalando o ts local no projeto

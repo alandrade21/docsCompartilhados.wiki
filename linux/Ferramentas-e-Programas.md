@@ -44,7 +44,7 @@ sudo apt install gnome-system-tools dirmngr rar net-tools gparted gnome-disk-uti
 * keybase: Messager
 * Xournal: Notas manuais, rascunho.
 
-### Arte, Modelage, etc.
+### Arte, Modelagem, etc.
 
 * CINELERRA: Edição de vídeo (adobe premiere)
 * shotcut: Edição de vídeo. Mais simples que o cine.
@@ -94,6 +94,33 @@ Para instalar as fontes para o WPS office:
 * `git clone https://github.com/iamdh4/ttf-wps-fonts.git`
 * Rode o script `install.sh` como sudo.
 * Apague o diretório criado peo clone.
+
+### Spotify
+
+* Instale os seguintes pacotes essenciais:
+
+```bash
+sudo apt install curl wget apt-transport-https dirmngr gdebi
+```
+
+* Adicione o repositório do programa em `/etc/apt/sources.list`:
+
+```bash
+deb http://repository.spotify.com stable non-free
+```
+
+* Ative a chave pública do repositório:
+
+```bash
+curl -sS https://download.spotify.com/debian/pubkey_0D811D58.gpg | sudo apt-key add -
+```
+
+* Instale o Spotify:
+
+```bash
+sudo apt update
+sudo apt install spotify-client
+```
 
 ### AppImage
 
