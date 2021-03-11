@@ -1,3 +1,16 @@
+Nesta página:
+
+1. [Instalar nodeJs](#instalar-nodejs)
+1. [Várias versões de Node na máquina](#várias-versões-de-node-na-máquina)
+1. [Definir a versão do node por projeto](#definir-a-versão-do-node-por-projeto)
+1. [Configurar npm](#configurar-npm)
+1. [Instalar Dependência](#instalar-dependência)
+1. [Criação de componentes em TS](#criação-de-componentes-em-ts)
+   1. [Compartilhando o código do componente em desenv](#compartilhando-o-código-do-componente-em-desenv)
+   1. [Publicar um pacote](#publicar-um-pacote)
+   1. [Desfazer um link antes do build de produção](#desfazer-um-link-antes-do-build-de-produção)
+1. [Números de Versão no package.json](#números-de-versão-no-packagejson)
+
 ## Instalar nodeJs
 
 Dê preferência por utilizar o NVM, listado na próxima seção.
