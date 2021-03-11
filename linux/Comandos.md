@@ -1,3 +1,13 @@
+Nesta página:
+
+1. [Instalador de pacotes](#instalador-de-pacotes)
+1. [Inserir chave de repositório](#inserir-chave-de-repositório)
+1. [Listar todos os dispositivos montados](#listar-todos-os-dispositivos-montados)
+1. [Atribuir sudo](#atribuir-sudo)
+1. [Verificar disco](#verificar-disco)
+1. [I/O](#io)
+1. [Mudar o Owner](#mudar-o-owner)
+
 ## Instalador de pacotes
 
 Forçar reinstalação de um pacote
