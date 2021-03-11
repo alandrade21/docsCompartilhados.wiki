@@ -1,5 +1,7 @@
 ## Instalar nodeJs
 
+Dê preferência por utilizar o NVM, listado na próxima seção.
+
 ```bash
 curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
 sudo apt install nodejs
@@ -13,7 +15,7 @@ node -v
 npm -v
 ```
 
-### Várias versões de Node na máquina
+## Várias versões de Node na máquina
 
 Informações retiradas [dessa](https://www.treinaweb.com.br/blog/instalando-e-gerenciando-varias-versoes-do-node-js-com-nvm/) página.
 
@@ -22,7 +24,7 @@ Vamos utilizar o **NVM**.
 Veja qual a versão mais recente no repositório [github](https://github.com/nvm-sh/nvm) da ferramenta. Para instalar:
 
 ```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.37.2/install.sh | bash
 ```
 
 Esse comando baixa o script de instalação e instala o NVM em `~/.nvm/`. As versões diferentes do node serão instaladas nesse diretório tb.
@@ -39,82 +41,95 @@ Logo após a instalação, pode ser necessário abrir um novo terminal para o NV
 
 Comandos NVM:
 
-* Listar versões instaladas:
+* Versão do `nvm` instalada:
+
+```bash
+nvm --version
+```
+
+* Listar versões instaladas do node:
 
 ```bash
 nvm ls
 ```
 
-* Listar versões disponíveis para instalação
+* Listar versões disponíveis do node para instalação:
 
 ```bash
 nvm ls-remote
 ```
 
-* Instalar uma versão
+* Instalar uma versão do node:
 
 ```bash
 nvm install vX.X.X
 ```
 
-* Instalar a versão mais recente
+* Instalar a versão mais recente do node:
 
 ```bash
 nvm install node
 ```
 
-* Desinstalar uma versão
+* Desinstalar uma versão do node:
 
 ```bash
 nvm uninstall vX.X.X
 ```
 
-* Usar uma versão
+* Usar uma versão do node (vale para aquela seção de shell):
 
 ```bash
 nvm use vX.X.X
 ```
 
-* Usar a versão mais recente
+* Usar a versão mais recente do node:
 
 ```bash
 nvm use node
 ```
 
-* Definir nome para uma versão
+* Definir nome para uma versão do node:
 
 ```bash
 nvm alias meunome vX.X.X
 nvm use meunome
 ```
 
-* Remover um nome de versão
+* Remover um nome de versão do node:
 
 ```bash
 nvm unalias meunome
 ```
 
-* Definir uma versão padrão
+* Definir uma versão padrão do node:
 
 ```bash
 nvm alias default vX.X.X
 ```
 
-* Definir a versão mais nova versão padrão
+* Definir a versão mais nova versão padrão:
 
 ```bash
 nvm alias default node
 ```
 
-* Saber a versão atual
+* Saber a versão atual:
 
 ```bash
 nvm current
 ```
 
-* Definir versão por projeto
+## Definir a versão do node por projeto
 
-Crie um arquivo `.nvmrc` na raiz do projeto e coloque dentro dele a versão do node. Ex: `v12.4.0`. Com isso, ao abrir o terminal dentro dessa pasta, o NVM vai utilizar a versão indicada.
+Informações retiradas da página [How to run multiple Node and Angular versions simultaneously](https://levelup.gitconnected.com/how-to-run-multiple-node-and-angular-versions-simultaneously-1f58e6d150de).
+
+Crie um arquivo `.nvmrc` na raiz do projeto e coloque dentro dele a versão do node. Ex: `v12.4.0`. 
+
+Todos os comandos node agora tem que ser rodados com nvm:
+
+* O que era rodado com `node [arguments]`, agora precisa ser rodado com `nvm run [arguments]`.
+* O que era rodado com `npm run [nome do script] [arguments]`, agora precisa ser rodado com `nvm exec npm run [nome do script] [arguments]`.
 
 ## Configurar npm
 

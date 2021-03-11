@@ -15,22 +15,35 @@
 
 Veja [página específica](NodeJs).
 
-* Instala o angular cli
+* Instala o angular cli no projeto
 
 ```bash
-sudo npm install -g @angular/cli
+npm i -D @angular/cli
 ```
 
 * Se der loop infinito, instala o node-gyp e tenta de novo
 
 ```bash
-sudo npm install -g node-gyp
+npm i -D node-gyp
+```
+
+Essa instalação coloca o angular cli na pasta `node_modules/.bin` do projeto. Para acessá-la sem ter que escrever todo o caminho, no arquivo `package.json` do projeto crie um script como o mostrado abaixo:
+
+```json
+{
+  ...
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    ...
+  }
+}
 ```
 
 * testa
 
 ```bash
-ng -v
+npm run ng -v
 ```
 
 * Instala o typescript
