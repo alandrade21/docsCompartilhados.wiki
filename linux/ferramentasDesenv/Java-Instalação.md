@@ -60,7 +60,7 @@ sudo apt install adoptopenjdk-8-hotspot
 Para trocar a versão default do java:
 
 ```bash
-sudo update-alternatives –config java
+sudo update-alternatives --config java
 ```
 
 Esse comando vai listar todas as versões instaladas para você escolher qual usar.
