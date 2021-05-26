@@ -52,7 +52,7 @@ export NVM_DIR="$HOME/.nvm"
 
 Logo após a instalação, pode ser necessário abrir um novo terminal para o NVM ser reconhecido.
 
-Comandos NVM:
+### Comandos NVM
 
 * Versão do `nvm` instalada:
 
@@ -133,11 +133,21 @@ nvm alias default node
 nvm current
 ```
 
+### Novos Escopos Globais
+
+Cada versão instalada pelo comando `nvm install vX.X.X` é colocada em um subdiretório da pasta `~/.nvm/versions/node/`.
+
+Assim, se instalamos `nvm install v15.11.0`, esta versão estará instalada em `~/.nvm/versions/node/v15.11.0/`.
+
+O escopo global desta versão estará em `~/.nvm/versions/node/v15.11.0/lib/node_modules/`.
+
 ## Definir a versão do node por projeto
 
 Informações retiradas da página [How to run multiple Node and Angular versions simultaneously](https://levelup.gitconnected.com/how-to-run-multiple-node-and-angular-versions-simultaneously-1f58e6d150de).
 
-Crie um arquivo `.nvmrc` na raiz do projeto e coloque dentro dele a versão do node. Ex: `v12.4.0`. 
+Versões específicas do angular tem dependências de versões específicas de node e de typescript. Esta é a tabela de [versões compatíveis](https://gist.github.com/LayZeeDK/c822cc812f75bb07b7c55d07ba2719b3)).
+
+Crie um arquivo `.nvmrc` na raiz do projeto e coloque dentro dele a versão do node. Ex: `12.4.0`.
 
 Todos os comandos node agora tem que ser rodados com nvm:
 
