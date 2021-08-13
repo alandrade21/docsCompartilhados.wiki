@@ -10,6 +10,7 @@ Nesta página:
    1. [Publicar um pacote](#publicar-um-pacote)
    1. [Desfazer um link antes do build de produção](#desfazer-um-link-antes-do-build-de-produção)
 1. [Números de Versão no package.json](#números-de-versão-no-packagejson)
+1. [Error: ENOSPC: System limit for number of file watchers reached](#error-enospc-system-limit-for-number-of-file-watchers-reached)
 
 ## Instalar nodeJs
 
@@ -288,3 +289,27 @@ Número de versão composto por `Major.Minor.Patch`.
 
 * `~`: Atualiza para versões mais novas que tenham trocado apenas o patch number.
 * `^`: Atualiza para versões mais novas que tenham trocado ou o patch number ou minor number.
+
+## Error: ENOSPC: System limit for number of file watchers reached
+
+Aumentar o limite de user watches no sistema operacional.
+
+Verificar o limite atual:
+
+```bash
+cat /proc/sys/fs/inotify/max_user_watches
+```
+
+Ajustar o novo limite no arquivo `/etc/sysctl.conf`:
+
+```bash
+echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p
+```
+
+O comando acima acrescenta a linha `fs.inotify.max_user_watches=524288` ao arquivo `/etc/sysctl.conf` e em seguida pede ao kernel para recarregar as novas configurações.
+
+Verificar o novo limite:
+
+```bash
+cat /proc/sys/fs/inotify/max_user_watches
+```
