@@ -161,11 +161,17 @@ git push [remote] --delete [branch]
 Vai para o servidor remoto e cria um novo projeto
 
 ```bash
-git init --bare --shared nome_projeto.git
+git init --bare nome_projeto.git
 ```
 
 Vai para o projeto local e adiciona o remoto
 
 ```bash
 git remote add origin ssh://user@host_remoto/caminho_no_remoto
+```
+
+Via file system:
+
+```bash
+git remote add origin /path/to/repos/nome_projeto.git
 ```

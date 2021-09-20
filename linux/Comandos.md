@@ -7,6 +7,8 @@ Nesta página:
 1. [Verificar disco](#verificar-disco)
 1. [I/O](#io)
 1. [Mudar o Owner](#mudar-o-owner)
+1. [Alterar o Mapeamento das Pastas de Sistema](#alterar-o-mapeamento-das-pastas-de-sistema
+)
 
 ## Instalador de pacotes
 
@@ -85,3 +87,9 @@ sudo iotop
 ```bash
 chown -R <usuário>:<grupo> <arquivo ou pasta>
 ```
+
+## Alterar o Mapeamento das Pastas de Sistema
+
+Vá em `~/.config/user-dirs.dirs` e altere o caminho das pastas.
+
+Será necessário reinicializar a seção do usuário após a alteração.
