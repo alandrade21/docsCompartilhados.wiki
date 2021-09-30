@@ -97,6 +97,74 @@ Verifique a versão do java:
 java -version
 ```
 
+### Configurando a JAVA_HOME
+
+Por padrão, para o uso de *eclipse* e *maven*, não é necessário ter uma variável de ambiente `JAVA_HOME` em seu sistema Linux.
+
+No entanto, é comum que algumas ferramentas necessitem dessa variável de ambiente. Se esse for o seu caso, o melhor lugar para definir essa variável é no arquivo `/etc/environment`. O conteúdo desse arquivo é carregado em toda seção de terminal, na inicialização dessa seção, para todos os usuários da máquina.
+
+Adicione a linha abaixo nesse arquivo:
+
+```bash
+JAVA_HOME=/usr/lib/jvm/<<diretório da sua JDK>>/
+```
+
+Por exemplo:
+
+```bash
+JAVA_HOME=/usr/lib/jvm/jdk1.8.0_251/
+```
+
+Caso seu usuário não tenha permissão de `sudo`, você pode utilizar o arquivo `.profile` que fica na raiz da sua pasta de usuário. Insira a seguinte linha nesse arquivo:
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/<<diretório da sua JDK>>/
+```
+
+Por exemplo:
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_251/
+```
+
+O arquivo `.profile` é executado após a carga do arquivo `/etc/environment`, no início de cada seção de terminal do seu usuário.
+
+Essa abordagem fixa a `JAVA_HOME` em uma única versão dentre as instaladas na máquina.
+
+Se você precisa que a `JAVA_HOME` seja alterada em conjunto com o sistema de alternativas, você tem duas opções:
+
+1. Utilize a pasta `/usr/bin` como conteúdo da `JAVA_HOME`. Isso é equivalente a preencher a `JAVA_HOME` como `/usr/lib/jvm/<<diretório da sua JDK>>/bin`, e pode ser que isso gere algum problema com alguma ferramenta que utilize essa variável.
+1. Preencha a `JAVA_HOME` com `$(readlink -f /usr/bin/java | sed "s:bin/java::")`. Essa abordagem lê o link simbólico do sistemas de alternativas ativo no momento, e utiliza esse link, sem a parte `/bin/java` como conteúdo da JAVA_HOME.
+    * Se essa opção for utilizada, a `JAVA_HOME` não será automaticamente alterada após o chaveamento de versão (lembre-se que as variáveis de ambiente são carregadas no início da seção de terminal). Para atualizar o conteúdo da `JAVA_HOME` você vai precisar:
+      * Abrir outro terminal, ou
+      * Rodar o comando `source /etc/environment` ou `source ~/.profile` (dependendo de onde você configurou sua variável).
+
+Para verificar o conteúdo da `JAVA_HOME`, digite o comando `echo $JAVA_HOME`.
+
+Caso esteja utilizando a opção de `$(readlink -f /usr/bin/java | sed "s:bin/java::")`, pode acontecer que, na carga da seção de terminal, o conteúdo da `JAVA_HOME` apareça como a string `$(readlink -f /usr/bin/java | sed "s:bin/java::")`, ou seja, sem a execução desse script. Caso experimente esse comportamento anômalo, rode o comando `source /etc/environment` ou `source ~/.profile` (dependendo de onde você configurou sua variável), para atualizar o valor da variável.
+
+### Automatizando o Chaveamento
+
+Como o chaveamento de versão exige a execução de dois (ou três, a depender do uso e da necessidade de se atualizar a JAVA_HOME) comandos, o ideal é criar um script bash para evitar esquecimentos.
+
+Crie, em sua pasta de usuário, um arquivo chamado `trocaJava.sh`, e marque esse arquivo como executável (botão direito no Nautilus, opção `Propriedades`. Depois, na aba `Permissões`, marque `Permitir execução do arquivo como um programa`). Copie o código a seguir para esse arquivo:
+
+```bash
+#!/bin/bash
+
+sudo update-alternatives --config java
+
+sudo update-alternatives --config javac
+
+# Se vc usa JAVA_HOME como `$(readlink -f /usr/bin/java | sed "s:bin/java::")`
+source /etc/environment #ou ~/.profile dependendo de onde foi feita a configuração.
+
+echo 'JAVA_HOME='
+echo $JAVA_HOME
+```
+
+Execute esse script a partir de qualquer lugar com `~/trocaJava.sh`.
+
 ### Instalando via .deb
 
 ### Métodos antigos
