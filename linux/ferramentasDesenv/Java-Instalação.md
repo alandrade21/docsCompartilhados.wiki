@@ -67,7 +67,7 @@ Esse comando vai listar todas as versões instaladas para você escolher qual us
 
 ## Instalando Java Oracle
 
-Baixe o JDK na (página da Oracle)[https://www.oracle.com/java/technologies/javase-downloads.html]. Será necessário ter uma conta. Nas versões mais novas, já há um instalador `.deb`. Versões muito antigas (7 para trás) precisam ser baixadas da seção `java archives`.
+Baixe o JDK na [página da Oracle](https://www.oracle.com/java/technologies/javase-downloads.html). Será necessário ter uma conta. Nas versões mais novas, já há um instalador `.deb`. Versões muito antigas (7 para trás) precisam ser baixadas da seção `java archives`.
 
 ### Instalando via arquivo compactado
 
@@ -81,12 +81,14 @@ Faça um update alternatives:
 
 ```bash
 sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk1.8.0_251/bin/java 3
+sudo update-alternatives --install /usr/bin/javac javac /usr/lib/jvm/jdk1.8.0_251/bin/javac 3
 ```
 
 Escolha a verão default do operacional:
 
 ```bash
 sudo update-alternatives --config java
+sudo update-alternatives --config javac
 ```
 
 Verifique a versão do java:
