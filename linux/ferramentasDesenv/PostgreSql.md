@@ -21,23 +21,46 @@ sudo apt remove --purge <lista de pacotes>
 
 ## Instalação
 
-Adiciona no sources.list
+Adiciona no `/etc/apt/sources.list.d/pgdg.list`:
 
 ```bash
-deb http://apt.postgresql.org/pub/repos/apt/ stretch-pgdg main
+deb http://apt.postgresql.org/pub/repos/apt bullseye-pgdg main
 ```
 
-Importar a chave do repositório
+Vc tb pode rodar o comando `echo "deb http://apt.postgresql.org/pub/repos/apt bullseye-pgdg main" > /etc/apt/sources.list.d/pgdg.list`
+
+Importar a chave do repositório:
 
 ```bash
-sudo wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+sudo apt install curl ca-certificates gnupg
+curl https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/apt.postgresql.org.gpg >/dev/null
 ```
 
 Instalação:
 
 ```bash
 sudo apt update
-sudo apt install postgresql-11
+sudo apt install postgresql-13
+```
+
+Adicione no `/etc/apt/sources.list.d/pgadmin4.list`:
+
+```bash
+deb deb https://ftp.postgresql.org/pub/pgadmin/pgadmin4/apt/bullseye pgadmin4 main
+```
+
+Vc tb pode rodar o comando `echo "deb https://ftp.postgresql.org/pub/pgadmin/pgadmin4/apt/bullseye pgadmin4 main" > /etc/apt/sources.list.d/pgadmin4.list`
+
+Importar a chave do repositório:
+
+```bash
+sudo curl https://www.pgadmin.org/static/packages_pgadmin_org.pub | sudo apt-key add
+```
+
+Instalação:
+
+```bash
+sudo apt update
 sudo apt install pgadmin4
 ```
 
