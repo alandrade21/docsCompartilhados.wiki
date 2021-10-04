@@ -15,6 +15,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [Gnome Extensions](Gnome-Extensions)
    1. [Impressoras](Impressoras)
    1. [Instalação de Pacotes do Unstable](Instalação-de-Pacotes-do-Unstable)
+   1. [LaTex](LaTex)
    1. [Linode](Linode)
    1. [Menus](Menus)
    1. [Multimídia](Multimídia)
@@ -26,6 +27,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [Roteador Vivo](Roteador-Vivo)
    1. [Samba](Samba)
    1. [SSD](SSD)
+   1. [VPN](VPN)
    1. [Xbox Controller](Xbox-Controller)
 1. Desenv
    1. [Angular](Angular)
@@ -38,6 +40,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [Licenciamento](Licença)
    1. [NodeJs](NodeJs)
    1. [PgModeler Build](PgModelerBuild)
+   1. [Spring](Spring)
    1. [SQLite](SQLite)
    1. [TomCat](TomCat)
    1. [TypeScript](TypeScript)

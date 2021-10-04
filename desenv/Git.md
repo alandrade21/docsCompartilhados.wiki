@@ -6,6 +6,12 @@ Para lembrar as credenciais digitadas durante um tempo
 git config --global credential.helper cache
 ```
 
+Para determinar o tempo de cache para 8 horas:
+
+```bash
+git config --global credential.helper 'cache --timeout=28800'
+```
+
 Lista as mudanças feitas na pasta de trabalho
 
 ```bash
@@ -155,11 +161,17 @@ git push [remote] --delete [branch]
 Vai para o servidor remoto e cria um novo projeto
 
 ```bash
-git init --bare --shared nome_projeto.git
+git init --bare nome_projeto.git
 ```
 
 Vai para o projeto local e adiciona o remoto
 
 ```bash
 git remote add origin ssh://user@host_remoto/caminho_no_remoto
+```
+
+Via file system:
+
+```bash
+git remote add origin /path/to/repos/nome_projeto.git
 ```

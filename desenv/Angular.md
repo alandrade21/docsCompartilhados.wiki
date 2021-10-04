@@ -1,13 +1,29 @@
-Índice das informações sobre Angular:
+Nesta página:
 
 1. [Instalação](#instalação)
 1. [CLI](#cli)
 1. [View Elements](#view-elements)
+   1. [Interpolation](#interpolation)
+   1. [Input Property](#input-property)
+   1. [Eventos](#eventos)
+   1. [Template Reference](#template-reference)
 1. [Componentes](#componentes)
+   1. [Inputs para Componentes](#inputs-para-componentes)
+   1. [Eventos Emitidos por Componentes](#eventos-emitidos-por-componentes)
 1. [Core Directives](#core-directives)
+   1. [ngFor](#ngfor)
+   1. [ngIf](#ngif)
+   1. [ngClass](#ngclass)
+   1. [ngStyle](#ngstyle)
+   1. [ngSwitch](#ngswitch)
+   1. [ng-container](#ng-container)
 1. [Pipes](#pipes)
-
-# Core
+1. [Services](#services)
+   1. [Async Pipe](#async-pipe)
+   1. [Serviços Customizados](#serviços-customizados)
+1. [Módulos](#módulos)
+1. [Router](#router)
+   1. [Setup Inicial](r#setup-inicial)
 
 ## Instalação
 
@@ -15,22 +31,35 @@
 
 Veja [página específica](NodeJs).
 
-* Instala o angular cli
+* Instala o angular cli no projeto
 
 ```bash
-sudo npm install -g @angular/cli
+npm i -D @angular/cli
 ```
 
 * Se der loop infinito, instala o node-gyp e tenta de novo
 
 ```bash
-sudo npm install -g node-gyp
+npm i -D node-gyp
+```
+
+Essa instalação coloca o angular cli na pasta `node_modules/.bin` do projeto. Para acessá-la sem ter que escrever todo o caminho, no arquivo `package.json` do projeto crie um script como o mostrado abaixo:
+
+```json
+{
+  ...
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+  ...
+  }
+}
 ```
 
 * testa
 
 ```bash
-ng -v
+npm run ng -v
 ```
 
 * Instala o typescript
@@ -453,9 +482,9 @@ Se o index.html possuir mais de um seletor, então a seção `bootstrap` terá m
 
 Ao criar um módulo, é necessário dizer quais as partes desse módulo são visíveis fora dele. Para isso, é preciso colocar a propriedade `exports: []` na `@NgModule` com os elementos da `declarations: []` que são públicos.
 
-# Router
+## Router
 
-## Setup Inicial
+### Setup Inicial
 
 No `index.html` coloca a tag `<case href="/">`. Essa tag aponta para o ponto de entrada da aplicação.
 

@@ -1,4 +1,20 @@
+Nesta página:
+
+1. [Instalar nodeJs](#instalar-nodejs)
+1. [Várias versões de Node na máquina](#várias-versões-de-node-na-máquina)
+1. [Definir a versão do node por projeto](#definir-a-versão-do-node-por-projeto)
+1. [Configurar npm](#configurar-npm)
+1. [Instalar Dependência](#instalar-dependência)
+1. [Criação de componentes em TS](#criação-de-componentes-em-ts)
+   1. [Compartilhando o código do componente em desenv](#compartilhando-o-código-do-componente-em-desenv)
+   1. [Publicar um pacote](#publicar-um-pacote)
+   1. [Desfazer um link antes do build de produção](#desfazer-um-link-antes-do-build-de-produção)
+1. [Números de Versão no package.json](#números-de-versão-no-packagejson)
+1. [Error: ENOSPC: System limit for number of file watchers reached](#error-enospc-system-limit-for-number-of-file-watchers-reached)
+
 ## Instalar nodeJs
+
+Dê preferência por utilizar o NVM, listado na próxima seção.
 
 ```bash
 curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
@@ -12,6 +28,132 @@ Testa a instalação
 node -v
 npm -v
 ```
+
+## Várias versões de Node na máquina
+
+Informações retiradas [dessa](https://www.treinaweb.com.br/blog/instalando-e-gerenciando-varias-versoes-do-node-js-com-nvm/) página.
+
+Vamos utilizar o **NVM**.
+
+Veja qual a versão mais recente no repositório [github](https://github.com/nvm-sh/nvm) da ferramenta. Para instalar:
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.37.2/install.sh | bash
+```
+
+Esse comando baixa o script de instalação e instala o NVM em `~/.nvm/`. As versões diferentes do node serão instaladas nesse diretório tb.
+
+Essa instalação acrescenta as linhas abaixo no arquivo `~/.bashrc`:
+
+```bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+```
+
+Logo após a instalação, pode ser necessário abrir um novo terminal para o NVM ser reconhecido.
+
+### Comandos NVM
+
+* Versão do `nvm` instalada:
+
+```bash
+nvm --version
+```
+
+* Listar versões instaladas do node:
+
+```bash
+nvm ls
+```
+
+* Listar versões disponíveis do node para instalação:
+
+```bash
+nvm ls-remote
+```
+
+* Instalar uma versão do node:
+
+```bash
+nvm install vX.X.X
+```
+
+* Instalar a versão mais recente do node:
+
+```bash
+nvm install node
+```
+
+* Desinstalar uma versão do node:
+
+```bash
+nvm uninstall vX.X.X
+```
+
+* Usar uma versão do node (vale para aquela seção de shell):
+
+```bash
+nvm use vX.X.X
+```
+
+* Usar a versão mais recente do node:
+
+```bash
+nvm use node
+```
+
+* Definir nome para uma versão do node:
+
+```bash
+nvm alias meunome vX.X.X
+nvm use meunome
+```
+
+* Remover um nome de versão do node:
+
+```bash
+nvm unalias meunome
+```
+
+* Definir uma versão padrão do node:
+
+```bash
+nvm alias default vX.X.X
+```
+
+* Definir a versão mais nova versão padrão:
+
+```bash
+nvm alias default node
+```
+
+* Saber a versão atual:
+
+```bash
+nvm current
+```
+
+### Novos Escopos Globais
+
+Cada versão instalada pelo comando `nvm install vX.X.X` é colocada em um subdiretório da pasta `~/.nvm/versions/node/`.
+
+Assim, se instalamos `nvm install v15.11.0`, esta versão estará instalada em `~/.nvm/versions/node/v15.11.0/`.
+
+O escopo global desta versão estará em `~/.nvm/versions/node/v15.11.0/lib/node_modules/`.
+
+## Definir a versão do node por projeto
+
+Informações retiradas da página [How to run multiple Node and Angular versions simultaneously](https://levelup.gitconnected.com/how-to-run-multiple-node-and-angular-versions-simultaneously-1f58e6d150de).
+
+Versões específicas do angular tem dependências de versões específicas de node e de typescript. Esta é a tabela de [versões compatíveis](https://gist.github.com/LayZeeDK/c822cc812f75bb07b7c55d07ba2719b3)).
+
+Crie um arquivo `.nvmrc` na raiz do projeto e coloque dentro dele a versão do node. Ex: `12.4.0`.
+
+Todos os comandos node agora tem que ser rodados com nvm:
+
+* O que era rodado com `node [arguments]`, agora precisa ser rodado com `nvm run [arguments]`.
+* O que era rodado com `npm run [nome do script] [arguments]`, agora precisa ser rodado com `nvm exec npm run [nome do script] [arguments]`.
 
 ## Configurar npm
 
@@ -147,3 +289,27 @@ Número de versão composto por `Major.Minor.Patch`.
 
 * `~`: Atualiza para versões mais novas que tenham trocado apenas o patch number.
 * `^`: Atualiza para versões mais novas que tenham trocado ou o patch number ou minor number.
+
+## Error: ENOSPC: System limit for number of file watchers reached
+
+Aumentar o limite de user watches no sistema operacional.
+
+Verificar o limite atual:
+
+```bash
+cat /proc/sys/fs/inotify/max_user_watches
+```
+
+Ajustar o novo limite no arquivo `/etc/sysctl.conf`:
+
+```bash
+echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p
+```
+
+O comando acima acrescenta a linha `fs.inotify.max_user_watches=524288` ao arquivo `/etc/sysctl.conf` e em seguida pede ao kernel para recarregar as novas configurações.
+
+Verificar o novo limite:
+
+```bash
+cat /proc/sys/fs/inotify/max_user_watches
+```

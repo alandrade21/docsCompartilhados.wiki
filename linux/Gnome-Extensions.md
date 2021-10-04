@@ -16,7 +16,7 @@
 Para fazer funcionar no chrome tem que instalar:
 
 ```bash
-sudo apt-get-install chrome-gnome-shell
+sudo apt install chrome-gnome-shell
 ```
 
 Depois instala a extensão do chrome gnome shell no browser.
