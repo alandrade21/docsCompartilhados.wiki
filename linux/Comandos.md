@@ -2,12 +2,14 @@ Nesta página:
 
 1. [Instalador de pacotes](#instalador-de-pacotes)
 1. [Inserir chave de repositório](#inserir-chave-de-repositório)
+1. [Listar todos os discos do sistema](#listar-todos-os-discos-do-sistema)
 1. [Listar todos os dispositivos montados](#listar-todos-os-dispositivos-montados)
 1. [Atribuir sudo](#atribuir-sudo)
 1. [Verificar disco](#verificar-disco)
 1. [I/O](#io)
 1. [Mudar o Owner](#mudar-o-owner)
 1. [Alterar o Mapeamento das Pastas de Sistema](#alterar-o-mapeamento-das-pastas-de-sistema)
+1. [Criar Links Simbólicos](#criar-links-simbólicos)
 
 ## Instalador de pacotes
 
