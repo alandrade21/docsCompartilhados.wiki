@@ -30,6 +30,12 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys <<chave>>
 ```
 
+## Listar todos os discos do sistema
+
+```bash
+sudo fdisk -l
+```
+
 ## Listar todos os dispositivos montados
 
 ```bash

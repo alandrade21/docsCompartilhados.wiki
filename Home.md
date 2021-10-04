@@ -21,7 +21,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [Novo Documento TXT](Novo-Documento-TXT)
    1. [NumLock](NumLock)
    1. [nVidia](nVidia)
-   1. [Pendriver de Instalação](Pendriver-de-Instalação)
+   1. [Pendriver de Instalação](Pendrive-de-Instalação)
    1. [Proxy](Proxy)
    1. [Roteador Vivo](Roteador-Vivo)
    1. [Samba](Samba)
