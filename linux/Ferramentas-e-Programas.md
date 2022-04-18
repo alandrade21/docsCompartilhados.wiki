@@ -216,7 +216,7 @@ flatpak run org.citra.citra-nightly
 
 * gitg: Clente GIT.
 * jdraw: Desenhador de ícones (java).
-* screenruler: Régua para medir tela.
+* screenruler ou kruler: Régua para medir tela.
 * squirrel sql: Disparador de queries (java).
 * razorsql: Administração de banco (java).
 * Pencil: Prototipador wireframe (Download .deb na páina oficial).
