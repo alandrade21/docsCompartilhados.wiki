@@ -27,11 +27,41 @@ Nesta página:
 
 ## Instalação
 
+O ecossistema para fazer o desenvolvimento de aplicações Angular envolve a instalação de 3 elementos distintos:
+
+* Uma versão do **Angular**, e seu cliente de linha de comando.
+* Uma versão do **Typescript**, e seu cliente de linha de comando.
+* Uma versão do **NodeJs**.
+
+Cada versão de Angular tem restrições bem específicas sobre as versões de Typescript e de NodeJs que são necessárias para seu funcionamento.
+
+Verifique a tabela de [versões compatíveis](https://gist.github.com/LayZeeDK/c822cc812f75bb07b7c55d07ba2719b3).
+
+Registrar a versão compatível do node no arquivo `packages.json`, através da entrada `engines`, conforme mostrado abaixo:
+
+```json
+{
+  ...
+  "devDependencies": {
+    "@angular/cli": "~1.7.3",
+    ...
+    "typescript": "~2.5.3"
+    ...
+  },
+  "engines": {
+    "node": "~8.9.4"
+  },
+  ...
+}
+```
+
+Dessa forma, quem precisa evoluir ou manter várias aplicações Angular vai precisar, eventualmente, ter várias versões do Angular, do Typescript e do NodeJs em sua máquina, além de fazer o chaveamento entre essas versões.
+
 * Instalar nodeJs
 
 Veja [página específica](NodeJs).
 
-* Instala o angular cli no projeto
+* Instala o angular cli localmente no projeto
 
 ```bash
 npm i -D @angular/cli
@@ -56,11 +86,7 @@ Essa instalação coloca o angular cli na pasta `node_modules/.bin` do projeto. 
 }
 ```
 
-* testa
-
-```bash
-npm run ng -v
-```
+Rode com `npm run ng`.
 
 * Instala o typescript
 

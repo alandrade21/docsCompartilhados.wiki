@@ -35,6 +35,47 @@ Informações retiradas [dessa](https://www.treinaweb.com.br/blog/instalando-e-g
 
 Vamos utilizar o **NVM**.
 
+### Pacotes NPM em escopo global
+
+Pode haver versão de Angular e de Typescript instalada globalmente. Essa instalação global faz com que os comandos `ng` ou `tsc` sejam reconhecidos em todo o operacional.
+
+Para verificar se esse é o caso, simplesmente digite `ng` ou `tsc` no terminal. Se o comando for reconhecido, então essas ferramentas estão instaladas no escopo global.
+
+Angular e Typescript são pacotes NPM. Se eles estão em escopo global é porque eles foram instalados com `npm i -g <nome do pacote>`.
+
+Para verificar todos os pacotes instalados em escopo global, rode o comando `npm list -g`.
+
+No linux, utilizando uma instalação global de NodeJs, os pacotes instalados em escopo global ficam na pasta `/usr/lib/node_modules`.
+
+### Desinstalando pacotes globais
+
+Os pacotes de Angular e Typescript que estejam no escopo global devem ser removidos. Para isso utilize os comandos abaixo:
+
+```bash
+sudo npm un -g @angular/cli
+sudo npm un -g typescript
+```
+
+Outra opção é simplesmente apagar as pastas destes pacotes  de `/usr/lib/node_modules`.
+
+### Node em Escopo Global
+
+Para verificar se o NodeJS está em escopo global, rode o comando `node -v`. Se o comando for reconhecido, ele responde qual é a versão instalada.
+
+O comando `which node` vai responder onde o node está instalado. Você deve obter a resposta `/usr/bin/node` (ou qualquer outra pasta de sistema, fora do seu domínio de usuário).
+
+### Desinstalando a Versão Global do Node
+
+```bash
+sudo apt remove nodejs
+```
+
+Só o pacote do node deve aparecer como candidato à remoção.
+
+### Instalando o NVM
+
+O NVM é um gerenciador/chaveador de versões do node, que utiliza a sua pasta de usuário ao invés da área do sistema.
+
 Veja qual a versão mais recente no repositório [github](https://github.com/nvm-sh/nvm) da ferramenta. Para instalar:
 
 ```bash
