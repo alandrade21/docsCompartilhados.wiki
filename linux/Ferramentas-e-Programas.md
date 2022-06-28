@@ -100,7 +100,7 @@ usa com botão direito na imagem no nautilus
 ### Fontes
 
 ```bash
-sudo apt-get install ttf-freefont ttf-mscorefonts-installer ttf-bitstream-vera ttf-dejavu ttf-liberation mathematica-fonts fonts-mathjax-extras fonts-stix
+sudo apt-get install fonts-freefont-ttf ttf-mscorefonts-installer ttf-bitstream-vera fonts-dejavu-extra fonts-liberation mathematica-fonts fonts-mathjax-extras fonts-stix
 ```
 
 Instala a ferramenta `typecatcher` para instalar fontes do google.
