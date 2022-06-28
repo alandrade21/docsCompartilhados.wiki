@@ -23,12 +23,12 @@
 
 ```bash
 sudo dpkg --add-architecture i386
+sudo apt install intel-microcode amd64-microcode firmware-realtek firmware-misc-nonfree
 ```
 
 ## Ferramentas
 
 ### Uso corrente
-
 
 ```bash
 sudo apt install gnome-system-tools dirmngr rar net-tools gparted gnome-disk-utility deepin-screenshot nautilus-dropbox menulibre filezilla nixnote2 kpat
