@@ -65,6 +65,7 @@ sudo apt install gnome-system-tools dirmngr rar net-tools gparted gnome-disk-uti
 * MUMBLE: Voice chat (Team speak)
 * keybase: Messager
 * Xournal: Notas manuais, rascunho.
+* antiMicroX: Mapeador de teclado e controle.
 
 ### Arte, Modelagem, etc.
 
