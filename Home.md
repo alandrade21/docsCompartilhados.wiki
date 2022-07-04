@@ -1,6 +1,7 @@
 Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feitos ao longo do tempo. Os assuntos documentados são:
 
 1. Linux
+   1. [Instalação UEFI e Boot Loader](Instalação-UEFI-e-Boot-Loader)
    1. [Áudio](Áudio)
    1. [Brave Browser](Brave-Browser)
    1. [Comandos](Comandos)
@@ -22,7 +23,6 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [Novo Documento TXT](Novo-Documento-TXT)
    1. [NumLock](NumLock)
    1. [nVidia](nVidia)
-   1. [Pendriver de Instalação](Pendrive-de-Instalação)
    1. [Proxy](Proxy)
    1. [Roteador Vivo](Roteador-Vivo)
    1. [Samba](Samba)
