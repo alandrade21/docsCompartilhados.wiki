@@ -1,18 +1,22 @@
 Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feitos ao longo do tempo. Os assuntos documentados são:
 
 1. Linux
-   1. [Instalação UEFI e Boot Loader](Instalação-UEFI-e-Boot-Loader)
+   1. Instalação do Sistema
+      1. [Instalação UEFI e Boot Loader](Instalação-UEFI-e-Boot-Loader)
+      1. [Pós Install](Pós-install)
+      1. [Compêndio de Ferramentas](Compêndio-de-Ferramentas)
+      1. [Desabilitar Tracker](Desabilitar-Tracker)
+      1. [NumLock](NumLock)
+      1. [Samba](Samba)
+   1. [Compêncio de Comandos](Comandos)
    1. [Áudio](Áudio)
    1. [Brave Browser](Brave-Browser)
-   1. [Comandos](Comandos)
-   1. [Desabilitar Tracker](Desabilitar-Tracker)
    1. Ferramentas de Desenvolvimento
       1. [Eclipse](Eclipse)
       1. [Java](Java-Instalação)
       1. [MySql](MySql)
       1. [PostgreSql](PostgreSql)
       1. [VsCode](VsCode)
-   1. [Ferramentas e Programas](Ferramentas-e-Programas)
    1. [Gnome Extensions](Gnome-Extensions)
    1. [Impressoras](Impressoras)
    1. [Instalação de Pacotes do Unstable](Instalação-de-Pacotes-do-Unstable)
@@ -21,11 +25,9 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [Menus](Menus)
    1. [Multimídia](Multimídia)
    1. [Novo Documento TXT](Novo-Documento-TXT)
-   1. [NumLock](NumLock)
    1. [nVidia](nVidia)
    1. [Proxy](Proxy)
    1. [Roteador Vivo](Roteador-Vivo)
-   1. [Samba](Samba)
    1. [SSD](SSD)
    1. [VPN](VPN)
    1. [Xbox Controller](Xbox-Controller)
