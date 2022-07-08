@@ -3,7 +3,7 @@ O tracker é um indexador de buscas que consome muito recurso do sistema.
 A maneira mais efetiva de desabilitar o tracker é via terminal. Rode o comando:
 
 ```bash
-systemctl --user mask tracker-store.service tracker-miner-fs.service tracker-miner-rss.service tracker-extract.service tracker-miner-apps.service tracker-writeback.service
+systemctl --user mask tracker-miner-fs.3 tracker-store.service tracker-miner-fs.service tracker-miner-rss.service tracker-extract.service tracker-miner-apps.service tracker-writeback.service
 ```
 
 Para reabilitar o tracker, rode:
