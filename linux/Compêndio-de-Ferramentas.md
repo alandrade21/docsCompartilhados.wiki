@@ -44,6 +44,8 @@ Nesta página:
 * ImageMagic: command line tool para manipulação de imagens.
 * Shotwell: photo manager.
 * [RawTherapee](https://rawtherapee.com/): Photo editor para iniciantes. Open source.
+* Kazan: Gravação de desktop.
+* one shot: Gravação de desktop.
 
 ## Fontes
 
