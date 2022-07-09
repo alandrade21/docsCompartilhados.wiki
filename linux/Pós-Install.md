@@ -42,11 +42,11 @@ Abra a ferramenta de discos. Selecione as partições que estão em SSDs e confi
 
 Instala as seguintes extensões Gnome:
 
-* (Audio Output Switcher by adaxi)[https://extensions.gnome.org/extension/751/audio-output-switcher/].
-* (Lock Keys by kazimieras.vaina)[https://extensions.gnome.org/extension/36/lock-keys/]
-* (Proxy Switcher by flannable)[https://extensions.gnome.org/extension/771/proxy-switcher/]
-* (Toggle Night Light by cansozbir)[https://extensions.gnome.org/extension/3933/toggle-night-light/]
-* (Tweaks & Extensions in System Menu by philippetroin)[https://extensions.gnome.org/extension/1653/tweaks-in-system-menu/]
+* [Audio Output Switcher by adaxi](https://extensions.gnome.org/extension/751/audio-output-switcher/).
+* [Lock Keys by kazimieras.vaina](https://extensions.gnome.org/extension/36/lock-keys/)
+* [Proxy Switcher by flannable](https://extensions.gnome.org/extension/771/proxy-switcher/)
+* [Toggle Night Light by cansozbir](https://extensions.gnome.org/extension/3933/toggle-night-light/)
+* [Tweaks & Extensions in System Menu by philippetroin](https://extensions.gnome.org/extension/1653/tweaks-in-system-menu/)
 
 Instala o synaptic e configura sua barra de busca:
 
@@ -81,7 +81,7 @@ Se o audio estiver com interferência e estalos:
    1. Remove o `#` da frente dela.
    1. Troca o valor de 4 para 10 (ou 15, mas 15 gasta mais processamento de acordo com [essa página](https://wiki.archlinux.org/title/PipeWire#Sound_quality_(resampling_quality)).
 1. sudo gedit /etc/pipewire/pipewire-pulse.conf
-   1. Repete os 3 passos do item anterior.
+   1. Repete os 3 passos internos do item anterior.
 1. `systemctl --user stop pipewire-pulse.socket && systemctl --user stop pipewire-pulse.service`
 1. `systemctl --user start pipewire-pulse.socket && systemctl --user start pipewire-pulse.service`
 
