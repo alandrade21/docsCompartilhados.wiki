@@ -71,6 +71,20 @@ Instala fontes:
 sudo apt-get install fonts-freefont-ttf ttf-mscorefonts-installer ttf-bitstream-vera fonts-dejavu-extra fonts-liberation fonts-mathjax-extras fonts-stix
 ```
 
+Se o audio estiver com interferência e estalos:
+
+1. `sudo mkdir /etc/pipewire/`
+1. `sudo cp /usr/share/pipewire/client.conf /etc/pipewire/`
+1. `sudo cp /usr/share/pipewire/pipewire-pulse.conf /etc/pipewire/`
+1. `sudo gedit /etc/pipewire/client.conf`
+   1. No gedit, procura a entrada `resample.quality`.
+   1. Remove o `#` da frente dela.
+   1. Troca o valor de 4 para 10 (ou 15, mas 15 gasta mais processamento de acordo com [essa página](https://wiki.archlinux.org/title/PipeWire#Sound_quality_(resampling_quality)).
+1. sudo gedit /etc/pipewire/pipewire-pulse.conf
+   1. Repete os 3 passos do item anterior.
+1. `systemctl --user stop pipewire-pulse.socket && systemctl --user stop pipewire-pulse.service`
+1. `systemctl --user start pipewire-pulse.socket && systemctl --user start pipewire-pulse.service`
+
 ## Passos Seguintes
 
 1. [Desabilite o Tracker](Desabilitar-Tracker)
