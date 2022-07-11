@@ -75,3 +75,104 @@ Roda com `jshell -v`. `-v` liga o verbose mode.
 Se o jshell entrar em loop infinito em uma execução, interrompe a execução com `ctrl + c`.
 
 Sai do jshell com `/exit`.
+
+## Módulos
+
+A estrutura de um projeto modular é diferente:
+
+``` txt
+src
+ |__ hello
+      |__ br.com.pacote
+      |    |__ HelloModules.java
+      |__ module-info.java
+```
+
+Há um novo nível entre a pasta `src` e os pacotes. Esse novo nível é a pasta onde fica o arquivo `module-info.java` de declaração do módulo.
+
+O módulo deve ter o mesmo nome da pasta do módulo. Assim, no exemplo acima, a declaração do módulo ficaria:
+
+```java
+module hello {
+  
+}
+```
+
+Na prática, numa IDE, a pasta de código fonte deve ser configurada para `src/hello` (seguindo o exemplo acima), e a pasta de *output* também deve replivar essa estrutura, ou seja, ela ficaria `bin/hello`.
+
+No caso de outros módulos nesse mesmo projeto, cada um teria sua pasta de fonte e de *output* separadas.
+
+### Serviços
+
+Imagine que seu módulo `cliente` precisa consumir serviços de provedores desconhecidos. Então uma interface para esses serviços é criada num módulo `api`.
+
+Usemos a interface hipotética abaixo:
+
+```java
+package br.eti.alandrade21.api;
+...
+public interface Serviço {
+
+   String getName();
+
+   double execute(...);
+}
+```
+
+O módulo `api` ficaria:
+
+```java
+module api {
+   exports br.eti.alandrade21.api;
+}
+```
+
+Enquanto o módulo `client` ficaria:
+
+```java
+module client {
+   requires br.eti.alandrade21.api;
+}
+```
+
+Um primeiro provedor desse serviço, implementando-o em um módulo `servicoX`, utilizando uma classe concreta `br.com.provedor1.ServicoImpl` (que implementa a interface `br.eti.alandrade21.api.Servico`), teria seu módulo definido da seguinte forma:
+
+```java
+module servicoX {
+
+   requires br.eti.alandrade21.api;
+
+   provides br.eti.alandrade21.api.Servico
+       with br.com.provedor1.ServicoImpl;
+}
+```
+
+A cláusula `provides` informa que esse módulo fornece uma implementação para a interface `Serviço` através da classe `ServicoImpl`. Repare que essa classe concreta não é exportada pelo módulo, ficando encapsulada.
+
+Para o cliente consumir este serviço é necessário alterar seu módulo da seguinte forma:
+
+```java
+module client {
+   requires br.eti.alandrade21.api;
+
+   uses br.eti.alandrade21.api.Servico;
+}
+```
+
+A cláusula `uses` informa que este módulo deseja consumir classes que implementem a interface `br.eti.alandrade21.api.Servico` como serviços.
+
+Para atender essa necessidade, o sistema de módulos do java implementa um `ServiceLoader`.
+
+O `client` precisa inserir em seu código o seguinte bloco:
+
+```java
+Iterable<Servico> servicos = ServiceLoader.load(Servico.class); 
+
+for (Servico servico: servicos) { 
+   System.out.println(servico.getName() + ": " + servico.execute(...));
+}
+```
+
+`ServiceLoader.load(Servico.class)` busca, no *module path* por todos os provedores do serviço `br.eti.alandrade21.api.Servico`, os instancia e retorna um `Iterable` com todas as instâncias criadas.
+
+Dessa forma, as classes concretas que implementam os serviços não precisam estar presentes em tempo de compilação do cliente. É importante perceber que em tempo de execução pode não haver nenhum implementação disponível.
