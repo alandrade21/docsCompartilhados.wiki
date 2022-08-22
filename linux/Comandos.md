@@ -10,6 +10,7 @@ Nesta página:
 1. [Mudar o Owner](#mudar-o-owner)
 1. [Alterar o Mapeamento das Pastas de Sistema](#alterar-o-mapeamento-das-pastas-de-sistema)
 1. [Criar Links Simbólicos](#criar-links-simbólicos)
+1. [Resolução da Tela](#resolução-da-tela)
 
 ## Instalador de pacotes
 
@@ -104,3 +105,13 @@ Será necessário reinicializar a seção do usuário após a alteração.
 ## Criar Links Simbólicos
 
 `ln -s <pasta origem> <pasta destino>`
+
+## Resolução da Tela
+
+Depois de rodar um jogo velho, tipo dosbox ou similar, que altere a resolução para valores muito pequenos para os padrões atuais, tais jogos não voltam a resolução para o padrão configurado em seu desktop. Para voltar a resolução rode o comando:
+
+```bash
+xrandr -s 0
+```
+
+Caso o jogo seja rodado via um script sh, insira esse comando no final do script.
