@@ -1,3 +1,12 @@
+Nesta página:
+
+* [Lambda Functions](#lambda-functions)
+* [Functional Interfaces](#functional-interfaces)
+* [Method Reference](#method-reference)
+* [Java Shell](#java-shell)
+* [Módulos](#módulos)
+  * [Serviços](#serviços)
+
 ## Lambda Functions
 
 *Lambda functions* são funções anônimas, funções que não tem um nome.
@@ -98,7 +107,7 @@ module hello {
 }
 ```
 
-Na prática, numa IDE, a pasta de código fonte deve ser configurada para `src/hello` (seguindo o exemplo acima), e a pasta de *output* também deve replivar essa estrutura, ou seja, ela ficaria `bin/hello`.
+Na prática, numa IDE, a pasta de código fonte deve ser configurada para `src/hello` (seguindo o exemplo acima), e a pasta de *output* também deve replicar essa estrutura, ou seja, ela ficaria `bin/hello`.
 
 No caso de outros módulos nesse mesmo projeto, cada um teria sua pasta de fonte e de *output* separadas.
 
@@ -111,7 +120,7 @@ Usemos a interface hipotética abaixo:
 ```java
 package br.eti.alandrade21.api;
 ...
-public interface Serviço {
+public interface Servico {
 
    String getName();
 
@@ -176,3 +185,52 @@ for (Servico servico: servicos) {
 `ServiceLoader.load(Servico.class)` busca, no *module path* por todos os provedores do serviço `br.eti.alandrade21.api.Servico`, os instancia e retorna um `Iterable` com todas as instâncias criadas.
 
 Dessa forma, as classes concretas que implementam os serviços não precisam estar presentes em tempo de compilação do cliente. É importante perceber que em tempo de execução pode não haver nenhum implementação disponível.
+
+Para que a classe que implementa a interface seja instanciada pelo *service loader*, essa classe deve ter um construtor padrão público, ou deve prover um método estático de instanciamento, chamado `provider()`, e cujo tipo de retorno é o tipo da classe concreta que implementa a interface. No caso do exemplo acima, esse método provider para a classe `ServicoImpl` ficaria:
+
+```java
+public class ServicoImpl implements Servico {
+  ...
+
+  public static ServicoImpl provider() {
+    return new ServicoImpl();
+  }
+
+  private ServicoImpl(){};
+
+  ...
+}
+```
+
+Por fim, é recomendável colocar o `ServiceLoader.load(Servico.class)` dentro da interface, assim:
+
+```java
+package br.eti.alandrade21.api;
+...
+public interface Servico {
+
+   String getName();
+
+   double execute(...);
+
+  static Iterable<Analyzer> getServices() {
+    return ServiceLoader.load(Analyzer.class); 
+  }
+}
+```
+
+Isso faz com que o cliente não tenha que saber nada sobre *service loaders*. Agora, para obter a lista dos *impl* é só chamar `Servico.getServices()`.
+
+O módulo api precisa ser alterado da seguinte forma:
+
+O módulo `api` ficaria:
+
+```java
+module api {
+   exports br.eti.alandrade21.api;
+
+   uses br.eti.alandrade21.api.Servico;
+}
+```
+
+Obviamente a cláusula `uses` sai do módulo `Cliente`.
