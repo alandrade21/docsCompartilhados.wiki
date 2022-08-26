@@ -5,6 +5,9 @@ Nesta página:
 * [Method Reference](#method-reference)
 * [Java Shell](#java-shell)
 * [Módulos](#módulos)
+  * [Dependências](#dependências)
+  * [Dependências Transitivas](#dependências-transitivas)
+  * [Módulos Agregadores](#módulos-agregadores)
   * [Serviços](#serviços)
 
 ## Lambda Functions
@@ -110,6 +113,101 @@ module hello {
 Na prática, numa IDE, a pasta de código fonte deve ser configurada para `src/hello` (seguindo o exemplo acima), e a pasta de *output* também deve replicar essa estrutura, ou seja, ela ficaria `bin/hello`.
 
 No caso de outros módulos nesse mesmo projeto, cada um teria sua pasta de fonte e de *output* separadas.
+
+### Dependências
+
+Agora imagine uma situação onde um módulo `cliente` precise consumir um módulo `api`, que precisa consumir um módulo `domínio`.
+
+```txt
+cliente ---> api ---> domínio
+```
+
+A definição dos módulos fica:
+
+```java
+module cliente {
+  requires br.com.api; 
+}
+
+module api {
+  exports br.com.api; 
+  requires br.com.dominio; 
+}
+
+module dominio {
+  exports br.com.dominio;
+}
+```
+
+Dependências necessárias apenas para compilação (como anotações, por exemplo) podem ser expressas com `requires static`.
+
+```java
+module framework {
+  requires static lombok;
+}
+```
+
+### Dependências Transitivas
+
+Usando o mesmo exemplo da seção anterior, imagine agora que no módulo `api` há uma classe chamada `Serviço` que publique o método `public Retorno fazAlgumaCoisa()`, e que a classe `Retorno` está definida no módulo `dominio`, de forma que o código no módulo cliente chame algo do tipo `Retorno retorno = servico.fazAlgumaCoisa();`. Essa chamada retornará o seguinte erro: `Retorno is defined in an inaccessible class or interface`.
+
+Há duas soluções para esse problema. A primeira, menos elegante, é colocar a dependência ao módulo `dominio` no módulo cliente:
+
+```java
+module cliente {
+  requires br.com.api; 
+  requires br.com.dominio; 
+}
+```
+
+Essa solução é pouco elegante porque transforma o grafo de dependências de:
+
+```txt
+cliente ---> api ---> domínio
+```
+
+Em:
+
+```txt
+cliente ---> api
+        |     |
+        |     |
+        |     v
+        --> dominio     
+```
+
+A melhor solução seria transformar a dependência do módulo `api` ao módulo `dominio` numa dependência transitiva:
+
+```java
+module api {
+  exports br.com.api; 
+  requires transitive br.com.dominio; 
+}
+```
+
+Esse mesmo raciocínio deve ser utilizado para tipos utilizados em atributos e tipos de exceções lançadas pelos serviços de um módulo que residam em outros módulos.
+
+Se a compilação for feita com a opção `-Xlint:exports`, o compilador gerará um *warning* para todos os `requires` que deveriam ser transitivos e não são.
+
+### Módulos Agregadores
+
+Imagine um projeto de uma biblioteca que possui vários módulos pouco relacionados entre si, de forma que um consumidor possa utilizar apenas alguns módulos e ignorar outros.
+
+Para evitar que um consumidor tenha que ficar declarando módulos específicos da lib, o que pode ser confuso, é possível declarar um módulo agregador que possua apenas as dependências transitivas para todos os demais módulos da lib, de forma que o cliente use apenas este módulo agregador. Na prática, esse módulo agregador funciona como uma fachada para sua lib.
+
+Exemplo desse módulo agregador:
+
+```java
+module library {
+  requires transitive library.one;
+  requires transitive library.two;
+  requires transitive library.three;
+}
+```
+
+Ainda seria possível para um cliente usar apenas um módulo específico.
+
+O uso dessa solução é particularmente útil quando é necessário quebrar um módulo que ficou muito grande em módulos menores, mantendo a retrocompatibilidade.
 
 ### Serviços
 
@@ -234,3 +332,17 @@ module api {
 ```
 
 Obviamente a cláusula `uses` sai do módulo `Cliente`.
+
+### Dependências opcionais
+
+```java
+module framework {
+  requires static fastjsonlib;
+  uses javamodularity.fastjsonlib.FastJson;
+}
+
+FastJson fastJson =
+  ServiceLoader.load(FastJson.class)
+               .findFirst() // Retorna um empty Optional se não achar
+               .orElse(getFallBack());
+```
