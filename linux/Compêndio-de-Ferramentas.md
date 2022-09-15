@@ -10,6 +10,7 @@ Nesta página:
    1. [Flatpack](#flatpack)
 1. [Ferramentas de Desenv](#ferramentas-de-desenv)
 1. [Emuladores e Jogos](#emuladores-e-jogos)
+   1. [Lutris](#lutris)
    1. [PCSXr](#pcsxr)
 
 ## Uso geral
@@ -151,6 +152,12 @@ flatpak run org.citra.citra-nightly
 * citra: Emulador de 3DS (Instala vis flatpack - veja instruções mais abaixo).
 * desmume: Emulador de DS.
 * antiMicroX: Mapeador de teclado e controle.
+
+### Lutris
+
+Instale tb o proton up-qt para gerenciar as versões de proton disponíveis para o lutris.
+
+Ao instalar jogos pode dar o *error code 256*. Se isso acontecer, basta apagar a pasta `~/.wine` e refazer a instalação.
 
 ### PCSXr
 
