@@ -41,7 +41,10 @@
    1. [Ionic](Ionic)
    1. [Html e Css](Html-e-Css)
    1. [C++](CPP)
-   1. [Java](Java-Desenvolvimento)
+   1. Java
+      1. [Java8](java8)
+      1. [Java Modular](Módulos)
+      1. [JavaFX](javaFX)
    1. [Spring](Spring)
    1. [PgModeler Build](PgModelerBuild)
    1. [SQLite](SQLite)
