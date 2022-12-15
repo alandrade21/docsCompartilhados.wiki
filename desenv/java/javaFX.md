@@ -3,6 +3,10 @@ Nesta página:
 * [Maven](#maven)
 * [Estrutura JavaFX e Ciclo de Vida](#estrutura-javafx-e-ciclo-de-vida)
 * [Passagem de Parâmetros para a Aplicação](#passagem-de-parâmetros-para-a-aplicação)
+* [JavaFX com Spring Boot](#javafx-com-spring-boot)
+  * [POM](#pom)
+  * [module-info](#module-info)
+  * [Configuração do Projeto](#configuração-do-projeto)
 
 ## Maven
 
@@ -138,3 +142,210 @@ Parâmetros nomeados são passados na forma `--key=value`. Então na seguinte li
 
 * Há dois parâmetros não nomeados e dois nomeados.
 * A lista de parâmetros *raw* conteria algo como `[Anna, Lola, --width=200, --height=100]`.
+
+## JavaFX com Spring Boot
+
+As informações condensadas nesta seção fora retiradas de:
+
+* [Tutorial: Reactive Spring Boot Part 3 – A JavaFX Spring Boot Application](https://blog.jetbrains.com/idea/2019/11/tutorial-reactive-spring-boot-a-javafx-spring-boot-application/)
+* [Spring Tips: JavaFX](https://spring.io/blog/2019/01/16/spring-tips-javafx)
+
+### POM
+
+Ao configurar o POM do projeto é necessário inserir um starter adicional ao `spring-boot-starter`. Neste exemplo usamos o `spring-boot-starter-data-jpa`.
+
+Por segurança, recomenda-se colocar a entrada `spring.main.web-application-type=none` no arquivo `application.properties`. Caso o módulo web do spring acabe no module path, o projeto não será considerado um projeto web pelo spring.
+
+O `spring-boot-maven-plugin` fica configurado da seguinte maneira:
+
+```xml
+<plugin>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-maven-plugin</artifactId>
+  <configuration>
+    <excludes>
+      <exclude>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+      </exclude>
+    </excludes>
+    <executable>true</executable>
+  </configuration>
+</plugin>
+```
+
+Essa configuração faz com que o jar gerado contenha todos os jars das dependências em uso no projeto (com exceção do jar do `lombok`).
+
+A entrada `<executable>true</executable>` faz com que, ao executar o comando `mvn clean package`, o jar gerado seja executável a partir do prompt de comando (com o comando ./meujar.jar).
+
+### module-info
+
+Para que o projeto seja compilado corretamente, é necessário importar vários módulos do spring, e abrir os módulos do projeto para esses módulos do spring. Abaixo, um exemplo:
+
+```java
+module br.eti.alandrade21.meuProjeto {
+  requires javafx.controls;
+  requires javafx.fxml;
+	requires spring.boot.autoconfigure;
+	requires spring.boot;
+	requires spring.context;
+	requires spring.beans;
+	requires spring.core;
+	requires javafx.graphics;
+
+  opens br.eti.alandrade21.meuProjeto to javafx.fxml, spring.core;
+  opens br.eti.alandrade21.meuProjeto.pages to spring.beans, spring.core;
+    
+  exports br.eti.alandrade21.meuProjeto;
+}
+```
+
+### Configuração do Projeto
+
+Num projeto JavaFX com SpringBoot, o ideal é deixar o *bootstrap* da aplicação por conta do JavaFX, e deixar o JavaFX fazer o *bootstrap* do Spring.
+
+Assim, na classe que contiver o método `main`, ao invés de fazermos `SpringApplication.run(AppSpring.class, args);` como de praxe, vamos inicializar o JavaFX com o uso da classe `javafx.application.Application;`, conforme mostrado no exemplo abaixo:
+
+```java
+package br.eti.alandrade21.meuProjeto;
+
+import javafx.application.Application;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration;
+import org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration;
+
+@EnableAutoConfiguration(exclude = {
+	DataSourceAutoConfiguration.class, 
+	DataSourceTransactionManagerAutoConfiguration.class, 
+	HibernateJpaAutoConfiguration.class
+})
+@SpringBootApplication
+public class AppSpring {
+
+    public static void main(String[] args) {
+    	Application.launch(AppFX.class, args);
+    }
+
+}
+```
+
+A anotação `@EnableAutoConfiguration` acima foi colocada apenas para fazer com que a aplicação rode sem a necessidade de fazer a configuração do JPA. Feita a configuração, ela pode ser retirada.
+
+A classe `AppFX` referenciada acima é a classe que herda de `javafx.application.Application` e possui o método `start`. O código dessa classe é mostrado abaixo:
+
+```java
+package br.eti.alandrade21.meuProjeto;
+
+import java.io.IOException;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.context.ApplicationContextInitializer;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.context.support.GenericApplicationContext;
+import br.eti.alandrade21.meuProjeto.config.StageReadyEvent;
+import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.stage.Stage;
+
+public class AppFX extends Application {
+	
+	private ConfigurableApplicationContext springContext;
+
+	@Override
+	public void init() throws Exception {
+		
+		ApplicationContextInitializer<GenericApplicationContext> initializer =
+			ac -> {
+				ac.registerBean(Application.class, () -> AppFX.this);
+			};
+		
+		this.springContext = new SpringApplicationBuilder()
+				.sources(AppSpring.class)
+				.initializers(initializer)
+				.run(getParameters().getRaw().toArray(new String[0]));
+	}
+
+	@Override
+	public void start(Stage primaryStage) throws Exception {
+		
+		this.springContext.publishEvent(new StageReadyEvent(primaryStage));
+	}
+
+	@Override
+	public void stop() throws Exception {
+		this.springContext.close();
+	    Platform.exit();
+	}
+}
+```
+
+O método `init` faz o *bootstrap* do spring, criando o contexto do string e registrando os objetos que forem necessários do JavaFX como *spring beans*. No exemplo acima apenas a própria classe `AppFX` é registrada como um *spring bean*.
+
+Ao iniciar o contexto spring, os parâmetros de disparo da aplicação são passados para o spring.
+
+De forma similar, o método `stop` faz o encerramento do contexto spring.
+
+No método start é disparado um evento para avisar ao spring que a parte JavaFX já está pronta, e publicando o `primaryStage` criado durante a inicialização do JavaFX. O evento disparado é do tipo `StageReadyEvent`, implementado na própria aplicação. Essa classe é mostrada abaixo:
+
+```java
+package br.eti.alandrade21.meuProjeto.config;
+
+import org.springframework.context.ApplicationEvent;
+import javafx.stage.Stage;
+
+public class StageReadyEvent extends ApplicationEvent {
+	
+	private static final long serialVersionUID = 1L;
+
+	public StageReadyEvent(Stage source) {
+		super(source);
+    }
+	
+	public Stage getStage() {
+		return (Stage)getSource();
+	}
+}
+```
+
+O passo final é criar uma classe responsável por interceptar esse evento e criar a primeira janela da aplicação, conforme mostrado abaixo:
+
+```java
+package br.eti.alandrade21.meuProjeto.pages;
+
+import java.io.IOException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationListener;
+import org.springframework.stereotype.Component;
+import br.eti.alandrade21.meuProjeto.PrimaryController;
+import br.eti.alandrade21.meuProjeto.config.StageReadyEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+@Component
+public class ViewFactory implements ApplicationListener<StageReadyEvent>{
+	
+	@Autowired
+	PrimaryController primaryController;
+
+	@Override
+	public void onApplicationEvent(StageReadyEvent event) {
+		Stage stage = event.getStage();
+		
+		FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("primary.fxml"));
+		fxmlLoader.setController(primaryController);
+		Parent parent;
+		try {
+			parent = fxmlLoader.load();
+		} catch (IOException e) {
+			e.printStackTrace();
+			return;
+		}
+		Scene scene = new Scene(parent);
+		stage.setScene(scene);
+		stage.show();
+	}
+}
+```
