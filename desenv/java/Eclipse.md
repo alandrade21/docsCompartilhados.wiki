@@ -26,10 +26,11 @@ Lembre-se de instalar o `lombok`.
 
 ### Plugins
 
-* Darkest Dark
+* Darkest Dark (não é mais necessário, uma vez que o tema dark padrão foi implementado de forma decente)
 * Spring Tools
 * Eclipse Web Developer Tools
-* JBoss Tools (não precisa se for usar spring boot vom tomcat embarcado)
+* JBoss Tools (não precisa se for usar spring boot com tomcat embarcado)
+* e(fx)clipse (suporte a JavaFX)
 
 ### Corretor Ortográfico
 
