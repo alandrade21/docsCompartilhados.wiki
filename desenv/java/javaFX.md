@@ -134,7 +134,7 @@ public void start(Stage stage) {
 }
 ```
 
-Parâmetros nomeados são passados na forma `--key=value`. Então na seguinte linha de parametros `... Anna Lola --width=200 --heigh=100`:
+Parâmetros nomeados são passados na forma `--key=value`. Então na seguinte linha de parâmetros `... Anna Lola --width=200 --heigh=100`:
 
-* Há dois parâmetros nõ nomeados e dois nomeados.
+* Há dois parâmetros não nomeados e dois nomeados.
 * A lista de parâmetros *raw* conteria algo como `[Anna, Lola, --width=200, --height=100]`.

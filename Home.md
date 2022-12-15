@@ -42,14 +42,14 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [Html e Css](Html-e-Css)
    1. [C++](CPP)
    1. Java
+      1. [Eclipse](Eclipse)
       1. [Java8](java8)
       1. [Java Modular](Módulos)
       1. [JavaFX](javaFX)
-   1. [Spring](Spring)
+      1. [Spring](Spring)
    1. [PgModeler Build](PgModelerBuild)
    1. [SQLite](SQLite)
    1. [TomCat](TomCat)
    1. [VsCode](VsCode)
-   1. [Eclipse](Eclipse)
 1. GP
    1. [Planejamento Estratégico](Planejamento-Estratégico)
