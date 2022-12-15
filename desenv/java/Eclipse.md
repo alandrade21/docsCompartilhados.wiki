@@ -54,13 +54,19 @@ Alguns templates usam a variável `${project_version}`, dependente do plugin `mm
 
    ```java
    /**
-    * Copyright (c) André Andrade - alandrade21
-    * 
+    * PT-BR
     * Este código está protegido pela licença GNU LESSER GENERAL PUBLIC LICENSE Version 3.0.  
     * (http://www.gnu.org/licenses/gpl-3.0.html)
     * 
     * Você pode usar, alterar e distribuir este código à vontade, de acordo com as regras
-    * desta licença. Só se lembre de dar os devidos créditos ao autor! ;)
+    * desta licensa. Só se lembre de dar os devidos créditos ao autor! ;)
+    * 
+    * EN
+    * This code is protected by GNU LESSER GENERAL PUBLIC LICENSE Version 3.0.
+    * (http://www.gnu.org/licenses/gpl-3.0.html)
+    * 	
+    * You can use, alter and distribute this code at will, according to that
+    * license rules. Just remember to give credits to the author! ;)	
     */
    ```
 
