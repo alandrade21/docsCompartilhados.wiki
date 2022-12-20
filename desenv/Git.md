@@ -12,6 +12,13 @@ Para determinar o tempo de cache para 8 horas:
 git config --global credential.helper 'cache --timeout=28800'
 ```
 
+Para configurar nome de usuário e email para histórico de commits:
+
+´´´bash
+git config user.name "André Andrade"
+git config user.email "alandrade21@gmail.com"
+´´´
+
 Lista as mudanças feitas na pasta de trabalho
 
 ```bash
