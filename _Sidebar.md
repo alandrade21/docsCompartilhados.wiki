@@ -51,5 +51,7 @@
    1. [SQLite](SQLite)
    1. [TomCat](TomCat)
    1. [VsCode](VsCode)
-1. GP
-   1. [Planejamento Estratégico](Planejamento-Estratégico)
+1. Consoles
+   1. PS2
+      1. [OPL](OPL)
+      1. [PopStarter](PopStarter)
