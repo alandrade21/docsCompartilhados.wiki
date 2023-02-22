@@ -8,6 +8,9 @@ Nesta página:
    1. [Instalando Jogos](#instalando-jogos)
    1. [Rodando Jogos](#rodando-jogos)
    1. [IGR no PopStarter](#igr-no-popstarter)
+1. [Jogos Multi Disco no PopStarter](#jogos-multi-disco-no-popstarter)
+   1. [Compartilhando os VMC's](#compartilhando-os-vmcs)
+   1. [Trocando os Discos](#trocando-os-discos)
 
 ## Convertendo .cue + .bin para .vcd
 
@@ -85,6 +88,8 @@ Todos os modos de instalação e uso do PopStarter podem ser encontrado no [PS2-
 
 Os jogos precisam estar no formato VCD. Como fazer a conversão pode ser conferida no tópico [Convertendo .cue + .bin para .vcd](#convertendo-cue--bin-para-vcd) desta página.
 
+Caso o jogo seja multi disco, também será necessário providenciar o compartilhamento dos *memory cards virtuais* (VMC's), de acordo com a seção [Compartilhando os VMC's](#compartilhando-os-vmcs).
+
 Os jogos devem ser copiados para a raiz da partição `__.POPS` do HD interno do PS2.
 
 O jeito mais fácil é copiar os VCD's para um pendrive formatado em fat32, e utilizar o wle para copiar do pendrive para o HD interno. É lento. 700MB demoraram pouco mais 20 min.
@@ -128,3 +133,50 @@ Copiado o VCD do jogo para a raiz da partição `__.POPS`, existem duas formas d
 1. Configure o IGR do OPL para `mc0:/BOOT/BOOT.ELF` (também poderia ser mc1).
 1. Esse `BOOT.ELF` do memory card precisa, obrigatoriamente, ser o do wle.
 1. Para voltar ao OPL, configure uma tecla de atalho para rodar o elf do OPL.
+
+## Jogos Multi Disco no PopStarter
+
+Precisamos tratar de dois assuntos quando falamos de jogos multi disco no PopStarter: o compartilhamento dos *memory cards virtuais* (VMC) entre todos os discos, e a troca do disco em si quando o jogo solicitar essa troca.
+
+Para toda essa seção, os arquivos VCD de cada disco já devem estar instalados no PS2, seguindo o que foi explicado nas seções anteriores desta página.
+
+Vamos utilizar o jogo `Metal Gear Solid` como exemplo durante toda essa seção. Esse jogo possui dois discos. Para esse exemplo, vamos supor que os arquivos VCD desse jogo foram nomeados como `MGS_DISCO_1.VCD` e `MGS_DISCO_2.VCD`.
+
+### Compartilhando os VMC's
+
+A primeira vez que você rodar o VCD de um jogo, o Pops vai criar uma pasta na raiz da pasta `POPS` com o mesmo nome do arquivo VCD sem a extensão. Assim, ao rodar o `MGS_DISCO_1.VCD`, o Pops vai criar a pasta `MGS_DISCO_1`. Essa pasta conterá dois arquivos: `SLOT0.VMC` e `SLOT1.VMC`. Esses são os memory cards virtuais.
+
+Ao rodar o segundo disco, ou seja, ao rodar o `MGS_DISCO_2.VCD`, o Pops vai criar a pasta `MGS_DISCO_2`, contendo dois outros VMC's. Dessa forma, o disco 2 não vai enxergar os VMC's do disco 1.
+
+Para fazer com que todos os discos de um jogo enxerguem os mesmos VMC's, os seguintes passos devem ser acrescentados à instalação dos VCD's:
+
+1. Caso ainda não existam as pastas dos VMC's de cada disco, crie essas pastas num pendrive formatado em fat32.
+
+   Conforme explicado acima, crie uma pasta para cada arquivo VCD. Cada pasta terá o mesmo nome de cada VCD, sem a extensão. 
+  
+   Assim, seguindo o exemplo do jogo `Metal Gear Solid`, cujos arquivos VCD são `MGS_DISCO_1.VCD` e `MGS_DISCO_2.VCD`, devem ser criadas as pastas `MGS_DISCO_1` e `MGS_DISCO_2`.
+1. Dentro da pasta do VMC do primeiro disco, ou seja, dentro da pasta `MGS_DISCO_1`, crie um novo arquivo de texto com nome `VMCDIR.TXT`.
+1. Na primeira linha desse arquivo, cole o nome do arquivo VCD do primeiro disco, sem a extensão. Ou seja, a primeira linha desse arquivo conterá `MGS_DISCO_1`. Salve o arquivo.
+1. Copie esse arquivo para as pastas de VMC de cada disco do jogo
+1. Coloque o pendrive no PS2 e copie todas as pastas de VMC que vc criou para o mesmo lugar onde ficam os arquivos VCD.
+
+O que o arquivo `VMCDIR.TXT` faz é informar ao Pops que, ao invés de criar novos VMC's para um disco, ele deve utilizar os VMC's existentes na pasta apontada na primeira linha desse arquivo.
+
+Na prática, seguindo esse raciocínio, é possível compartilhar o VMC com outros jogos. Basta mover os arquivos dos VMC para uma pasta separada, e referencia essa pasta no `VMCDIR.TXT` de cada jogo.
+
+Se o `VMCDIR.TXT` ficar na raiz da pasta POPS (no mesmo lugar onde ficam os VCD's), todos os jogos instalados vão compartilhar os mesmos VMC's. O único problema dessa estratégia é que o memory card do PS1 tem só 15 posições, e não achei informação sobre como o Pops vai lidar com essa limitação.
+
+Essas informações estão no vídeo [Tudo sobre o Popstarter - Como compartilhar o Memory Card Virtual (VMC) com outros discos (VCD)](https://www.youtube.com/watch?v=BtnLVEPwaoM).
+
+### Trocando os Discos
+
+Quando o jogo solicitar uma troca de disco, é necessário simular todos os passos dessa troca em um PS1, ou seja, é necessário abrir a tampa do console, inserir o novo disco e fechar a tampa do console. Para executar cada um desses passos no Pops:
+
+* Abrir a tampa: `SELECT + L2 + R2 + TRIÂNGULO`
+* Inserir o Disco 1: `SELECT + L2 + R2 + CIMA`
+* Inserir o Disco 2: `SELECT + L2 + R2 + DIREITA`
+* Inserir o Disco 3: `SELECT + L2 + R2 + BAIXO`
+* Inserir o Disco 4: `SELECT + L2 + R2 + ESQUERDA`
+* Fechar tampa: `SELECT + L2 + R2 + QUADRADO`
+
+Essas informações estão no vídeo [Tudo sobre o Popstarter - Como trocar o cd do jogo de PS1 que tem mais de um cd!](https://www.youtube.com/watch?v=J8jfXoiXMpc).
