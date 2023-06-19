@@ -1,3 +1,9 @@
+## Links Úteis
+
+* [Hibernate validator constraints](https://docs.jboss.org/hibernate/stable/validator/reference/en-US/html_single/#section-builtin-constraints)
+* [JPA Query Methods - geral](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories.query-methods.details)
+* [JPA Query Methods - detalhado](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#jpa.query-methods)
+
 ## Anotações de beans
 
 @Component
