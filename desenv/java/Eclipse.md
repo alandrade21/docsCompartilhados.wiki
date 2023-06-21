@@ -10,6 +10,8 @@ Nessa página:
    1. [Maven](#maven)
    1. [Atualizando a Versão do Eclipse](#atualizando-a-versão-do-eclipse)
 1. [Problemas de performance](#problemas-de-performance)
+1. [Problemas Debugando JavaFX](#problemas-debugando-javafx)
+1. [Problemas com Autocomplete de CSS do JavaFX](#problemas-com-autocomplete-de-css-do-javafx)
 
 ## Configurando a IDE
 
@@ -115,3 +117,13 @@ Alguns templates usam a variável `${project_version}`, dependente do plugin `mm
 * `Window > Preferences`. `General > Capabilities` e desmarque tudo que julgar que não for utilizar.
 * `Window > Preferences`. `General > Startup and Shutdown` e desmarque todos os plugins que não for utilizar.
 * `Window > Preferences`. No campo de busca digite `validat`. Deslique todos os validadores que não for utilizar.
+
+## Problemas Debugando JavaFX
+
+Debugar JavaFX no linux pode causar o travamento do gnome, deixando o mouse se mexer mas não deixando clicar em nenhum elemento.
+
+Se esse for o caso, vá na configuração de debug e acrescente o argumento de VM `-Dsun.awt.disablegrab=true`.
+
+## Problemas com Autocomplete de CSS do JavaFX
+
+Caso o editor de CSS não reconheça as classes e elementos CSS do JavaFX, será necessário ir às propriedades do projeto no eclipse, na opção `Java Build Path` e adicionar um novo jar ao classpath. Esse jar é o `org.eclipse.fx.ide.css.jfx8_<número>.jar`, que fica na raiz da pasta de plugins dentro da pasta de instalação do eclipse.

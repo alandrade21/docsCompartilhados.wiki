@@ -7,6 +7,8 @@ Nesta página:
   * [POM](#pom)
   * [module-info](#module-info)
   * [Configuração do Projeto](#configuração-do-projeto)
+* [Problemas Debugando JavaFX no Eclipse](#problemas-debugando-javafx-no-eclipse)
+* [Problemas com Autocomplete de CSS do JavaFX](#problemas-com-autocomplete-de-css-do-javafx)
 
 ## Maven
 
@@ -349,3 +351,13 @@ public class ViewFactory implements ApplicationListener<StageReadyEvent>{
 	}
 }
 ```
+
+## Problemas Debugando JavaFX no Eclipse
+
+Debugar JavaFX no linux pode causar o travamento do gnome, deixando o mouse se mexer mas não deixando clicar em nenhum elemento.
+
+Se esse for o caso, vá na configuração de debug e acrescente o argumento de VM `-Dsun.awt.disablegrab=true`.
+
+## Problemas com Autocomplete de CSS do JavaFX
+
+Caso o editor de CSS não reconheça as classes e elementos CSS do JavaFX, será necessário ir às propriedades do projeto no eclipse, na opção `Java Build Path` e adicionar um novo jar ao classpath. Esse jar é o `org.eclipse.fx.ide.css.jfx8_<número>.jar`, que fica na raiz da pasta de plugins dentro da pasta de instalação do eclipse.
