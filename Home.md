@@ -17,6 +17,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
       1. [Maven](Maven)
       1. [MySql](MySql)
       1. [PostgreSql](PostgreSql)
+      1. [Python](Python)
       1. [VsCode](VsCode)
    1. [Gnome Extensions](Gnome-Extensions)
    1. [Impressoras](Impressoras)
