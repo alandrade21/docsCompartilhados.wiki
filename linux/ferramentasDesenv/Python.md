@@ -1,6 +1,4 @@
-# Anaconda Python
-
-Instala Anaconda Phyton de [https://www.anaconda.com/download](https://www.anaconda.com/download).
+Instala Anaconda Python de [https://www.anaconda.com/download](https://www.anaconda.com/download).
 
 Baixa o `.sh` do instalador.
 
@@ -17,7 +15,7 @@ libGL error: MESA-LOADER: failed to open crocus: /usr/lib/dri/crocus_dri.so: can
 libGL error: failed to load driver: crocus
 ```
 
-Se esse for o caso, a soução reportada no [stackoverflow](https://stackoverflow.com/questions/72110384/libgl-error-mesa-loader-failed-to-open-iris) é:
+Se esse for o caso, a solução reportada no [stackoverflow](https://stackoverflow.com/questions/72110384/libgl-error-mesa-loader-failed-to-open-iris) é:
 
 ```sh
 cd /home/andre/anaconda/lib
