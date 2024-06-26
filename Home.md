@@ -41,6 +41,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [Angular](Angular)
    1. [Electron](Electron)
    1. [Ionic](Ionic)
+   1. [Flutter](Flutter)
    1. [Html e Css](Html-e-Css)
    1. [C++](CPP)
    1. Java

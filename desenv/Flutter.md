@@ -6,11 +6,21 @@ Atualizações do flutter são feitas pelo comando `flutter upgrade`.
 
 No vsCode usa a flutter extension.
 
-## Novo Projeto
+## Novo projeto
+
+Cria uma pasta (nomes separados por underscore) como raiz dos projetos.
 
 `flutter create <nome_projeto>`
 
-## Named parameters
+Esse comando cria a pasta `nome_projeto` junto com o novo projeto.
+
+Os arquivos de código ficam na pasta `/lib`. O arquivo principal é o `main.dart`.
+
+`pubspec.yaml` é onde fica a declaração dos pacotes e recursos em uso no projeto.
+
+## Linguagem Dart
+
+### Named parameters
 
 ```dart
 void nome_function({int param1, required int param2}) {...}
@@ -18,7 +28,7 @@ void nome_function({int param1, required int param2}) {...}
 nome_function(param2: 345);
 ```
 
-## Stateless widgets
+### Stateless widgets
 
 Serve quando vc precisa receber algum dado e cuspir um widget.
 
@@ -40,7 +50,7 @@ class MeuWidget extends StatelessWidget {
 }
 ```
 
-## Statefull widget
+### Statefull widget
 
 Serve quando uma variável interna muda e, por isso, a renderização da UI deve mudar.
 
@@ -72,4 +82,31 @@ class _MeuWidgetState extends State<MeuWidget> {
 }
 ```
 
-Elementos cujo nome começa com **underscore** é um elemento privado.
+Elementos cujo nome começa com **underscore** são elementos privados.
+
+## Widegets
+
+### Material design
+
+Flutter por default usa google [material design](material.io).
+
+No main.dart
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp (...);
+  }
+  
+  ...
+}
+```
