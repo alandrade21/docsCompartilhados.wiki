@@ -28,6 +28,20 @@ void nome_function({int param1, required int param2}) {...}
 nome_function(param2: 345);
 ```
 
+### Const
+
+Declara coisas que são constantes em tempo de compilação. Por isso podem ser reutilizadas sempre que aparecerem no código.
+
+### Wrapping widgets
+
+Durante a codificação vai precisar fazer o wrapping de um widget por outro.
+
+Dá pra fazer isso usando botão direito no widget. Opção refactor. Opção wrap with widget ou direto wrap with com o widget que quiser.
+
+### Formatando o código
+
+Coloca uma vírgula depois de cada fecha parenteses, com exceção do último (que tem o ponto e vírgula depois). Com isso o código é formatado de forma automática (ou utilizando o comando format do vscode via command palette menu - crtl + shift + p).
+
 ### Stateless widgets
 
 Serve quando vc precisa receber algum dado e cuspir um widget.
@@ -86,6 +100,8 @@ Elementos cujo nome começa com **underscore** são elementos privados.
 
 ## Widegets
 
+Há um catálogo de widgets na documentação do flutter.
+
 ### Material design
 
 Flutter por default usa google [material design](material.io).
@@ -104,9 +120,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp (...);
+    return const MaterialApp(
+      home: Scaffold(
+        backgroundColor: Colors.deepPurple,
+        body: Center(
+          child: Text('Hello World!'),
+        ),
+      ),
+    );
   }
-  
-  ...
 }
 ```
