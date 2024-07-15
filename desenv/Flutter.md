@@ -28,10 +28,6 @@ void nome_function({int param1, required int param2}) {...}
 nome_function(param2: 345);
 ```
 
-### Const
-
-Declara coisas que são constantes em tempo de compilação. Por isso podem ser reutilizadas sempre que aparecerem no código.
-
 ### Wrapping widgets
 
 Durante a codificação vai precisar fazer o wrapping de um widget por outro.
@@ -41,6 +37,43 @@ Dá pra fazer isso usando botão direito no widget. Opção refactor. Opção wr
 ### Formatando o código
 
 Coloca uma vírgula depois de cada fecha parenteses, com exceção do último (que tem o ponto e vírgula depois). Com isso o código é formatado de forma automática (ou utilizando o comando format do vscode via command palette menu - crtl + shift + p).
+
+### Variáveis
+
+Uma variável pode ser vriada com `var` ao invés de um tipo. Neste caso, o tipo da variável é inferido pela sua inicialização. Mas se a variável não for imediatamente inicializada, ela fica com o tipo `dynamic`. Não é recomendado esse tipo de uso. Variáveis que não são imediatamente inicializadas devem ter seu tipo definido em sua declaração.
+
+Variáveis que tem um tipo mas não são imediatamente inicializadas geram um erro, indicando que seu conteúdo pode ser nulo. Para dizer que `null` é um valor aveitável, o tipo deve terminar com uma `?`: `Aligment? startAlignment;`.
+
+### Const
+
+Declara coisas que são constantes em tempo de compilação. Por isso podem ser reutilizadas sempre que aparecerem no código.
+
+Constantes que não são constantes em tempo de compilação, mas em tempo de execução, devem ser declaradas com `final`.
+
+
+### Construtores
+
+Com lista de inicialização no construtor.
+
+```dart
+class MinhaClasse {
+  MinhaClasse(String dado): dado = dado;
+
+  String dado;
+  ...
+}
+```
+
+Uma maneira mais curta de escrever a mesma coisa.
+
+```dart
+class MinhaClasse {
+  MinhaClasse(this.dado);
+
+  String dado;
+  ...
+}
+```
 
 ### Stateless widgets
 
