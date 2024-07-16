@@ -20,6 +20,10 @@ Os arquivos de código ficam na pasta `/lib`. O arquivo principal é o `main.dar
 
 ## Linguagem Dart
 
+### Nome dos arquivos
+
+Se a classe se chama `GradientContainer`, o arquivo que a contém deve se chamar `gradient_container.dart`.
+
 ### Named parameters
 
 ```dart
@@ -41,6 +45,10 @@ Dá pra fazer isso usando botão direito no widget. Opção refactor. Opção wr
 ### Formatando o código
 
 Coloca uma vírgula depois de cada fecha parenteses, com exceção do último (que tem o ponto e vírgula depois). Com isso o código é formatado de forma automática (ou utilizando o comando format do vscode via command palette menu - crtl + shift + p).
+
+### Listas
+
+São criadas com `[]` com elementos separados por vírgula.
 
 ### Stateless widgets
 
