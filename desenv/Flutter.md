@@ -24,6 +24,10 @@ Os arquivos de código ficam na pasta `/lib`. O arquivo principal é o `main.dar
 
 Se a classe se chama `GradientContainer`, o arquivo que a contém deve se chamar `gradient_container.dart`.
 
+### Formatando o código
+
+Coloca uma vírgula depois de cada fecha parenteses, com exceção do último (que tem o ponto e vírgula depois). Com isso o código é formatado de forma automática (ou utilizando o comando format do vscode via command palette menu - crtl + shift + p).
+
 ### Named parameters
 
 ```dart
@@ -38,10 +42,6 @@ Durante a codificação vai precisar fazer o wrapping de um widget por outro.
 
 Dá pra fazer isso usando botão direito no widget. Opção refactor. Opção wrap with widget ou direto wrap with com o widget que quiser.
 
-### Formatando o código
-
-Coloca uma vírgula depois de cada fecha parenteses, com exceção do último (que tem o ponto e vírgula depois). Com isso o código é formatado de forma automática (ou utilizando o comando format do vscode via command palette menu - crtl + shift + p).
-
 ### Listas
 
 São criadas com `[]` com elementos separados por vírgula.
@@ -50,7 +50,7 @@ São criadas com `[]` com elementos separados por vírgula.
 
 Uma variável pode ser criada com `var` ao invés de um tipo. Neste caso, o tipo da variável é inferido pela sua inicialização. Mas se a variável não for imediatamente inicializada, ela fica com o tipo `dynamic`. Não é recomendado esse tipo de uso. Variáveis que não são imediatamente inicializadas devem ter seu tipo definido em sua declaração.
 
-Variáveis que tem um tipo mas não são imediatamente inicializadas geram um erro, indicando que seu conteúdo pode ser nulo. Para dizer que `null` é um valor aveitável, o tipo deve terminar com uma `?`: `Aligment? startAlignment;`.
+Variáveis que tem um tipo mas não são imediatamente inicializadas geram um erro, indicando que seu conteúdo pode ser nulo. Para dizer que `null` é um valor aceitável, o tipo deve terminar com uma `?`: `Aligment? startAlignment;`.
 
 ### Const
 
@@ -58,14 +58,13 @@ Declara coisas que são constantes em tempo de compilação. Por isso podem ser 
 
 Constantes que não são constantes em tempo de compilação, mas em tempo de execução, devem ser declaradas com `final`.
 
-
 ### Construtores
 
 Com lista de inicialização no construtor.
 
 ```dart
 class MinhaClasse {
-  MinhaClasse(String dado): dado = dado;
+  MinhaClasse(String dado): this.dado = dado;
 
   String dado;
   ...
@@ -82,6 +81,34 @@ class MinhaClasse {
   ...
 }
 ```
+
+Métodos construtores podem ser criados com comportamentos padrão:
+
+```dart
+const GradientContainer(this.color1, this.color2, {super.key});
+
+const GradientContainer.purple({super.key})
+    : this.color1 = Colors.deepPurple,
+      this.color2 = Colors.indigo;
+
+final Color color1;
+final Color color2;
+```
+
+### Imagens e Assets
+
+Cria uma pasta `assets` na raiz do projeto e copia as imagens para a subpasta `images` (os nomes não são padrão).
+
+Vai no arquivo `pubspec.yaml`, acha a seção `assets` (descomenta se estiver comentada), e insere os caminhos relativos para as imagens como itens aninhados ao `assets` (iniciando com `-`).
+
+```yaml
+assets:
+  - assets/images/image1.png'
+```
+
+Para acessar essas imagens usa o widget `Image` na forma `Image.asset(name)`, onde o `name` é o caminho relativo para a imagem, o mesmo caminho fornecido no arquivo `pubspec.yaml`.
+
+Esse construtor tem um parâmetro `width` que permite ajustar o tamanho da imagem.
 
 ### Stateless widgets
 
