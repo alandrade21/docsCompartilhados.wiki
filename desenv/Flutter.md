@@ -199,3 +199,66 @@ class MyApp extends StatelessWidget {
   }
 }
 ```
+
+### Column
+
+```dart
+Column(
+  mainAxisSize: MainAxisSize.min, // Provoca a centralização vertical do conteúdo.
+  children: [
+    ... // Lista de widgets a serem empilhados
+  ],
+);
+```
+
+Para centralização horizontal, coloca Column dentro de um Center.
+
+```dart
+Center(
+  child: Column(
+    ...
+  ),
+);
+```
+
+### SizedBox - Espaçamento entre Widgets
+
+Pode ser feito com a propriedade `padding` presente na maior parte dos widgets.
+
+`padding: EdgeInsets.all(10),`
+
+`padding: const EdgeInsets.only(top: 10,),`
+
+O mais comum é usar o widget `SizedBox` entre os widgets onde o espaço deve ficar.
+
+```dart
+children: [
+  Image.asset(
+    ...
+  ),
+  const SizedBox(
+    height: 20, // Tb pode setar width.
+  ),
+  TextButton(
+    ...
+  ),
+]
+```
+
+### Buttons
+
+#### TextButton
+
+```dart
+TextButton(
+  onPressed: fazAlgumaCoisa, // Ponteiro para uma função definida na classe. Pode ser (){}.
+  style: TexButton.styleFrom(
+    foregroundColor: Colors.white,
+    textStyle: const TextStyle(
+      color: Colors.white, // exemplo, é redundante com o de cima.
+      fontSize: 28,
+    )
+  ),
+  child: const Text('Button Text');
+);
+```
