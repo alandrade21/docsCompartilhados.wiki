@@ -28,6 +28,10 @@ Se a classe se chama `GradientContainer`, o arquivo que a contém deve se chamar
 
 Coloca uma vírgula depois de cada fecha parenteses, com exceção do último (que tem o ponto e vírgula depois). Com isso o código é formatado de forma automática (ou utilizando o comando format do vscode via command palette menu - crtl + shift + p).
 
+### Impressão no console
+
+Usa o método `print()` passando a mensagem como parâmetro. Imprime no debug console.
+
 ### Named parameters
 
 ```dart
@@ -110,6 +114,15 @@ Para acessar essas imagens usa o widget `Image` na forma `Image.asset(name)`, on
 
 Esse construtor tem um parâmetro `width` que permite ajustar o tamanho da imagem.
 
+### Injetar valores em strings
+
+Usa `$nome_variavel` dentro da string:
+
+```dart
+var diceRoll = //algum valor
+activeDiceImage = 'assets/images/dice-$diceRoll.png';
+```
+
 ### Stateless widgets
 
 Serve quando vc precisa receber algum dado e cuspir um widget.
@@ -166,6 +179,116 @@ class _MeuWidgetState extends State<MeuWidget> {
 
 Elementos cujo nome começa com **underscore** são elementos privados.
 
+Stateful widgets tem um ciclo de vida que dispara automaticamente alguns métodos:
+
+* `initState()`: Executa logos após a inicialização do objeto.
+* `build()`: Executa uma única vez logo após o término da inicialização do objeto e toda vez que `setState()` é chamado.
+* `dispose()`: Executado logo antes da deleção do objeto.
+
+### Lifting State
+
+Imagine que temos uma tela principal, StartScreen, e a partir dela precisamos navegar para uma segunda tela, SecondScreen.
+
+```dart
+// main.dart
+void main() {
+  runApp(const MeuApp());
+}
+
+```dart
+//meu_app.dart
+class MeuApp extends StatefulWidget {
+
+  const MeuApp({super.key});
+  ...
+  @override
+  State<MeuApp> createState() {
+    return _MeuAppState();
+  }
+}
+
+class _MeuAppState extends State<MeuApp> {
+
+  Widget activeScreen = const StartScreen();
+
+  void switchScreen() {
+    setState(() { 
+      activeScreen = const SecondScreen();
+    });
+  }
+
+  @override
+  Widget build(context) {
+    return MaterialApp(
+      home: Scaffold(
+        body: Container(
+          ...
+          child: activeScreen,
+        ),
+      ),
+    );
+  }
+}
+```
+
+Essa é uma maneira de renderização condicional.
+
+Para fazer a troca de telas, temos que as duas telas dependem de um mesmo estado (qual é a tela visível). A solução para isso é criar um widget que gerencie esse estado. Esse widget é MeuApp, que faz a renderização condicional.
+
+Para resolver esse problema é necessário fazer com que StartScreen tenha acesso ao método `switchScreen`. Para isso, devemos passar uma referência (um ponteiro) desse método para StartScreen, fazendo algo parecido com alterar a linha `Widget activeScreen = const StartScreen();` para `Widget activeScreen = const StartScreen(switchScreen);`.
+
+Vamos ver como fica a implementação de StartScreen.
+
+```dart
+class StartScreen extends StatelessWidget {
+
+  const StartScreen(this.trocaTela, {super.key});
+
+  final void Function() trocaTela; // O tipo void Function() informa que aqui é esperada
+                                   // uma função sem argumentos que retorna void.
+
+  @override
+  Widget build(context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ...
+          OutlinedButton.icon(
+            onPressed: trocaTela,
+            }),
+            ...
+          )
+        ];
+      ),
+    );
+  }
+}
+```
+
+Nesse ponto, não é possível fazer`Widget activeScreen = const StartScreen(switchScreen);`. Vai dar um erro. Não é possível inicializar uma variável de instância com um ponteiro para um método da própria classe. Para resolver esse problema usamos o método `initState`.
+
+```dart
+//meu_app.dart
+class _MeuAppState extends State<MeuApp> {
+
+  Widget? activeScreen;
+
+  @override
+  void initState() {
+    super.initState();
+    activeScreen = StartScreen(switchScreen);
+  }
+
+  void switchScreen() {
+    setState(() { 
+      activeScreen = const SecondScreen();
+    });
+  }
+
+  ...
+```
+
 ## Widegets
 
 Há um catálogo de widgets na documentação do flutter.
@@ -199,6 +322,34 @@ class MyApp extends StatelessWidget {
   }
 }
 ```
+
+### Container
+
+Serve para aplicar um padrão visual a todas as telas da aplicação.
+
+```dart
+MaterialApp(
+  home: Scaffold(
+    body: Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Color.fromARGB(...),
+            Color.fromARGB(...),
+          ],
+          begin: Aligment.topLeft,
+          end: Aligment.bottomRight,
+        ),
+      ),
+    child: const StartScreen(), // custom widget
+    ),
+  ),
+)
+```
+
+### Center
+
+Ocupa toda a tela, e costuma ser um bom primeiro componente de uma arvore, dentro do Scaffold/Container.
 
 ### Column
 
@@ -245,6 +396,30 @@ children: [
 ]
 ```
 
+### Text
+
+```dart
+Text(
+  'Meu texto',
+  style: TextStyle(
+    color: Colors.white,
+    fontSize: 24,
+  ),
+)
+```
+
+### Image
+
+```dart
+Image.asset(
+  'assets/images/imagem.png', // Tem que carregar a imagem no pubspec.yaml
+  width: 300,
+  color: const Color.fromARGB(150, 255, 255, 255), // Essa é uma técnica pra fazer uma imagem 
+                                                   // ficar translúcida. Qto maior o número da 
+                                                   // transparência, maior a solidez.
+)
+```
+
 ### Buttons
 
 #### TextButton
@@ -259,6 +434,22 @@ TextButton(
       fontSize: 28,
     )
   ),
-  child: const Text('Button Text');
+  child: const Text('Button Text'),
+);
+```
+
+#### OutlinedButton com ícone
+
+```dart
+OutlinedButton.icon(
+  onPressed: fazAlgumaCoisa, // Ponteiro para uma função definida na classe. Pode ser (){}.
+  style: OutlinedButton.styleFrom(
+    foregroundColor: Colors.white,
+    textStyle: const TextStyle(
+      fontSize: 28,
+    )
+  ),
+  icon: const Icon(Icons.arrow_right_alt),
+  label: const Text('Button Text'),
 );
 ```
