@@ -289,6 +289,20 @@ class _MeuAppState extends State<MeuApp> {
   ...
 ```
 
+### Map
+
+É uma função presente nos objetos de lista que permite converter cada elemento de uma lista em alguma outra coisa.
+
+Assim, digamos que temos uma lista de strings onde cada elemento é uma opção de resposta a uma pergunta, e queremos que cada elemento dessa lista de respostas seja um botão a ser colocado na tela:
+
+```dart
+perguntaCorrente.respostas.map((item){
+  return BotaoResposta(item);
+})
+```
+
+map retorna um objeto do tipo Iterable. Para obter os elementos em forma de lista, usa o operador `...`: `...perguntaCorrente.respostas.map(...)`.
+
 ## Widegets
 
 Há um catálogo de widgets na documentação do flutter.
@@ -372,6 +386,40 @@ Center(
 );
 ```
 
+Ou dentro de uma SizedBox com a config abaixo:
+
+```dart
+SizedBox(
+  width: double.infinity,
+  child: Column(
+    ...
+  ),
+);
+```
+
+Agora imagine uma coluna contendo botões. Para que a largura de cada botão ocupe toda a largura da coluna faz:
+
+```dart
+Column(
+  mainAxisSize: MainAxisSize.min, // Provoca a centralização vertical do conteúdo.
+  crossAxisAlignments: CrossAxisAlignment.stretch,
+  children: [
+    ... // Lista de widgets a serem empilhados
+  ],
+);
+```
+
+Para colocar espaços entre a coluna e as bordas da tela, coloca a coluna dentro de um Container:
+
+```dart
+Container(
+  margin: const EdgeInsets.all(40),
+  child: Column(
+    ...
+  ),
+);
+```
+
 ### SizedBox - Espaçamento entre Widgets
 
 Pode ser feito com a propriedade `padding` presente na maior parte dos widgets.
@@ -405,6 +453,7 @@ Text(
     color: Colors.white,
     fontSize: 24,
   ),
+  textAlign: TextAlign.center,
 )
 ```
 
@@ -451,5 +500,25 @@ OutlinedButton.icon(
   ),
   icon: const Icon(Icons.arrow_right_alt),
   label: const Text('Button Text'),
+);
+```
+
+#### ElevatedButton com bordas arredondadas
+
+```dart
+ElevatesButton(
+  onPressed: fazAlgumaCoisa, // Ponteiro para uma função definida na classe. Pode ser (){}.
+  style: ElevatedButton.styleFrom(
+    padding: const EdgeInsets.symmetric( // Espaços em volta do texto do botão
+      vertical: 10,
+      horizontal: 40,
+    ),
+    foregroundColor: Colors.white,
+    backgroundColor: Colors.fromARGB(...),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(40),
+    ),
+  ),
+  child: const Text('Button Text'),
 );
 ```
