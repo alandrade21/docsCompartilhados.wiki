@@ -1,3 +1,41 @@
+- [Instalação](#instalação)
+- [Novo projeto](#novo-projeto)
+- [Linguagem Dart](#linguagem-dart)
+  - [Nome dos arquivos](#nome-dos-arquivos)
+  - [Formatando o código](#formatando-o-código)
+  - [Impressão no console](#impressão-no-console)
+  - [Named parameters](#named-parameters)
+  - [Wrapping widgets](#wrapping-widgets)
+  - [Listas e Mapas](#listas-e-mapas)
+  - [Variáveis](#variáveis)
+  - [Const](#const)
+  - [Construtores](#construtores)
+  - [Imagens e Assets](#imagens-e-assets)
+  - [Injetar valores em strings](#injetar-valores-em-strings)
+  - [Stateless widgets](#stateless-widgets)
+  - [Stateful widget](#stateful-widget)
+  - [Lifting State](#lifting-state)
+  - [Funções de Listas](#funções-de-listas)
+    - [Map](#map)
+    - [Where](#where)
+  - [Fontes](#fontes)
+  - [Type Casting](#type-casting)
+  - [Getters e Setters](#getters-e-setters)
+- [Widegets](#widegets)
+  - [Material design](#material-design)
+  - [Container](#container)
+  - [Center](#center)
+  - [Column](#column)
+  - [SizedBox - Espaçamento entre Widgets](#sizedbox---espaçamento-entre-widgets)
+  - [SizedBox - Scrollable Area](#sizedbox---scrollable-area)
+  - [Row](#row)
+  - [Text](#text)
+  - [Image](#image)
+  - [Buttons](#buttons)
+    - [TextButton](#textbutton)
+    - [OutlinedButton com ícone](#outlinedbutton-com-ícone)
+    - [ElevatedButton com bordas arredondadas](#elevatedbutton-com-bordas-arredondadas)
+
 ## Instalação
 
 A instalação do ecossistema flutter é feita seguindo as instruções da [página oficial](https://docs.flutter.dev/get-started/install).
@@ -5,6 +43,10 @@ A instalação do ecossistema flutter é feita seguindo as instruções da [pág
 Atualizações do flutter são feitas pelo comando `flutter upgrade`.
 
 No vsCode usa a flutter extension.
+
+A documentação pode ser encontrada em [Flutter documentation](https://docs.flutter.dev/).
+
+Pacotes para flutter podem ser encontrados em [pub.dev](https://pub.dev/). A instalação pode ser feita via `flutter pub add <nome-do-pacote>`. Esse comando baixa o pacote e insere a entrada do pacote no `pubspec.yaml` na seção `dependencies`.
 
 ## Novo projeto
 
@@ -46,9 +88,11 @@ Durante a codificação vai precisar fazer o wrapping de um widget por outro.
 
 Dá pra fazer isso usando botão direito no widget. Opção refactor. Opção wrap with widget ou direto wrap with com o widget que quiser.
 
-### Listas
+### Listas e Mapas
 
-São criadas com `[]` com elementos separados por vírgula.
+Listas são criadas com `[]` com elementos separados por vírgula.
+
+Elementos de mapas são criados com `{}` com chave e valor separados por `:`. Então um mapa `M<String, String>` teria seus elementos criados com `{'chave':'valor'}`.
 
 ### Variáveis
 
@@ -145,7 +189,7 @@ class MeuWidget extends StatelessWidget {
 }
 ```
 
-### Statefull widget
+### Stateful widget
 
 Serve quando uma variável interna muda e, por isso, a renderização da UI deve mudar.
 
@@ -184,6 +228,40 @@ Stateful widgets tem um ciclo de vida que dispara automaticamente alguns método
 * `initState()`: Executa logos após a inicialização do objeto.
 * `build()`: Executa uma única vez logo após o término da inicialização do objeto e toda vez que `setState()` é chamado.
 * `dispose()`: Executado logo antes da deleção do objeto.
+
+Quando é necessário receber uma variável no widget e utilizá-la na classe interna:
+
+```dart
+class MeuWidget extends StatefulWidget {
+
+  const MeuWidget({super.key, required this.dadoRecebido,});
+
+  final String dadoRecebido;
+  ...
+  @override
+  State<MeuWidget> createState() {
+    return _MeuWidgetState();
+  }
+}
+
+class _MeuWidgetState extends State<MeuWidget> {
+
+  ...
+
+  void trocaControle() {
+    widget.dadoRecebido; // Acessa elementos definidos no widget assim
+
+    setState(() { // Set state atualiza a UI com as alterações de estado.
+      ...
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return //<<código de construção do widget>>
+  }
+}
+```
 
 ### Lifting State
 
@@ -289,7 +367,9 @@ class _MeuAppState extends State<MeuApp> {
   ...
 ```
 
-### Map
+### Funções de Listas
+
+#### Map
 
 É uma função presente nos objetos de lista que permite converter cada elemento de uma lista em alguma outra coisa.
 
@@ -302,6 +382,52 @@ perguntaCorrente.respostas.map((item){
 ```
 
 map retorna um objeto do tipo Iterable. Para obter os elementos em forma de lista, usa o operador `...`: `...perguntaCorrente.respostas.map(...)`.
+
+#### Where
+
+Retorna uma nova lista filtrando objetos da lista original.
+
+```dart
+final correctQuestions = summaryData.where((data){
+  return data['user_answer'] == data['correct_answer'];
+});
+```
+
+Pode ser escrita como uma arrow function:
+
+```dart
+summaryData.where(
+  (data) => data['user_answer'] == data['correct_answer'],
+)
+```
+
+### Fontes
+
+A página [Use a custom font](https://docs.flutter.dev/cookbook/design/fonts) explica como inserir um arquivo de fontes e usar no projeto.
+
+Ou é possível utilizar google fontes usando o pacote google_fonts. As fontes podem ser pesquisadas na [página do google fonts](fonts.google.com).
+
+Lato é uma boa fonte.
+
+### Type Casting
+
+```dart
+Object meuObjeto;
+...
+(meuObjeto as int) + 1;
+```
+
+### Getters e Setters
+
+```dart
+String _minhaPropriedade;
+...
+String get minhaPropriedade {
+  return _minhaPropriedade;
+}
+```
+
+Não acessa como um método, mas como uma variável `var x = minhaPropriedade;`.
 
 ## Widegets
 
@@ -358,6 +484,21 @@ MaterialApp(
     child: const StartScreen(), // custom widget
     ),
   ),
+)
+```
+
+Também serve para aplicar efeitos em partes da aplicação, por exemplo, números dentro de círculos coloridos:
+
+```dart
+Container(
+  width: 30,
+  heigh: 30,
+  alignment: Alignment.center,
+  decoration: BoxDecoration(
+    color: const Color.fromARGB(...),
+    borderRadius: BorderRadius.circular(100),
+  ),
+  child: Text(...),
 )
 ```
 
@@ -442,6 +583,28 @@ children: [
     ...
   ),
 ]
+```
+
+### SizedBox - Scrollable Area
+
+```dart
+SizedBox(
+  height: 300,
+  child: SingleChildScrollView(
+    child: Column(...),
+  ),
+)
+```
+
+### Row
+
+```dart
+Row(children:[
+  Text(...),
+  Expanded( // Column dentro de Row tem que ficar dentro desse cara pra não dar pau.
+    child: Column(...),
+  ),
+],)
 ```
 
 ### Text
