@@ -1,5 +1,6 @@
 - [Instalação](#instalação)
 - [Novo projeto](#novo-projeto)
+- [Debug](#debug)
 - [Linguagem Dart](#linguagem-dart)
   - [Nome dos arquivos](#nome-dos-arquivos)
   - [Formatando o código](#formatando-o-código)
@@ -59,6 +60,12 @@ Esse comando cria a pasta `nome_projeto` junto com o novo projeto.
 Os arquivos de código ficam na pasta `/lib`. O arquivo principal é o `main.dart`.
 
 `pubspec.yaml` é onde fica a declaração dos pacotes e recursos em uso no projeto.
+
+## Debug
+
+Mensagens de erro completas podem ser encontradas no `Debug Console`, no painel inferior de VsCode.
+
+Além disso, via command palette, é possível abrir `Flutter: Open DevTools`. Principalmente utilizar a opção que abre o devtools num browser.
 
 ## Linguagem Dart
 
