@@ -22,6 +22,8 @@
   - [Fontes](#fontes)
   - [Type Casting](#type-casting)
   - [Getters e Setters](#getters-e-setters)
+  - [Enums](#enums)
+  - [Data atual](#data-atual)
 - [Widegets](#widegets)
   - [Material design](#material-design)
   - [Container](#container)
@@ -36,6 +38,7 @@
     - [TextButton](#textbutton)
     - [OutlinedButton com ícone](#outlinedbutton-com-ícone)
     - [ElevatedButton com bordas arredondadas](#elevatedbutton-com-bordas-arredondadas)
+  - [ListView](#listview)
 
 ## Instalação
 
@@ -436,6 +439,18 @@ String get minhaPropriedade {
 
 Não acessa como um método, mas como uma variável `var x = minhaPropriedade;`.
 
+### Enums
+
+```dart
+enum Categoria {food, travel, leisure, work}
+```
+
+### Data atual
+
+```dart
+DateTime.now();
+```
+
 ## Widegets
 
 Há um catálogo de widgets na documentação do flutter.
@@ -568,6 +583,8 @@ Container(
 );
 ```
 
+Column renderiza todos os elementos que aparecerão na coluna em tempo de criação do objeto, mesmo que nem todos os elementos estejam visíveis na tela. Isso não é adequado para mostrar uma lista com muitos elementos (ou com uma quantidade desconhecida de elementos). Nestes casos use o widget `ListView`.
+
 ### SizedBox - Espaçamento entre Widgets
 
 Pode ser feito com a propriedade `padding` presente na maior parte dos widgets.
@@ -691,4 +708,33 @@ ElevatesButton(
   ),
   child: const Text('Button Text'),
 );
+```
+
+### ListView
+
+Funciona como uma column, mas já vem scrollable por padrão. Ao usar como abaixo, vai renderizar todos os elementos na carga do widget, como uma Column, o que não é adequado para muitos elementos ou para uma quantidade desconhecida deles.
+
+```dart
+ListView(
+  children: [
+    ...
+  ],
+)
+```
+
+Para uma quantidade muito grande ou desconhecida de elementos, usa como abaixo:
+
+```dart
+ListView.builder(itemBuilder: (ctx, index){
+  return ...
+})
+```
+
+ou
+
+```dart
+ListView.builder(
+  itemCount: despesas.length, 
+  itemBuilder: (ctx, index) => Text(...),
+)
 ```
