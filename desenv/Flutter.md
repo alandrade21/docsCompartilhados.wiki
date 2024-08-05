@@ -32,6 +32,7 @@
   - [SizedBox - Espaçamento entre Widgets](#sizedbox---espaçamento-entre-widgets)
   - [SizedBox - Scrollable Area](#sizedbox---scrollable-area)
   - [Row](#row)
+  - [Expanded](#expanded)
   - [Text](#text)
   - [Image](#image)
   - [Buttons](#buttons)
@@ -39,6 +40,7 @@
     - [OutlinedButton com ícone](#outlinedbutton-com-ícone)
     - [ElevatedButton com bordas arredondadas](#elevatedbutton-com-bordas-arredondadas)
   - [ListView](#listview)
+  - [Card](#card)
 
 ## Instalação
 
@@ -583,6 +585,19 @@ Container(
 );
 ```
 
+Column dentro de column dá problema. Para evitar o problema tem que usar `Expanded`:
+
+```dart
+Column(
+  children: [
+    ...,
+    Expanded(
+      child: Column(...),
+    ), 
+  ],
+);
+```
+
 Column renderiza todos os elementos que aparecerão na coluna em tempo de criação do objeto, mesmo que nem todos os elementos estejam visíveis na tela. Isso não é adequado para mostrar uma lista com muitos elementos (ou com uma quantidade desconhecida de elementos). Nestes casos use o widget `ListView`.
 
 ### SizedBox - Espaçamento entre Widgets
@@ -629,6 +644,32 @@ Row(children:[
     child: Column(...),
   ),
 ],)
+```
+
+### Expanded
+
+Sempre que for utilizar uma lista dentro de outra lista dá problema de renderização. Para resolver esse problema, usa esse widget.
+
+```dart
+Row(children:[
+  Text(...),
+  Expanded( // Column dentro de Row tem que ficar dentro desse cara pra não dar pau.
+    child: Column(...),
+  ),
+],)
+```
+
+ou
+
+```dart
+Column(
+  children: [
+    ...,
+    Expanded(
+      child: Column(...),
+    ), 
+  ],
+);
 ```
 
 ### Text
@@ -736,5 +777,40 @@ ou
 ListView.builder(
   itemCount: despesas.length, 
   itemBuilder: (ctx, index) => Text(...),
+)
+```
+
+### Card
+
+Colocar espaços entre os elementos de um card, coloca o elemento dentro de um Padding.
+
+```dart
+Card(
+  child: Padding(
+    padding: cont EdgeInsets.symmetric(
+    horizontal: 20,
+    vertical: 16,
+    ),
+    child: Column(
+      children: [
+        Text(despesas.title),
+        const SizedBox(heigh: 4),
+        Row(
+          children: [
+            Text('\$${despesas.amount.toStringAsFixed(2)}'),
+            const Spacer(), // Pega todo o espaço que sobrar, empurrando o próximo conteúdo o máximo 
+                            // possível para o fum da linha
+            Row(
+              children: [
+                Icon(Icons.alarm),
+                const SizedBox(width: 8),
+                Text(despesas.date.toString()),
+              ],
+            ),
+          ],
+        ),
+      ],
+    ),
+  ),
 )
 ```
