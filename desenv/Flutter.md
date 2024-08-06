@@ -23,9 +23,10 @@
   - [Type Casting](#type-casting)
   - [Getters e Setters](#getters-e-setters)
   - [Enums](#enums)
-  - [Data atual](#data-atual)
+  - [Funções de Data](#funções-de-data)
 - [Widegets](#widegets)
   - [Material design](#material-design)
+  - [Scaffold](#scaffold)
   - [Container](#container)
   - [Center](#center)
   - [Column](#column)
@@ -41,6 +42,7 @@
     - [ElevatedButton com bordas arredondadas](#elevatedbutton-com-bordas-arredondadas)
   - [ListView](#listview)
   - [Card](#card)
+  - [Modal Overlay](#modal-overlay)
 
 ## Instalação
 
@@ -447,11 +449,15 @@ Não acessa como um método, mas como uma variável `var x = minhaPropriedade;`.
 enum Categoria {food, travel, leisure, work}
 ```
 
-### Data atual
+### Funções de Data
+
+Dta atual:
 
 ```dart
 DateTime.now();
 ```
+
+Para formatação de datas usa o pacote de terceiros [Intl](https://pub.dev/packages/intl). Usa a classe `DateFormat`.
 
 ## Widegets
 
@@ -476,6 +482,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
+      theme: ThemeData(useMaterial3: true),
       home: Scaffold(
         backgroundColor: Colors.deepPurple,
         body: Center(
@@ -485,6 +492,27 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+```
+
+### Scaffold
+
+Fornece vários suportes ao design da aplicação.
+
+Barra no topo da aplicação:
+
+```dart
+Scaffold(
+  appBar: AppBar(
+    title: cont Text('Meu título'),
+    actions: [ // lista de botões no topo da aplicação, tipicamente.
+      IconButton(
+        onPressed: (){},
+        icon: Icon(Icons.add),
+      ),
+    ],
+  ),
+  body: ...
+)
 ```
 
 ### Container
@@ -812,5 +840,16 @@ Card(
       ],
     ),
   ),
+)
+```
+
+### Modal Overlay
+
+Mostra um com o método `showModalBottomSheet(context: context, builder: builder)`.
+
+```dart
+showModalBottomSheet(
+  context: context, 
+  builder: (ctx) => // Conteúdo da modal
 )
 ```
