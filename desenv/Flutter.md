@@ -43,6 +43,7 @@
   - [ListView](#listview)
   - [Card](#card)
   - [Modal Overlay](#modal-overlay)
+  - [TextField](#textfield)
 
 ## Instalação
 
@@ -853,3 +854,29 @@ showModalBottomSheet(
   builder: (ctx) => // Conteúdo da modal
 )
 ```
+
+Para fechar o overlay, em algum lugar do código do overlay chama `Navigator.pop(context)`.
+
+### TextField
+
+```dart
+final _meuCampoController = TextEditingController();
+
+@override // apenas em statefull widgets
+void dispose() {
+  _meuCampoController.dispose();
+  super.dispose();
+}
+TextField(
+  onChanged: () {}, // Responde a cada tecla digitada
+  controller: _meuCampoController, // Forma adequada de obter o valor do campo. 
+                                   // Acima apenas um exemplo.
+  maxlength: 50,
+  decoration: InputDecoration(
+    prefixText: '\$ ',
+    label: Text(...) // Label do campo
+  ),
+)
+```
+
+Quando for necessário, faz um `_meuCampoController.text` para pegar o valor do campo.
