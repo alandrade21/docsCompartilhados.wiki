@@ -701,6 +701,8 @@ Column(
 );
 ```
 
+TextField dentro de Row tb precisa de Expanded.
+
 ### Text
 
 ```dart
@@ -880,3 +882,73 @@ TextField(
 ```
 
 Quando for necessário, faz um `_meuCampoController.text` para pegar o valor do campo.
+
+### DatePicker
+
+```dart
+Row(
+  children: [
+    const Text('Selecione a data'),
+    IconButton(
+      onPressed: _mostrarDatePicker,
+      icon: const Icon(
+        Icons.calendar_month,
+      ),
+    ),
+  ],
+)
+```
+
+```dart
+void _presentDatePicker() {
+  ...
+  showDatePicker(
+    context: context, 
+    initialDate:initialDate, 
+    firstDate: firstDate, 
+    lastDate: lastDate
+  ).then((value) {
+    ... // Faz alguma coisa com o valor da data escolido no picker
+  },);
+  ...
+}
+```
+
+Outra forma de trabalhar é com async/await
+
+```dart
+...
+DateTime? _selectedDate;
+...
+void _presentDatePicker() async{
+  ...
+  final dataEscolhida = await showDatePicker(
+    context: context, 
+    initialDate:initialDate, 
+    firstDate: firstDate, 
+    lastDate: lastDate
+  );
+  ...
+  setState(() {
+    _selectedDate = dataEscolhida;
+  });
+}
+```
+
+A Tela, na versão final:
+
+```dart
+Row(
+  children: [
+    const Text(_selectedDate == null ? 'Nenhuma data selecionada': formatter.format(_selectedDate!),),
+    IconButton(
+      onPressed: _mostrarDatePicker,
+      icon: const Icon(
+        Icons.calendar_month,
+      ),
+    ),
+  ],
+)
+```
+
+A `!` no fim de `_selectedDate!` é para endereçar o erro que diz que a variável não pode ser nula. A `!` garante ao compilador que nesse ponto essa variável estará preenchida.
