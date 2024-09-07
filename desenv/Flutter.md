@@ -32,6 +32,7 @@
   - [Column](#column)
   - [SizedBox - Espaçamento entre Widgets](#sizedbox---espaçamento-entre-widgets)
   - [SizedBox - Scrollable Area](#sizedbox---scrollable-area)
+  - [Spacer](#spacer)
   - [Row](#row)
   - [Expanded](#expanded)
   - [Text](#text)
@@ -40,10 +41,12 @@
     - [TextButton](#textbutton)
     - [OutlinedButton com ícone](#outlinedbutton-com-ícone)
     - [ElevatedButton com bordas arredondadas](#elevatedbutton-com-bordas-arredondadas)
+    - [DropdownButton](#dropdownbutton)
   - [ListView](#listview)
   - [Card](#card)
   - [Modal Overlay](#modal-overlay)
   - [TextField](#textfield)
+  - [DatePicker](#datepicker)
 
 ## Instalação
 
@@ -664,6 +667,25 @@ SizedBox(
 )
 ```
 
+### Spacer
+
+```dart
+Row(
+          children: [
+            Text('\$${despesas.amount.toStringAsFixed(2)}'),
+            const Spacer(), // Pega todo o espaço que sobrar, empurrando o próximo conteúdo o máximo 
+                            // possível para o fum da linha
+            Row(
+              children: [
+                Icon(Icons.alarm),
+                const SizedBox(width: 8),
+                Text(despesas.date.toString()),
+              ],
+            ),
+          ],
+        ),
+```
+
 ### Row
 
 ```dart
@@ -780,6 +802,36 @@ ElevatesButton(
   ),
   child: const Text('Button Text'),
 );
+```
+
+#### DropdownButton
+
+```dart
+MeuEnum _selectedEnum = MeuEnum.algumaCoisa;
+
+...
+
+DropdownButton(
+  items: MeuEnum.values.map(
+    (meuEnum) => DropdownMenuItem(
+      value: meuEnum,
+      child: Text(
+        meuEnum.name,
+      ),
+    ),
+  ).toList(),
+  value: _selectedEnum,
+  onChange: (value) {
+    ...
+
+    if (value == null) {
+      return;
+    }
+    setState(() {
+      _selectedEnum = value;
+    });
+  },
+)
 ```
 
 ### ListView
