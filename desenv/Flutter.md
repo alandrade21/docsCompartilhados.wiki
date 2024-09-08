@@ -30,10 +30,10 @@
   - [Container](#container)
   - [Center](#center)
   - [Column](#column)
+  - [Row](#row)
   - [SizedBox - Espaçamento entre Widgets](#sizedbox---espaçamento-entre-widgets)
   - [SizedBox - Scrollable Area](#sizedbox---scrollable-area)
   - [Spacer](#spacer)
-  - [Row](#row)
   - [Expanded](#expanded)
   - [Text](#text)
   - [Image](#image)
@@ -45,6 +45,7 @@
   - [ListView](#listview)
   - [Card](#card)
   - [Modal Overlay](#modal-overlay)
+  - [Dialogs](#dialogs)
   - [TextField](#textfield)
   - [DatePicker](#datepicker)
 
@@ -117,6 +118,12 @@ Elementos de mapas são criados com `{}` com chave e valor separados por `:`. En
 Uma variável pode ser criada com `var` ao invés de um tipo. Neste caso, o tipo da variável é inferido pela sua inicialização. Mas se a variável não for imediatamente inicializada, ela fica com o tipo `dynamic`. Não é recomendado esse tipo de uso. Variáveis que não são imediatamente inicializadas devem ter seu tipo definido em sua declaração.
 
 Variáveis que tem um tipo mas não são imediatamente inicializadas geram um erro, indicando que seu conteúdo pode ser nulo. Para dizer que `null` é um valor aceitável, o tipo deve terminar com uma `?`: `Aligment? startAlignment;`.
+
+Ao passar uma variável como parâmetro para uma função, o compilador pode reclamar que aquele valor pode estar nulo. Se vc tem certeza que o valor nunca será nulo, coloque um ponto de exclamação, `!`, após o nome da variável:
+
+```dart
+Exemplo(title: _meuTitle!);
+```
 
 ### Const
 
@@ -243,9 +250,9 @@ Elementos cujo nome começa com **underscore** são elementos privados.
 
 Stateful widgets tem um ciclo de vida que dispara automaticamente alguns métodos:
 
-* `initState()`: Executa logos após a inicialização do objeto.
-* `build()`: Executa uma única vez logo após o término da inicialização do objeto e toda vez que `setState()` é chamado.
-* `dispose()`: Executado logo antes da deleção do objeto.
+- `initState()`: Executa logos após a inicialização do objeto.
+- `build()`: Executa uma única vez logo após o término da inicialização do objeto e toda vez que `setState()` é chamado.
+- `dispose()`: Executado logo antes da deleção do objeto.
 
 Quando é necessário receber uma variável no widget e utilizá-la na classe interna:
 
@@ -632,6 +639,17 @@ Column(
 
 Column renderiza todos os elementos que aparecerão na coluna em tempo de criação do objeto, mesmo que nem todos os elementos estejam visíveis na tela. Isso não é adequado para mostrar uma lista com muitos elementos (ou com uma quantidade desconhecida de elementos). Nestes casos use o widget `ListView`.
 
+### Row
+
+```dart
+Row(children:[
+  Text(...),
+  Expanded( // Column dentro de Row tem que ficar dentro desse cara pra não dar pau.
+    child: Column(...),
+  ),
+],)
+```
+
 ### SizedBox - Espaçamento entre Widgets
 
 Pode ser feito com a propriedade `padding` presente na maior parte dos widgets.
@@ -684,17 +702,6 @@ Row(
             ),
           ],
         ),
-```
-
-### Row
-
-```dart
-Row(children:[
-  Text(...),
-  Expanded( // Column dentro de Row tem que ficar dentro desse cara pra não dar pau.
-    child: Column(...),
-  ),
-],)
 ```
 
 ### Expanded
@@ -910,6 +917,26 @@ showModalBottomSheet(
 ```
 
 Para fechar o overlay, em algum lugar do código do overlay chama `Navigator.pop(context)`.
+
+### Dialogs
+
+```dart
+showDialog(
+  context: context,
+  builder: (ctx) => AlertDialog(
+    title: const Text('Título da dialog'),
+    content: ..., // widget de conteúdo
+    actions: [
+      TextButton(
+        onPressed: () {
+          Navigator.pop(ctx);
+        },
+        child: const Text('Okay'),
+      ),
+    ],
+  ),
+)
+```
 
 ### TextField
 
