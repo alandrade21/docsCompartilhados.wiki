@@ -43,6 +43,7 @@
     - [ElevatedButton com bordas arredondadas](#elevatedbutton-com-bordas-arredondadas)
     - [DropdownButton](#dropdownbutton)
   - [ListView](#listview)
+  - [Padding](#padding)
   - [Card](#card)
   - [Modal Overlay](#modal-overlay)
   - [Dialogs](#dialogs)
@@ -870,6 +871,47 @@ ListView.builder(
 )
 ```
 
+Se um item da lista puder ser removido com uma puxada lateral:
+
+```dart
+ListView.builder(
+  itemCount: despesas.length, 
+  itemBuilder: (ctx, index) => Dismissable(
+    key: ValueKey(despesas[index]), // forma de construir um identificador único para o elemento
+    onDismissed: (direction) { // direction é a direção do arraste usado pelo usuário.
+      // aqui remove despesas[index] do banco.
+    },
+    child: ..., 
+  ),
+)
+```
+
+### Padding
+
+```dart
+Padding(
+  padding: const EdgeInsets.all(16),
+  child: ...,
+)
+```
+
+```dart
+Padding(
+  padding: const EdgeInsets.symmetric(
+    horizontal: 20,
+    vertical: 16,
+  ),
+  child:...,
+)
+```
+
+```dart
+Padding(
+  padding: const EdgeInsets.fromLTRB(14, 48, 16, 16),
+  child: ...,
+)
+```
+
 ### Card
 
 Colocar espaços entre os elementos de um card, coloca o elemento dentro de um Padding.
@@ -878,8 +920,8 @@ Colocar espaços entre os elementos de um card, coloca o elemento dentro de um P
 Card(
   child: Padding(
     padding: cont EdgeInsets.symmetric(
-    horizontal: 20,
-    vertical: 16,
+      horizontal: 20,
+      vertical: 16,
     ),
     child: Column(
       children: [
@@ -917,6 +959,15 @@ showModalBottomSheet(
 ```
 
 Para fechar o overlay, em algum lugar do código do overlay chama `Navigator.pop(context)`.
+
+No `showModalBottomSheet` há um parâmetro `isScrollControlled` que se setado para `true` faz o overlay ocupar toda a tela. Se, nessa situação, alguns elementos da tela ficarem cobertos por elementos do aparelho, como câmera, por exemplo, é só colocar um padding em volta do widget construído dentro do overlay, algo como:
+
+```dart
+Padding(
+  padding: const EdgeInsets.fromLTRB(14, 48, 16, 16),
+  child: ...,
+)
+```
 
 ### Dialogs
 
