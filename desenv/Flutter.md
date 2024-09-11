@@ -50,6 +50,9 @@
   - [Dialogs](#dialogs)
   - [ScaffoldMessenger SnackBar](#scaffoldmessenger-snackbar)
   - [DatePicker](#datepicker)
+- [Temas](#temas)
+  - [Color Scheme](#color-scheme)
+  - [Temas para texto](#temas-para-texto)
 
 ## Instalação
 
@@ -507,6 +510,8 @@ class MyApp extends StatelessWidget {
   }
 }
 ```
+
+Para mais detalhes sobre uso de temas, veja a seção [Temas](#temas).
 
 ### Scaffold
 
@@ -1115,3 +1120,103 @@ Row(
 ```
 
 A `!` no fim de `_selectedDate!` é para endereçar o erro que diz que a variável não pode ser nula. A `!` garante ao compilador que nesse ponto essa variável estará preenchida.
+
+## Temas
+
+Durante a criação da janela principal do app, fizemos algo assim:
+
+```dart
+return const MaterialApp(
+  theme: ThemeData(useMaterial3: true), // Em versões mais novas, que já usam material 3 
+                                        // por padrão, não usa isso.
+  home: Scaffold(...),
+),
+```
+
+O uso de um `ThemeData` sobrescreve todo o sistema de temas, usando um tema do zero, ou escolhendo um tema padrão, como no caso acima, o materia 3.
+
+Em versões futuras do flutter, material 3 já pode vir como o tema padrão, então e4ssa linha não será necessária, ainda assim, seria mais interessante fazer algo como:
+
+```dart
+theme: ThemeData().copyWith(useMaterial3: true),
+```
+
+Esse uso não sobrescreve o sistema de temas, ao contrário, ele combina o tema padrão do flutter com as definições em uso no tema escolhido ou configurado, resultando num efeito mais agradável que apenas o tema escolhido puro.
+
+Dessa forma é possível fazer o override de alguns elemento específicos, como, por exemplo:
+
+```dart
+theme: ThemeData().copyWith(
+  useMaterial3: true,
+  scaffoldBackgroundColor: Color.RED,
+),
+```
+
+### Color Scheme
+
+```dart
+// k é um padrão de prefixo para variáveis globais.
+// Color Scheme from seed usa uma cor padrão para suprir todas as variações de cores necessárias
+// para os widgets.
+var kColorScheme = ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 96, 59, 181),);
+
+void main() {
+  runApp(
+    MaterialApp(
+      theme: ThemeData.copyWith(
+        useMaterial3: true,
+        colorScheme: kColorScheme,
+        appBarTheme: const AppBarTheme().copyWith(
+          backgroundColor: kColorScheme.onPrimaryContainer,
+          foregroundColor: kColorScheme.primaryContainer,
+        ),
+        cardTheme: const CardTheme().copyWith(
+          color: kColorScheme.secondaryContainer,
+          margin: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 8,
+          ),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom( // infelizmente ele não segue o padrão copyWith...
+            backgroundColor: kColorScheme.primaryContainer,
+          ),
+        ),
+      ),
+      home: const MeuWidget(),
+    ),
+  );
+}
+```
+
+### Temas para texto
+
+```dart
+void main() {
+  runApp(
+    MaterialApp(
+      theme: ThemeData.copyWith(
+        useMaterial3: true,
+        colorScheme: kColorScheme,
+        appBarTheme: const AppBarTheme().copyWith(
+          backgroundColor: kColorScheme.onPrimaryContainer,
+          foregroundColor: kColorScheme.primaryContainer,
+        ),
+
+        ...
+
+        textTheme: ThemeData().textTheme.copyWith(
+          titleLarge: ThemeData().textTheme.copyWith(
+            fontWeight: FontWeight.normal,
+            color: kColorScheme.onSecondaryContainer,
+            fontSize: 14,
+            // algumas configs não vão funcionar, por exemplo background color, pq ela vem da
+            // config de outros widgets, como, por exemplo, o background color da app bar.
+          ),
+        ),
+      ),
+      home: const MeuWidget(),
+    ),
+  );
+}
+```
