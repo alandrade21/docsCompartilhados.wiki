@@ -43,11 +43,12 @@
     - [ElevatedButton com bordas arredondadas](#elevatedbutton-com-bordas-arredondadas)
     - [DropdownButton](#dropdownbutton)
   - [ListView](#listview)
+  - [Dismissable](#dismissable)
   - [Padding](#padding)
   - [Card](#card)
   - [Modal Overlay](#modal-overlay)
   - [Dialogs](#dialogs)
-  - [TextField](#textfield)
+  - [ScaffoldMessenger SnackBar](#scaffoldmessenger-snackbar)
   - [DatePicker](#datepicker)
 
 ## Instalação
@@ -494,7 +495,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      theme: ThemeData(useMaterial3: true),
+      theme: ThemeData(useMaterial3: true), // Em versões mais novas, que já usam material 3 
+                                            // por padrão, não usa isso.
       home: Scaffold(
         backgroundColor: Colors.deepPurple,
         body: Center(
@@ -569,6 +571,12 @@ Container(
 ### Center
 
 Ocupa toda a tela, e costuma ser um bom primeiro componente de uma arvore, dentro do Scaffold/Container.
+
+```dart
+Center(
+  child: ...,
+)
+```
 
 ### Column
 
@@ -871,6 +879,10 @@ ListView.builder(
 )
 ```
 
+Se um item da lista puder ser removido com uma puxada lateral, veja o elemento [Dismissable](#dismissable).
+
+### Dismissable
+
 Se um item da lista puder ser removido com uma puxada lateral:
 
 ```dart
@@ -885,6 +897,8 @@ ListView.builder(
   ),
 )
 ```
+
+Se quiser mostrar com a opção de desfazer a remoção por puxada, usa uma [snack bar](#scaffoldMessenger-snackBar).
 
 ### Padding
 
@@ -988,6 +1002,25 @@ showDialog(
   ),
 )
 ```
+
+### ScaffoldMessenger SnackBar
+
+Faz aparecer uma mensagem informativa flutuante em algum lugar do scaffold.
+
+```dart
+ScaffoldMessenger.of(context).clearSnackBars(); // Impede o empilhamento de várias mensagens.
+ScaffoldMessenger.of(context).showSnackBar(
+  SnackBar(
+    duration: const Duration(seconds: 3),
+    content: const Text('Coisa foi apagada.'),
+    action: SnackBarAction(
+      label: 'Desfazer',
+      onPressed: () {
+        ... // desfaz a remoção, possivelmente com setState().
+      },
+    ),
+  ),
+)
 
 ### TextField
 
