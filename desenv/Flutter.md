@@ -53,6 +53,8 @@
 - [Temas](#temas)
   - [Color Scheme](#color-scheme)
   - [Temas para texto](#temas-para-texto)
+  - [Estilizando widgets com elementos do tema](#estilizando-widgets-com-elementos-do-tema)
+  - [Dark Mode](#dark-mode)
 
 ## Instalação
 
@@ -166,7 +168,7 @@ Métodos construtores podem ser criados com comportamentos padrão:
 const GradientContainer(this.color1, this.color2, {super.key});
 
 const GradientContainer.purple({super.key})
-    : this.color1 = Colors.deepPurple,
+    : this.color1 = Colors.deepPurple, // : define uma lista de inicialização
       this.color2 = Colors.indigo;
 
 final Color color1;
@@ -1215,6 +1217,58 @@ void main() {
           ),
         ),
       ),
+      home: const MeuWidget(),
+    ),
+  );
+}
+```
+
+### Estilizando widgets com elementos do tema
+
+Estilização normal:
+
+```dart
+Text('meu texto', style: TextStyle(...),),
+```
+
+Usando elementos do tema:
+
+```dart
+Text('meu texto', style: Theme.of(context).textTheme.titleLarge,),
+```
+
+Exemplo de uso:
+
+```dart
+background: Container(
+  color: Theme.of(context).colorScheme.error.withOpacity(0.75),
+  margin: EdgeInsets.symmetric(
+    horizontal: Theme.of(context).cardTheme.margin!.horizontal,
+  ),
+),
+```
+
+### Dark Mode
+
+```dart
+var kColorScheme = ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 96, 59, 181),);
+
+var kDarkColorScheme = ColorScheme.fromSeed(
+  brightness: Brightness.dark,
+  seedColor: const Color.fromARGB(255, 5, 99, 125),
+);
+
+void main() {
+  runApp(
+    MaterialApp(
+      darkTheme: ThemeData.dark().copyWith(
+        useMaterial3: true,
+        colorScheme: kDarkColorScheme,
+      ),
+      theme: ThemeData.copyWith(
+        ...
+      ),
+      // themeMode: ThemeMode.system, //default. Não precisa setar.
       home: const MeuWidget(),
     ),
   );
