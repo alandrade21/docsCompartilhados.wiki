@@ -55,6 +55,13 @@
   - [Temas para texto](#temas-para-texto)
   - [Estilizando widgets com elementos do tema](#estilizando-widgets-com-elementos-do-tema)
   - [Dark Mode](#dark-mode)
+- [Responsividade](#responsividade)
+  - [Travar a orientação](#travar-a-orientação)
+  - [Update a UI com base no espaço disponíve](#update-a-ui-com-base-no-espaço-disponíve)
+  - [Problema com teclado cobrindo UI](#problema-com-teclado-cobrindo-ui)
+  - [Safe area](#safe-area)
+  - [Layout builder](#layout-builder)
+  - [Descobrir a plataforma](#descobrir-a-plataforma)
 
 ## Instalação
 
@@ -748,6 +755,14 @@ Column(
 
 TextField dentro de Row tb precisa de Expanded.
 
+O problema aqui é chamado de **size constraint**. Por exemplo, um `Column` ocupa de altura o máximo que ele puder, e de largura só o suficiente para acomodar os widgets filhos. Isso significa que o `Column` tem que estar dentro de um parent que restrinja a altura, senão ele fura os limites da tela. Por isso a raiz da árvore de widget é um `Scaffold`, cuja altura é a altura máxima do aparelho, e a largura é a largura máxima do aparelho.
+
+Nessa situação, a altura do `Column` será limitada pela altura do `Scaffold` de forma que a altura do `Column` será a altura máxima do aparelho.
+
+No caso de um widget que ocupe o máximo espaço possível, como o `Column`, dentro de outro que também tem essa mesma característica, o resultado é o estouro dos limites da tela, e a UI não é renderizada.
+
+O uso do `Expanded` resolve esse problema, fornecendo os limites necessários para a renderização dos widgets que ocupam o máximo espaço possível.
+
 ### Text
 
 ```dart
@@ -1272,5 +1287,110 @@ void main() {
       home: const MeuWidget(),
     ),
   );
+}
+```
+
+## Responsividade
+
+### Travar a orientação
+
+```dart
+import 'package:flutter/services.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+  ])then(() {
+    (fn) {
+      runApp(...);
+    }
+  });
+}
+```
+
+### Update a UI com base no espaço disponíve
+
+```dart
+@override
+Widget build(BuildContext context) {
+  final width = MediaQuery.of(context).size.width;
+
+  ...
+
+  return Scaffold(
+    ...
+
+    body: width < 600 ? Column(
+      ...
+    ) : Row(
+      ...
+    ),
+  );
+}
+```
+
+### Problema com teclado cobrindo UI
+
+```dart
+@override
+Widget build(BuildContext context) {
+  final keyboardSpace = MediaQuery.of(context).viewInsets.bottom;
+  return SizedBox( // Para evitar um bug estranho depois que o teclado fecha.
+    height: double.infinity,
+    child: SingleChildScrollView( // Para fazer com que a área fora do teclado seja scrollable.
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(16, 48, 16, keyboardSpace + 16),
+        ...
+      )
+    )
+  );
+}
+```
+
+### Safe area
+
+Evita a área opcupada por dispositivos que ocupem a tela, como câmeras.
+
+```dart
+showModalBottomSheet(
+  useSafeArea: true;
+  ...
+);
+```
+
+### Layout builder
+
+Usa apenas quando um widget precisa estar ciente do tamanho do parent, e não da tela toda.
+
+```dart
+@override
+Widget build(BuildContext context) {
+  return LayoutBuilder(builder: (ctx, constraints) {
+    final width = constraints.maxWidth;
+
+    return MeuWidget(
+      ...
+
+      if (width >= 600) // sintaxe sem chaves
+        Row(...) // Renderiza de um jeito
+      else
+        Text(...) // Renderiza de outro
+    );
+  });
+}
+```
+
+### Descobrir a plataforma
+
+```dart
+import 'dart:io';
+
+...
+
+if(Platform.isIOS) {
+  ...
+} else {
+  ...
 }
 ```
