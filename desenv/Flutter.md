@@ -24,6 +24,7 @@
   - [Getters e Setters](#getters-e-setters)
   - [Enums](#enums)
   - [Funções de Data](#funções-de-data)
+  - [Keys](#keys)
 - [Widegets](#widegets)
   - [Material design](#material-design)
   - [Scaffold](#scaffold)
@@ -302,6 +303,8 @@ class _MeuWidgetState extends State<MeuWidget> {
 }
 ```
 
+Mantenha esse tipo de widget o menor possível, somente com aquilo que, de fato, precisa mudar. Todo o resto vai para um stateless.
+
 ### Lifting State
 
 Imagine que temos uma tela principal, StartScreen, e a partir dela precisamos navegar para uma segunda tela, SecondScreen.
@@ -483,6 +486,36 @@ DateTime.now();
 ```
 
 Para formatação de datas usa o pacote de terceiros [Intl](https://pub.dev/packages/intl). Usa a classe `DateFormat`.
+
+### Keys
+
+São usadas para conectar a árvore de widgets com a árvore de elementos, quando existirem estados ligados aos elementos e for necessário mudar a ordem dos widgets. Nesse caso é necessário setar uma key nos dados do widget.
+
+É uma boa prática sempre aceitar `{super.key}` no construtor dos widgets. Isso facilita a vida qdo uma key precisar ser utilizada.
+
+```Dart
+class MeuWidget extends StatelessWidget {
+  const MeuWidget(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build (context) {
+    ...
+  }
+}
+...
+
+// Criando um novo MeuWidget
+var texto = 'lalala';
+
+MeuWidget(
+  key: ValueKey(texto), // O valor usado aqui deve ser um identificador único.
+  texto,
+)
+```
+
+Outra opção é usar um `key: ObjectKey(objeto)` para criar a chave, passando todo um objeto de identificador.
 
 ## Widegets
 
