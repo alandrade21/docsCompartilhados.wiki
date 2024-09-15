@@ -1271,6 +1271,25 @@ void main() {
 }
 ```
 
+Tema de texto com google fonts:
+
+```dart
+void main() {
+  runApp(
+    MaterialApp(
+      theme: ThemeData.copyWith(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          brightness: Brightness.dark,
+          seedColor: const Color.fromARGB(255, 131, 57, 0),
+        ),
+        textTheme: GoogleFonts.latoTextTheme(), // Tem que instalar o pacote google_fonts
+      ),
+      home: const MeuWidget(),
+    ),
+  );
+```
+
 ### Estilizando widgets com elementos do tema
 
 Estilização normal:
