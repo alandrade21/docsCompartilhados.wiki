@@ -44,6 +44,7 @@
     - [ElevatedButton com bordas arredondadas](#elevatedbutton-com-bordas-arredondadas)
     - [DropdownButton](#dropdownbutton)
   - [ListView](#listview)
+  - [GridView](#gridview)
   - [Dismissable](#dismissable)
   - [Padding](#padding)
   - [Card](#card)
@@ -521,6 +522,8 @@ Outra opção é usar um `key: ObjectKey(objeto)` para criar a chave, passando t
 
 Há um catálogo de widgets na documentação do flutter.
 
+Para organizar, separa widgets de tela (chamados screens) de widgets que contém componentes que formarão uma tela. Guarde esses dois em pastas separadas (widgets e screens).
+
 ### Material design
 
 Flutter por default usa google [material design](material.io).
@@ -935,6 +938,22 @@ ListView.builder(
 ```
 
 Se um item da lista puder ser removido com uma puxada lateral, veja o elemento [Dismissable](#dismissable).
+
+### GridView
+
+```dart
+GridView(
+  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 2 // Coloca duas colunas na grid.
+    childAspectRatio: 3/2,
+    crossAxisSpacing: 20,
+    mainAxisSpacing: 20,
+  ),
+  children: [ 
+    //widgets da grid
+  ],
+)
+```
 
 ### Dismissable
 
