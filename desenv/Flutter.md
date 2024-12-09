@@ -25,11 +25,10 @@
   - [Enums](#enums)
   - [Funções de Data](#funções-de-data)
   - [Keys](#keys)
-- [Widegets](#widegets)
-  - [Material design](#material-design)
+  - [Navegação entre screens](#navegação-entre-screens)
   - [Scaffold](#scaffold)
   - [Container](#container)
-  - [Center](#center)
+  - [InkWell - Fazendo com que elementos de um container sejam clicáveis](#inkwell---fazendo-com-que-elementos-de-um-container-sejam-clicáveis)
   - [Column](#column)
   - [Row](#row)
   - [SizedBox - Espaçamento entre Widgets](#sizedbox---espaçamento-entre-widgets)
@@ -518,6 +517,21 @@ MeuWidget(
 
 Outra opção é usar um `key: ObjectKey(objeto)` para criar a chave, passando todo um objeto de identificador.
 
+### Navegação entre screens
+
+```dart
+class ScreenA extends StatelessWidget {
+  const ScreenA({super.key});
+
+  void _gotToB(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (ctx) => ScreenB(),
+      ),
+    );
+  }
+}
+
 ## Widegets
 
 Há um catálogo de widgets na documentação do flutter.
@@ -617,6 +631,29 @@ Container(
   child: Text(...),
 )
 ```
+
+Outro efeito que fica bom é fazer um gradiente da mesma cor com opacidades diferentes. Por exemplo:
+
+```dart
+gradient: LinearGradient(
+  colors: [
+    Color.fromARGB(...).withOpacity(0.55),
+    Color.fromARGB(...).withOpacity(0.9),
+  ],
+  begin: Aligment.topLeft,
+  end: Aligment.bottomRight,
+),
+```
+
+### InkWell - Fazendo com que elementos de um container sejam clicáveis
+
+```dart
+InkWell (
+  onTap: (){}, // Isso aqui é um listener
+  splashColor: Theme.of(context).primaryColor,
+  borderRadius: BorderRadius.circular(16),
+  child: Container(...)
+)
 
 ### Center
 
