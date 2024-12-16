@@ -51,6 +51,7 @@
   - [Dialogs](#dialogs)
   - [ScaffoldMessenger SnackBar](#scaffoldmessenger-snackbar)
   - [DatePicker](#datepicker)
+  - [Stack](#stack)
 - [Temas](#temas)
   - [Color Scheme](#color-scheme)
   - [Temas para texto](#temas-para-texto)
@@ -1044,6 +1045,12 @@ Colocar espaços entre os elementos de um card, coloca o elemento dentro de um P
 ```dart
 Card(
   child: Padding(
+    margin: const EdgeInsets.all(8),
+    shape: RoundRectangleBorder(
+      borderRadius: BorderRadius.circular(8),
+    ),
+    clipBehavior: Clip.hardEdge, // Força a aplicação do shape no card.
+    elevation: 2,
     padding: cont EdgeInsets.symmetric(
       horizontal: 20,
       vertical: 16,
@@ -1226,6 +1233,51 @@ Row(
 ```
 
 A `!` no fim de `_selectedDate!` é para endereçar o erro que diz que a variável não pode ser nula. A `!` garante ao compilador que nesse ponto essa variável estará preenchida.
+
+### Stack
+
+Serve para colocar widgets empilhados no eixo z.
+
+```dart
+Stsack(
+  children:[// Componentes no início da lista estão na base da pilha
+    FadeInImage(
+      placeholder: MemoryImage(KTransparentImage), 
+      //KTransparentImage vem do pacote transparent_image instalado do repositório
+      image: NetworkImage(url),
+      fit: BoxFit.cover, // evita q a imagem seja distorcida.
+      height: 200,
+      width: double.infinity,
+    ),
+    Positioned( // Diz a posição relativa desse widget sobre o anterior.
+      bottom: 0,
+      left: 0,
+      right: 0,
+      child: Container(
+        color: Colors.black54, //Coloca um fundo preto levemente transparente atrás do texto
+        child: Column(
+          children: [
+            Text(
+              '...',
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              softWrap: true,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 12),
+            ...
+          ],
+        ),
+      ),
+    ),
+  ],
+)
+```
 
 ## Temas
 
