@@ -10,6 +10,7 @@
   - [Listas e Mapas](#listas-e-mapas)
   - [Variáveis](#variáveis)
   - [Const](#const)
+  - [Checagem de nulidade](#checagem-de-nulidade)
   - [Construtores](#construtores)
   - [Imagens e Assets](#imagens-e-assets)
   - [Injetar valores em strings](#injetar-valores-em-strings)
@@ -26,6 +27,8 @@
   - [Funções de Data](#funções-de-data)
   - [Keys](#keys)
   - [Navegação entre screens](#navegação-entre-screens)
+- [Widegets](#widegets)
+  - [Material design](#material-design)
   - [Scaffold](#scaffold)
   - [Container](#container)
   - [InkWell - Fazendo com que elementos de um container sejam clicáveis](#inkwell---fazendo-com-que-elementos-de-um-container-sejam-clicáveis)
@@ -52,6 +55,8 @@
   - [ScaffoldMessenger SnackBar](#scaffoldmessenger-snackbar)
   - [DatePicker](#datepicker)
   - [Stack](#stack)
+  - [ListTile](#listtile)
+  - [SwitchListTile](#switchlisttile)
 - [Temas](#temas)
   - [Color Scheme](#color-scheme)
   - [Temas para texto](#temas-para-texto)
@@ -146,6 +151,14 @@ Exemplo(title: _meuTitle!);
 Declara coisas que são constantes em tempo de compilação. Por isso podem ser reutilizadas sempre que aparecerem no código.
 
 Constantes que não são constantes em tempo de compilação, mas em tempo de execução, devem ser declaradas com `final`.
+
+### Checagem de nulidade
+
+O operador `??` faz essa checagem de nulidade:
+
+```dart
+<variável> ?? <o que fazer se for nula>
+```
 
 ### Construtores
 
@@ -532,6 +545,31 @@ class ScreenA extends StatelessWidget {
     );
   }
 }
+```
+
+Para substituir a janela ao invés de empilhar, usa `pushReplacement` ao invés de `push`.
+
+Para retornar valores entre janelas, digamos, de uma tela de parâmetros de configuração para a tela anterior, ao apertar o voltar, encapsula os componentes da tela com o widget abaixo:
+
+```dart
+PopScope(
+  canPop: false,
+  onPopInvokedWithResult: (bool didPop, dynamic result) {
+    if(didPop) return;
+      Navigator.of(context).pop({ // Valores a serem retornados
+        valorA: _variavelValorA,
+        valorB: _variavelValorB,
+      });
+    },
+    child: Column(...) // componentes que manipulam os valores acima
+),
+```
+
+Para receber esses valores, o empilhamento da janela muda:
+
+```dart
+final result = await Navigator.of(context).push<Map<string, bool>>(...);
+```
 
 ## Widegets
 
@@ -591,6 +629,101 @@ Scaffold(
     ],
   ),
   body: ...
+)
+```
+
+Barra na base da aplicação:
+
+```dart
+class ...
+...
+int _selectedPageIndex = 0;
+...
+void _selectPage(int index) {
+  setState(() {
+    _selectedPageIndex = index;
+  });
+}
+...
+Scaffold(
+  appBar: AppBar(...),
+  body: ...,
+  bottomNavigationBar: bottomNavigationBar(
+    onTap: (index) {...},
+    currentIndex: _selectedPageIndex,
+    items: const [
+      bottomNavigationBarItem(icon: Icon(Icons.set_meal), label:''),
+      bottomNavigationBarItem(icon: icon, label:''),
+    ],
+  ),
+)
+```
+
+Side drawer:
+
+```dart
+Scaffold(
+  appBar: AppBar(...),
+  drawer: Drawer(
+    child: Column(children: [
+      DrawerHeader(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Theme.of(context).colorScheme.primaryContainer,
+              Theme.of(context).colorScheme.primaryContainer.withOpacity(0.8),
+            ],
+            begin: Alignment.topLeft,
+            end: Aligment.bottomRight,
+          ),
+        ),
+        child: Row(
+          Children: [
+            Icon(
+              Icons.fastfood, 
+              size: 48, 
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(width: 18),
+            Text(
+              'Meu título',
+              style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                color:Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          ],
+        ),
+    ],),
+    ListTile(
+      leading: Icon(
+        Icons.restaurant,
+        size: 26, 
+        color: Theme.of(context).colorScheme.onBackground,
+      ),
+      title: Text(
+        'Meals',
+        style: Theme.of(context).colorScheme.onBackground,
+        fontsize:24,
+      ),
+      onTap: () {},
+    ),
+    ListTile(
+      leading: Icon(
+        Icons.settings,
+        size: 26, 
+        color: Theme.of(context).colorScheme.onBackground,
+      ),
+      title: Text(
+        'Filters',
+        style: Theme.of(context).colorScheme.onBackground,
+        fontsize:24,
+      ),
+      onTap: () {},
+    ),
+  ),
+  body: ...,
+  bottomNavigationBar: bottomNavigationBar(...),
 )
 ```
 
@@ -1276,6 +1409,77 @@ Stsack(
       ),
     ),
   ],
+)
+```
+
+### ListTile
+
+Widget de conveniência para contar itens de uma lista, sem precisar usar row;
+
+```dart
+Column(children: [
+  ListTile(
+    leading: Icon(
+      Icons.restaurant,
+      size: 26, 
+      color: Theme.of(context).colorScheme.onBackground,
+    ),
+    title: Text(
+      'Meals',
+      style: Theme.of(context).colorScheme.onBackground,
+      fontsize:24,
+    ),
+    onTap: () {},
+  ),
+  ListTile(
+    leading: Icon(
+      Icons.settings,
+      size: 26, 
+      color: Theme.of(context).colorScheme.onBackground,
+    ),
+    title: Text(
+      'Filters',
+      style: Theme.of(context).colorScheme.onBackground,
+      fontsize:24,
+    ),
+    onTap: () {},
+  ),
+)
+```
+
+### SwitchListTile
+
+Widget de conveniência para montar itens de uma lista onde cada item da lista pode ser selecionado.
+
+```dart
+class...
+...
+var _glutenFreeFilterSet = false;
+...
+Column(children: [
+  SwitchListTile(
+    value: _glutenFreeFilterSet,
+    onChanged: (newValue) {
+      setState(() {
+        _glutenFreeFilterSet = newValue;
+      });
+    },
+    title: Text(
+      'Gluten-free',
+      style: Theme.of(context).textTheme.titleLarge!.copyWith(
+        color: Theme.of(context).colorScheme.onBackground,
+      ),
+    ),
+    subtitle: Text(
+      'Little explanation...',
+      style: Theme.of(context).textTheme.labelMedium!.copyWith(
+        color: Theme.of(context).colorScheme.onBackground,
+      ), 
+    ),
+    activeColor: Theme.of(context).colorScheme.tertiary,
+    contentPadding: const EdgeInsets.only(left: 34, right: 22),
+  ),
+  ...
 )
 ```
 
