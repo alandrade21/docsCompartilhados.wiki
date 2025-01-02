@@ -146,6 +146,12 @@ Ao passar uma variável como parâmetro para uma função, o compilador pode rec
 Exemplo(title: _meuTitle!);
 ```
 
+Uma variável que será inicializada antes do seu primeiro uso (no initState, por exemplo), pode ser declarada com `late` ao invés de `var`. Neste caso ainda tem que ter um tipo:
+
+```dart
+late AnimationController _animationController;
+```
+
 ### Const
 
 Declara coisas que são constantes em tempo de compilação. Por isso podem ser reutilizadas sempre que aparecerem no código.
