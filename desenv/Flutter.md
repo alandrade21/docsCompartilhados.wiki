@@ -57,6 +57,7 @@
   - [Stack](#stack)
   - [ListTile](#listtile)
   - [SwitchListTile](#switchlisttile)
+  - [Forms](#forms)
 - [Temas](#temas)
   - [Color Scheme](#color-scheme)
   - [Temas para texto](#temas-para-texto)
@@ -1486,6 +1487,107 @@ Column(children: [
     contentPadding: const EdgeInsets.only(left: 34, right: 22),
   ),
   ...
+)
+```
+
+### Forms
+
+```dart
+...
+final _formKey = GlobalKey<FormState>();
+...
+Form(
+  key: _formKey;
+  child: Column(
+    children: [
+      TextFormField(
+        maxLength: 50,
+        decoration: const InputDecoration(
+          label: Text('Name'),
+        ),
+        initialValue: 'alguma coisa',
+        validator: (value) {
+          if (value == null || 
+              value.isEmpty) || 
+              value.trim().length <= 1 || 
+              value.trim().length > 50){
+            return 'Must be between 1 and 50 characters.';
+          }
+          return null;
+        },
+        onSaved: (value) {
+          // Aqui tira do form e coloca nas variáveis.
+          _enteredName = value!;
+        }
+      ),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        Children: [
+          Expanded(
+            child: TextFormField(
+              decoration: const InputDecoration(
+                label: Text('Quantity'),
+              ),
+              keyboardType: TextInputType.number,
+              initialValue: '1',
+              validator: (value) {
+                if (value == null || 
+                    value.isEmpty) || 
+                    int.tryParse(value) == null || 
+                    int.tryParse(value)! <= 0) {
+                  return 'Must be a valid, positive number.';
+                }
+                return null;
+              },
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: DropdownButtonFormField(
+              items: [
+                for (final category in categories.entries)
+                  DropdownMenuItem(
+                    value: category.value,
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 16,
+                          heigh: 16,
+                          color: category.value.color,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(category.value.title),
+                      ],
+                    ),
+                  ),
+              ], 
+              onChanged: (value) {},
+            ),
+          ),
+        ],
+      ),
+      const SizedBox(heigh: 12),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          TextButton(
+            onPressed: (){
+              _formKey.currentState!.reset();
+            },
+            child: const Text('Reset'),
+          ),
+          ElevatedButton(
+            onPressed: (){
+              if(_formKey.currentState!.validate()) {
+                _formKey.currentState!.save();
+              }
+            },
+            child: const Text('Submit'),
+          ),
+        ],
+      ),
+    ],
+  ),
 )
 ```
 
