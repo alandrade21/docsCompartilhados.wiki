@@ -54,6 +54,7 @@
    1. [SQLite](SQLite)
    1. [TomCat](TomCat)
    1. [VsCode](VsCode)
+   1. [Bash](Bash)
 1. Consoles
    1. PS2
       1. [OPL](OPL)

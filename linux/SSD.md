@@ -1,4 +1,6 @@
-No arquivo `/etc/fstab`, o SSD deve ser montado com a opção `relatime`.
+Os SSDs devem ser formatados com o sistema de arquivos `f2fs`, que é desenhado para tirar vantagem das características do SSD, pra isso instala o pacote `f2fs-tools`.
+
+No arquivo `/etc/fstab`, o SSD deve ser montado com a opção `noatime`.
 
 Install `sysfsutils`.
 
