@@ -1,16 +1,19 @@
 Nesta página:
 
-1. [Instalador de pacotes](#instalador-de-pacotes)
-1. [Inserir chave de repositório](#inserir-chave-de-repositório)
-1. [Listar todos os discos do sistema](#listar-todos-os-discos-do-sistema)
-1. [Listar todos os dispositivos montados](#listar-todos-os-dispositivos-montados)
-1. [Atribuir sudo](#atribuir-sudo)
-1. [Verificar disco](#verificar-disco)
-1. [I/O](#io)
-1. [Mudar o Owner](#mudar-o-owner)
-1. [Alterar o Mapeamento das Pastas de Sistema](#alterar-o-mapeamento-das-pastas-de-sistema)
-1. [Criar Links Simbólicos](#criar-links-simbólicos)
-1. [Resolução da Tela](#resolução-da-tela)
+- [Instalador de pacotes](#instalador-de-pacotes)
+- [Inserir chave de repositório](#inserir-chave-de-repositório)
+- [Listar todos os discos do sistema](#listar-todos-os-discos-do-sistema)
+- [Listar todos os dispositivos montados](#listar-todos-os-dispositivos-montados)
+- [Atribuir sudo](#atribuir-sudo)
+- [Verificar disco](#verificar-disco)
+- [I/O](#io)
+- [Mudar o Owner](#mudar-o-owner)
+- [Alterar o Mapeamento das Pastas de Sistema](#alterar-o-mapeamento-das-pastas-de-sistema)
+- [Criar Links Simbólicos](#criar-links-simbólicos)
+- [Resolução da Tela](#resolução-da-tela)
+- [Versão do Console](#versão-do-console)
+- [Diretório atual no console.](#diretório-atual-no-console)
+- [Limpar tela](#limpar-tela)
 
 ## Instalador de pacotes
 
@@ -82,6 +85,12 @@ Em caso de falha de inicialização, roda:
 e2fsck -y /dev/device com pau
 ```
 
+Para corrigir o problema:
+
+```bash
+fsck -p /dev/device com pau
+```
+
 ## I/O
 
 Para verificar o que está comendo io
@@ -115,3 +124,17 @@ xrandr -s 0
 ```
 
 Caso o jogo seja rodado via um script sh, insira esse comando no final do script.
+
+## Versão do Console
+
+O console padrão (bourne again shell) é o `/bin/bash`.
+
+`/bin/bash --version` informa a versão do bash.
+
+## Diretório atual no console.
+
+`pwd` informa o diretório atual com base na raiz do sistema.
+
+## Limpar tela
+
+`clear` limpa a tela.

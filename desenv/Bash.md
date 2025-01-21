@@ -1,5 +1,5 @@
-### Comandos
+## Versão do Console
 
-`pwd` informa o diretório atual com base na raiz do sistema.
+O console padrão (bourne again shell) é o `/bin/bash`.
 
-`clear` limpa a tela.
+`/bin/bash --version` informa a versão do bash.
