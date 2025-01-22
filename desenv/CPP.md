@@ -1,3 +1,30 @@
+Nesse documento:
+
+- [GCC](#gcc)
+  - [Compilando e linkando em um passo](#compilando-e-linkando-em-um-passo)
+  - [Compilando e linkando em dois passos](#compilando-e-linkando-em-dois-passos)
+- [VSCode](#vscode)
+  - [Build](#build)
+  - [Debug](#debug)
+  - [Easy C++ Project Extension](#easy-c-project-extension)
+- [Linguagem](#linguagem)
+  - [Main Function](#main-function)
+  - [Includes](#includes)
+  - [I/O](#io)
+  - [Tipos](#tipos)
+    - [Modificadores](#modificadores)
+    - [sizeof](#sizeof)
+    - [Constantes](#constantes)
+    - [enums](#enums)
+    - [Structures](#structures)
+    - [Arrays](#arrays)
+  - [Ponteiros](#ponteiros)
+- [Libs Interessantes](#libs-interessantes)
+  - [limits](#limits)
+- [Qt](#qt)
+  - [Core](#core)
+    - [Qt I/O](#qt-io)
+
 ## GCC
 
 Testa se o GCC está instalado com o comando `gcc`.
@@ -128,7 +155,9 @@ Para criar um novo projeto, crie a pasta no disco e abra-a na IDE. Aperte `F1` p
 
 Para rodar o projeto, utilize a opção `Build & Run` na barra de status.
 
-## Main Function
+## Linguagem
+
+### Main Function
 
 O método `int main()` é o ponto de entrada do programa. Se ele não retornar nada, o valor 0 é automaticamente retornado.
 
@@ -136,33 +165,77 @@ Para passar parâmetros via linha de comando, o método main foca assim: `int ma
 
 `argc` é a quantidade de parâmetros passados, uma vez que será necessário acessar memória via o array de ponteiros para strings `argv`.
 
-## Includes
+### Includes
 
 Um include com `<>`, por exemplo `#include <iostrem>`, indica que o arquivo inserido deve ser buscado no diretório padrão do sistema em os arquivos de cabeçalho são armazenados. Tb é possível fornecer um caminho relativo para o cabeçalho importado, nesse caso, ao incés de `<>` usa-se `""`.
 
 Cabeçalhos do C++ geralmente não tem a extensão `.h`, como os do C.
 
-## Tipos
+### I/O
 
-### unsigned
+I/O está na lib `iostream` da STD.
+
+Imprime coisas no console com `cout`.
+
+```c++
+#include <iostream>
+...
+std::cout << "teste" << std::endl;
+```
+
+Pra não ter que ficar repetindo `std::` usa:
+
+```c++
+#include <iostream>
+...
+using namespace std;
+std::cout << "teste" << std::endl;
+```
+
+Entra dados do console com `cin`.
+
+```c++
+using namespace std;
+int age = 0;
+cout << "Please, enter an age:" << endl;
+cin >> age;
+cout << "You entered:" << age << endl;
+```
+
+`cerr` imprime na standard error output.
+
+### Tipos
+
+- `int` para números inteiros. Ocupa 4 bytes.
+- `float` para números decimais com até 7 casas decimais. Ocupa 4 bytes.
+- `double` tb para números demais, mas com até 15 casas decimais. Ocupa 8 bytes.
+- `bool` para booleano. os valores são `true` e `false`. `false` é traduzido para `0` (zero). Ocupa 1 byte.
+- `char` guarda um caractere ASCII. Ocupa 1 byte.
+
+#### Modificadores
+
+- `signed`
+- `unsigned`: Não permite valores negativos.
+- `short`: Meia o tamanho do tipo
+- `long`: Dobra o tamanho do tipo
 
 coloca `unsigned` na frente do tipo para não permitir valores negativos:
 
-```cpp
+```c++
 unsigned int idade;
 ```
 
-### sizeof
+#### sizeof
 
 O operador sizeof diz o tamanho em bytes de um tipo:
 
-```cpp
+```c++
 cout << "Size of int: " << sizeof(int) << endl;
 ```
 
 A linha acima retorna 4, que é o tamanho em bytes do tipo int. É possível fazer o teste numa variável:
 
-```cpp
+```c++
 int value = 10;
 cout << "Size of value: " << sizeof(value) << endl;
 ```
@@ -171,24 +244,68 @@ Dá o mesmo resultado 4 bytes.
 
 `sizeof(string)` retorna 32 bytes, independente da quantidade de caracteres presentes na string. Isso pq `sizeof` mede o tamanho do objeto string, e não da cadeia de caracteres em si.
 
-### Arrays
+#### Constantes
+
+```c++
+const double pi = 3.1415
+```
+
+#### enums
+
+```c++
+enum Color {
+  red,green,blue
+};
+
+Color myColor = Color::blue;
+```
+
+Enums são zero base indexed.
+
+Pode redefinir os indices.
+
+```c++
+enum Color 
+{
+  red = 100,green = 50,blue = 256
+};
+```
+
+#### Structures
+
+Criam data types.
+
+```c++
+struct product
+{
+  int weight;
+  double value;
+  Color color; //enum
+};
+
+product laptop;
+
+laptop.value = 540.87;
+```
+
+#### Arrays
 
 Arrays basta serem declarados. Não é necessário criar como em java.
 
-```cpp
+```c++
 int values[3]; // Cria um array de 3 posições.
 values[0] = 88;
 ```
 
 As posições dos arrays não são inicializadas. Após a criação elas contém lixo. A linha abaixo cria e inicializa um array:
 
-```cpp
+```c++
 int values[3] = {88, 123, 7};
 ```
 
 Para inicializar com o valor default do tipo:
 
-```cpp
+```c++
 int values[3] = {};
 ```
 
@@ -196,7 +313,7 @@ C++ não tem um array index out of bounds. Se vc acessar uma posição além do 
 
 Para saber o tamanho do array em tempo de execução, usa o operador `sizeof`:
 
-```cpp
+```c++
 int values[] = {7, 9, 11};
 
 cout << "Size of values: " << sizeof(values) << "bytes" << endl;
@@ -242,9 +359,34 @@ void f(Vector v, Vector& rv, Vector* pv) {
   int i2 = rv.sz;   // Acessando via referência.
   int i3 = pv->sz;  // Acessando via ponteiro.
 }
+```
 
 ## Libs Interessantes
 
 ### limits
 
 Tem constantes referentes aos valores máximos e mínimos de cada tipo.
+
+## Qt
+
+### Core
+
+Lib `QCoreApplication`.
+
+#### Qt I/O
+
+Imprime coisas no console com `qInfo()`.
+
+```c++
+qInfo() << "Coisa a ser impressa" << "Manis coisa a ser impressa";
+```
+
+`qDebug()` imprime uma mensagem de debug no console.
+
+`qCritical()` imprime uma mensagem de erro crítico no console.
+
+`qFatal()`imprime uma mensagem de erro fatal e crasha o sistema.
+
+`qWarning()` imprime um warning no console.
+
+Dá pra interceptar essas mensagens e fazer um tratamento mais interessante, como mandar pra um arquivo de log.
