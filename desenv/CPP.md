@@ -18,6 +18,7 @@ Nesse documento:
     - [enums](#enums)
     - [Structures](#structures)
     - [Arrays](#arrays)
+  - [IF](#if)
   - [Ponteiros](#ponteiros)
 - [Libs Interessantes](#libs-interessantes)
   - [limits](#limits)
@@ -335,6 +336,18 @@ cout << "Número de linhas: " << sizeof(multidimensional)/sizeof(multidimensiona
 cout << "Número de colunas: " << sizeof(multidimensional[0])/sizeof(string) << endl;
 ```
 
+### IF
+
+```c++
+int age = 0;
+cout << "Enter your age:" << endl;
+cin >> age;
+
+if(age == 0) cout << "erro" << endl;
+```
+
+Se o `cin` acima ler uma string, o `if` resolve como `true`.
+
 ### Ponteiros
 
 `char* p;` declara um ponteiro para um char.
@@ -359,6 +372,14 @@ void f(Vector v, Vector& rv, Vector* pv) {
   int i2 = rv.sz;   // Acessando via referência.
   int i3 = pv->sz;  // Acessando via ponteiro.
 }
+```
+
+Ponteiros são gerenciados pelo programador. É preciso alocar e desalocar memória para eles:
+
+```c++
+Object *o = new Object(); // Alocação da memória
+...
+delete o; // Liberação da memória.
 ```
 
 ## Libs Interessantes
