@@ -14,6 +14,7 @@ Nesta página:
 - [Versão do Console](#versão-do-console)
 - [Diretório atual no console.](#diretório-atual-no-console)
 - [Limpar tela](#limpar-tela)
+- [Converter WEBP em PNG](#converter-webp-em-png)
 
 ## Instalador de pacotes
 
@@ -138,3 +139,17 @@ O console padrão (bourne again shell) é o `/bin/bash`.
 ## Limpar tela
 
 `clear` limpa a tela.
+
+## Converter WEBP em PNG
+
+É necessário ter o pacote `webp` instalado.
+
+```bash
+sudo apt install webp
+```
+
+Rode o comando
+
+```bash
+dwebp <arquivo webp> -o <arquivo png>
+```
