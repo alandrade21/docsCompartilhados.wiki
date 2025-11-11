@@ -1,3 +1,32 @@
+- [Instalação](#instalação)
+  - [Instalando o typescript Globalmente](#instalando-o-typescript-globalmente)
+  - [Instalando o ts local no projeto](#instalando-o-ts-local-no-projeto)
+- [Configuração](#configuração)
+- [ES6](#es6)
+  - [Variáveis](#variáveis)
+  - [Arrow Function](#arrow-function)
+  - [Template String](#template-string)
+  - [Optional Parameters](#optional-parameters)
+  - [Concatenação de Arrays](#concatenação-de-arrays)
+  - [Varargs](#varargs)
+- [Types](#types)
+  - [Atributos Opcionais](#atributos-opcionais)
+  - [Tuplas](#tuplas)
+  - [Enum](#enum)
+  - [Non Nullable Types](#non-nullable-types)
+- [Vários Tipos](#vários-tipos)
+  - [Tipo Any](#tipo-any)
+  - [Third Party Types](#third-party-types)
+- [Never Type](#never-type)
+  - [Compatibilidade entre Tipos](#compatibilidade-entre-tipos)
+- [Debug](#debug)
+- [Classes](#classes)
+  - [Getter \& Setter](#getter--setter)
+- [Read Only Members](#read-only-members)
+- [Generics](#generics)
+
+---
+
 ## Instalação
 
 ### Instalando o typescript Globalmente

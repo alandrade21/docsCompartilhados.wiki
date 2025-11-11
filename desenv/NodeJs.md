@@ -1,18 +1,35 @@
 Nesta página:
 
-1. [Instalar nodeJs](#instalar-nodejs)
-1. [Várias versões de Node na máquina](#várias-versões-de-node-na-máquina)
-1. [Definir a versão do node por projeto](#definir-a-versão-do-node-por-projeto)
-1. [Configurar npm](#configurar-npm)
-1. [Instalar Dependência](#instalar-dependência)
-1. [Criação de componentes em TS](#criação-de-componentes-em-ts)
-   1. [Compartilhando o código do componente em desenv](#compartilhando-o-código-do-componente-em-desenv)
-   1. [Publicar um pacote](#publicar-um-pacote)
-   1. [Desfazer um link antes do build de produção](#desfazer-um-link-antes-do-build-de-produção)
-1. [Números de Versão no package.json](#números-de-versão-no-packagejson)
-1. [Error: ENOSPC: System limit for number of file watchers reached](#error-enospc-system-limit-for-number-of-file-watchers-reached)
+- [Instalação](#instalação)
+  - [Instalar nodeJs](#instalar-nodejs)
+  - [Várias versões de Node na máquina](#várias-versões-de-node-na-máquina)
+    - [Pacotes NPM em escopo global](#pacotes-npm-em-escopo-global)
+    - [Desinstalando pacotes globais](#desinstalando-pacotes-globais)
+    - [Node em Escopo Global](#node-em-escopo-global)
+    - [Desinstalando a Versão Global do Node](#desinstalando-a-versão-global-do-node)
+    - [Instalando o NVM](#instalando-o-nvm)
+    - [Comandos NVM](#comandos-nvm)
+    - [Novos Escopos Globais](#novos-escopos-globais)
+  - [Definir a versão do node por projeto](#definir-a-versão-do-node-por-projeto)
+  - [Configurar npm](#configurar-npm)
+- [Instalar Dependência](#instalar-dependência)
+- [Criação de componentes em TS](#criação-de-componentes-em-ts)
+  - [Compartilhando o código do componente em desenv](#compartilhando-o-código-do-componente-em-desenv)
+  - [Publicar um pacote](#publicar-um-pacote)
+  - [Desfazer um link antes do build de produção](#desfazer-um-link-antes-do-build-de-produção)
+- [Números de Versão no package.json](#números-de-versão-no-packagejson)
+- [Funções providas pelo node](#funções-providas-pelo-node)
+- [First-Class Functions](#first-class-functions)
+- [Objetos](#objetos)
+  - [Constructor Functions](#constructor-functions)
+- [Módulos](#módulos)
+  - [CommonsJS Modules](#commonsjs-modules)
+  - [ECMAScript Modules](#ecmascript-modules)
+- [Error: ENOSPC: System limit for number of file watchers reached](#error-enospc-system-limit-for-number-of-file-watchers-reached)
 
-## Instalar nodeJs
+## Instalação
+
+### Instalar nodeJs
 
 Dê preferência por utilizar o NVM, listado na próxima seção.
 
@@ -29,13 +46,13 @@ node -v
 npm -v
 ```
 
-## Várias versões de Node na máquina
+### Várias versões de Node na máquina
 
 Informações retiradas [dessa](https://www.treinaweb.com.br/blog/instalando-e-gerenciando-varias-versoes-do-node-js-com-nvm/) página.
 
 Vamos utilizar o **NVM**.
 
-### Pacotes NPM em escopo global
+#### Pacotes NPM em escopo global
 
 Pode haver versão de Angular e de Typescript instalada globalmente. Essa instalação global faz com que os comandos `ng` ou `tsc` sejam reconhecidos em todo o operacional.
 
@@ -47,7 +64,7 @@ Para verificar todos os pacotes instalados em escopo global, rode o comando `npm
 
 No linux, utilizando uma instalação global de NodeJs, os pacotes instalados em escopo global ficam na pasta `/usr/lib/node_modules`.
 
-### Desinstalando pacotes globais
+#### Desinstalando pacotes globais
 
 Os pacotes de Angular e Typescript que estejam no escopo global devem ser removidos. Para isso utilize os comandos abaixo:
 
@@ -58,13 +75,13 @@ sudo npm un -g typescript
 
 Outra opção é simplesmente apagar as pastas destes pacotes  de `/usr/lib/node_modules`.
 
-### Node em Escopo Global
+#### Node em Escopo Global
 
 Para verificar se o NodeJS está em escopo global, rode o comando `node -v`. Se o comando for reconhecido, ele responde qual é a versão instalada.
 
 O comando `which node` vai responder onde o node está instalado. Você deve obter a resposta `/usr/bin/node` (ou qualquer outra pasta de sistema, fora do seu domínio de usuário).
 
-### Desinstalando a Versão Global do Node
+#### Desinstalando a Versão Global do Node
 
 ```bash
 sudo apt remove nodejs
@@ -72,7 +89,7 @@ sudo apt remove nodejs
 
 Só o pacote do node deve aparecer como candidato à remoção.
 
-### Instalando o NVM
+#### Instalando o NVM
 
 O NVM é um gerenciador/chaveador de versões do node, que utiliza a sua pasta de usuário ao invés da área do sistema.
 
@@ -94,88 +111,88 @@ export NVM_DIR="$HOME/.nvm"
 
 Logo após a instalação, pode ser necessário abrir um novo terminal para o NVM ser reconhecido.
 
-### Comandos NVM
+#### Comandos NVM
 
-* Versão do `nvm` instalada:
+- Versão do `nvm` instalada:
 
 ```bash
 nvm --version
 ```
 
-* Listar versões instaladas do node:
+- Listar versões instaladas do node:
 
 ```bash
 nvm ls
 ```
 
-* Listar versões disponíveis do node para instalação:
+- Listar versões disponíveis do node para instalação:
 
 ```bash
 nvm ls-remote
 ```
 
-* Instalar uma versão do node:
+- Instalar uma versão do node:
 
 ```bash
 nvm install vX.X.X
 ```
 
-* Instalar a versão mais recente do node:
+- Instalar a versão mais recente do node:
 
 ```bash
 nvm install node
 ```
 
-* Desinstalar uma versão do node:
+- Desinstalar uma versão do node:
 
 ```bash
 nvm uninstall vX.X.X
 ```
 
-* Usar uma versão do node (vale para aquela seção de shell):
+- Usar uma versão do node (vale para aquela seção de shell):
 
 ```bash
 nvm use vX.X.X
 ```
 
-* Usar a versão mais recente do node:
+- Usar a versão mais recente do node:
 
 ```bash
 nvm use node
 ```
 
-* Definir nome para uma versão do node:
+- Definir nome para uma versão do node:
 
 ```bash
 nvm alias meunome vX.X.X
 nvm use meunome
 ```
 
-* Remover um nome de versão do node:
+- Remover um nome de versão do node:
 
 ```bash
 nvm unalias meunome
 ```
 
-* Definir uma versão padrão do node:
+- Definir uma versão padrão do node:
 
 ```bash
 nvm alias default vX.X.X
 ```
 
-* Definir a versão mais nova versão padrão:
+- Definir a versão mais nova versão padrão:
 
 ```bash
 nvm alias default node
 ```
 
-* Saber a versão atual:
+- Saber a versão atual:
 
 ```bash
 nvm current
 ```
 
-### Novos Escopos Globais
+#### Novos Escopos Globais
 
 Cada versão instalada pelo comando `nvm install vX.X.X` é colocada em um subdiretório da pasta `~/.nvm/versions/node/`.
 
@@ -183,7 +200,7 @@ Assim, se instalamos `nvm install v15.11.0`, esta versão estará instalada em `
 
 O escopo global desta versão estará em `~/.nvm/versions/node/v15.11.0/lib/node_modules/`.
 
-## Definir a versão do node por projeto
+### Definir a versão do node por projeto
 
 Informações retiradas da página [How to run multiple Node and Angular versions simultaneously](https://levelup.gitconnected.com/how-to-run-multiple-node-and-angular-versions-simultaneously-1f58e6d150de).
 
@@ -193,10 +210,10 @@ Crie um arquivo `.nvmrc` na raiz do projeto e coloque dentro dele a versão do n
 
 Todos os comandos node agora tem que ser rodados com nvm:
 
-* O que era rodado com `node [arguments]`, agora precisa ser rodado com `nvm run [arguments]`.
-* O que era rodado com `npm run [nome do script] [arguments]`, agora precisa ser rodado com `nvm exec npm run [nome do script] [arguments]`.
+- O que era rodado com `node [arguments]`, agora precisa ser rodado com `nvm run [arguments]`.
+- O que era rodado com `npm run [nome do script] [arguments]`, agora precisa ser rodado com `nvm exec npm run [nome do script] [arguments]`.
 
-## Configurar npm
+### Configurar npm
 
 Roda os comandos abaixo depois de instalar o npm.
 
@@ -328,8 +345,196 @@ npm uninstall
 
 Número de versão composto por `Major.Minor.Patch`.
 
-* `~`: Atualiza para versões mais novas que tenham trocado apenas o patch number.
-* `^`: Atualiza para versões mais novas que tenham trocado ou o patch number ou minor number.
+- `~`: Atualiza para versões mais novas que tenham trocado apenas o patch number.
+- `^`: Atualiza para versões mais novas que tenham trocado ou o patch number ou minor number.
+
+## Funções providas pelo node
+
+Podem ser consultadas na página de documentação do node, na seção [API DOCS](https://nodejs.org/docs/latest/api/).
+
+## First-Class Functions
+
+É a capacidade do javascript de passar funções como parâmetros, de colocá-las em arrays, etc. São usadas como vc usa qualquer outro tipo.
+
+Isso é possível pq em JS funções são tipos especiais de objetos.
+
+Function expression é quando vc atribui a definição de uma função a uma variável:
+
+```javascript
+var greetMe = function(){
+  console.log('Hi');
+}
+```
+
+Pode ser rodada como `greetMe()`.
+
+Function expressions tb podem ser criadas  assim:
+
+```js
+(function() {
+  ...
+}());
+```
+
+Function expressions são executadas imediatamente (IIFE - Immediately Invoked Function Expressions). Isso garante que o que é criado no escopo desse tipo de função permanece nesse escopo.
+
+## Objetos
+
+Objetos em js são containers de pares nome:valor separados por vírgla.
+
+```js
+var person = {
+  firstName: 'John',
+  lastname: 'Doe',
+  greet: function() {
+    console.log('Hello, ' + this.firstName + ' ' + this.lastName);
+  }
+};
+```
+
+A sintaxe acima é uma das formas de se definir um objeto.
+
+Acesso aos componentes do objeto podem ser feitos de diversas maneiras:
+
+```js
+person.greet();
+
+console.log(person['firstName']);
+```
+
+### Constructor Functions
+
+É uma função que quando chamada com `new` retorna um objeto vazio. Todos os objetos criados a partir de uma mesma costructor function compartilham o mesmo objeto prototype.
+
+```js
+function Person(firstName, lastName) {
+  this.firstName = firstName;
+  this.lastName = lastName;
+}
+
+var john = new Person('John', 'Doe');
+```
+
+Alterações no prototype da constructor function são compartilhados por todos os objetos criados a partir dela:
+
+```js
+Person.prototype.greet = function() {
+  console.log('Hello, ' + this.firstName + ' ' + this.lastName);
+}
+```
+
+De forma que `john.greet()` vai funcionar.
+
+O prototype de um objeto pode ser acessado na propriedade `__proto__`.
+
+## Módulos
+
+**Module** é um bloco de código reutilizável cuja existência não impacta, acidentalmente, outros códigos.
+
+Só javascript ES6 tem isso.
+
+### CommonsJS Modules
+
+**CommonsJS Modules** é o padrão sobre como módulos devem ser estruturados no node.
+
+Um módulo precisa expor aquilo que vai ser público.
+
+greet.js:
+
+```js
+var greet = function() {
+  console.log('Hi!');
+};
+
+module.exports = greet;
+```
+
+app.js:
+
+```js
+var greet = require('./greet'); // Se os arquivos estiverem no mesmo dir.
+greet();
+```
+
+Qdo `require` roda, ele encapsula todo o arquivo em uma function expression e retorna a propriedade `module.exports`.
+
+Se `require` não achar um arquivo .js ele procura por uma pasta com o mesmo nome, e dentro dela por um arquivo `index.js`.
+
+Esse `index.js` terá requires e exports, como no exemplo abaixo:
+
+```js
+var english = require('./english');
+var spanish = require('./spanish');
+
+module.exports = {
+  english: english,
+  spanish: spanish
+};
+```
+
+No exemplo acima, existem dois arquivos `english.js` e `spanish.js` no mesmo diretório do `index.js` mostrado acima.
+
+Se esses arquivos estiverem dentro de uma pasta `greet`, no mesmo nível do arquivo js que quiser consumir esse módulo, o require fica:
+
+```js
+var greet = require('./greet');
+
+greet.english();
+greet.spanish();
+```
+
+Requires tb pode apontar para um json. Nesse caso um novo objeto é criado com base no json.
+
+Outras formas de trabalhar com módulos:
+
+greet.js:
+
+```js
+module.exports.greet = function() {...};
+```
+
+app.js:
+
+```js
+var greet = require('./greet');
+greet.greet();
+```
+
+ou
+
+```js
+var greet = require('./greet').greet;
+greet();
+```
+
+Vários requires apontando para um mesmo arquivo retornam o mesmo objeto (qdo um objeto é retornado). Como se fosse um singleton.
+
+Funções nativas podem ser requeridas sem um caminho, usando apenas o nome do arquivo que contém a api desejada, por exemplo `var util = require('util');`.
+
+No package.json essa opção é identificada pelo `"type": "commonsjs"` ou usa a extensão .cjs. Não misturar estilos.
+
+### ECMAScript Modules
+
+É o padrão de módulos criado pelo js.
+
+Os conceitos são os mesmos, muda a sintaxe.
+
+greet.js:
+
+```js
+export function greet() {
+  console.log('Hello!');
+}
+```
+
+app.js:
+
+```js
+import * as greetr from './greet';
+greetr.greet();
+```
+
+No package.json essa opção é identificada pelo `"type": "module"` ou usa a extensão .mjs. Não misturar estilos.
 
 ## Error: ENOSPC: System limit for number of file watchers reached
 
