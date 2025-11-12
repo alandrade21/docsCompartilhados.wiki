@@ -93,6 +93,13 @@ Qualquer texto concatenado com `${variavel}`.
 
 *Template strings* aceita quebra de linha, e reproduz essa quebra de linha na saída.
 
+Template strings são delimitadas pelo sinal de acento grave (`), e código js pode ser colocado dentro desde que delimitado por ${}.
+
+```js
+var name = 'John Doe';
+var greet = `Hello ${name}`;
+```
+
 ### Optional Parameters
 
 By default value: `function fazAlgo(param1, param2 = '');`

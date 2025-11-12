@@ -18,13 +18,18 @@ Nesta página:
   - [Publicar um pacote](#publicar-um-pacote)
   - [Desfazer um link antes do build de produção](#desfazer-um-link-antes-do-build-de-produção)
 - [Números de Versão no package.json](#números-de-versão-no-packagejson)
-- [Funções providas pelo node](#funções-providas-pelo-node)
-- [First-Class Functions](#first-class-functions)
-- [Objetos](#objetos)
-  - [Constructor Functions](#constructor-functions)
-- [Módulos](#módulos)
-  - [CommonsJS Modules](#commonsjs-modules)
-  - [ECMAScript Modules](#ecmascript-modules)
+- [JS no Node](#js-no-node)
+  - [Funções providas pelo node](#funções-providas-pelo-node)
+  - [First-Class Functions](#first-class-functions)
+  - [Objetos](#objetos)
+    - [Constructor Functions](#constructor-functions)
+    - [Criando Objetos sem Constructor Function](#criando-objetos-sem-constructor-function)
+    - [Herança](#herança)
+    - [Usando ES6 Class Syntax ao invés de Constructor Functions](#usando-es6-class-syntax-ao-invés-de-constructor-functions)
+    - [Herança em ES6](#herança-em-es6)
+  - [Módulos](#módulos)
+    - [CommonsJS Modules](#commonsjs-modules)
+    - [ECMAScript Modules](#ecmascript-modules)
 - [Error: ENOSPC: System limit for number of file watchers reached](#error-enospc-system-limit-for-number-of-file-watchers-reached)
 
 ## Instalação
@@ -348,11 +353,13 @@ Número de versão composto por `Major.Minor.Patch`.
 - `~`: Atualiza para versões mais novas que tenham trocado apenas o patch number.
 - `^`: Atualiza para versões mais novas que tenham trocado ou o patch number ou minor number.
 
-## Funções providas pelo node
+## JS no Node
+
+### Funções providas pelo node
 
 Podem ser consultadas na página de documentação do node, na seção [API DOCS](https://nodejs.org/docs/latest/api/).
 
-## First-Class Functions
+### First-Class Functions
 
 É a capacidade do javascript de passar funções como parâmetros, de colocá-las em arrays, etc. São usadas como vc usa qualquer outro tipo.
 
@@ -378,7 +385,7 @@ Function expressions tb podem ser criadas  assim:
 
 Function expressions são executadas imediatamente (IIFE - Immediately Invoked Function Expressions). Isso garante que o que é criado no escopo desse tipo de função permanece nesse escopo.
 
-## Objetos
+### Objetos
 
 Objetos em js são containers de pares nome:valor separados por vírgla.
 
@@ -402,7 +409,7 @@ person.greet();
 console.log(person['firstName']);
 ```
 
-### Constructor Functions
+#### Constructor Functions
 
 É uma função que quando chamada com `new` retorna um objeto vazio. Todos os objetos criados a partir de uma mesma costructor function compartilham o mesmo objeto prototype.
 
@@ -427,13 +434,163 @@ De forma que `john.greet()` vai funcionar.
 
 O prototype de um objeto pode ser acessado na propriedade `__proto__`.
 
-## Módulos
+#### Criando Objetos sem Constructor Function
+
+```js
+var person = {
+  firstName: '',
+  lastName: '',
+  greet: function() {
+    return this.firstName + ' ' + this.lastName;
+  }
+}
+
+var john = Object.create(person);
+john.firstName = 'John';
+john.lastName = 'Doe';
+```
+
+No exemplo acime, o objeto `person` é o prototype do objeto `john`.
+
+#### Herança
+
+É um encadeamento de prototypes.
+
+```js
+var util = require('util');
+
+function Person() {
+  this.firstName = '';
+  this.lastName = '';
+}
+
+Person.prototype.greet = function() {
+  console.log('Hello, ' + this.firstName + ' ' + this.lastName);
+}
+
+function Policeman() {
+  Person.call(this);
+  this.badgeNumber = '';
+}
+
+util.inherits(Policeman, Person);
+
+var officer = new Policeman();
+officer.firstName = 'John';
+officer.lastName = 'Doe';
+officer.badgeNumber = '1234';
+officer.greet();
+```
+
+A função `util.inherits` é provida pela API do Node e fa o cascateamento de prototypes.
+
+No entanto, elementos definidos fora dos prototypes, como os atributos de Pessoa, não ficam visíveis a partir do Policeman. Para que isso aconteça é preciso rodar `Person.call(this);` na primeira linha da constructor function da "subclasse". Isso é similar a chamar `super()` em outras linguagens.
+
+#### Usando ES6 Class Syntax ao invés de Constructor Functions
+
+Na seção de constructor functions fizemos algo assim:
+
+```js
+function Person(firstName, lastName) {
+  this.firstName = firstName;
+  this.lastName = lastName;
+}
+
+Person.prototype.greet = function() {
+  console.log('Hello, ' + this.firstName + ' ' + this.lastName);
+}
+
+var john = new Person('John', 'Doe');
+```
+
+Agora em ES6 podemos escrever:
+
+```js
+'use strict';
+
+class Person {
+  constructor(firstName, lastName) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+  }
+
+  greet() {
+  console.log('Hello, ' + this.firstName + ' ' + this.lastName);
+  }
+}
+
+var john = new Person('John', 'Doe');
+```
+
+Ouso de 'use strict' é mandatário ao utilizar ES6.
+
+Mas isso é só syntax suggar. Por baixo dos panos a classe é só uma constructor function, e os métodos da classe então sendo criados no prototype do objeto, e o encadeamento de prototypes para fazer herança continua existindo do mesmo jeito de antes.
+
+#### Herança em ES6
+
+Para mostrar como fazer herança usando constructor functions fizemos:
+
+```js
+var util = require('util');
+
+function Person() {
+  this.firstName = '';
+  this.lastName = '';
+}
+
+Person.prototype.greet = function() {
+  console.log('Hello, ' + this.firstName + ' ' + this.lastName);
+}
+
+function Policeman() {
+  Person.call(this);
+  this.badgeNumber = '';
+}
+
+util.inherits(Policeman, Person);
+
+var officer = new Policeman();
+officer.firstName = 'John';
+officer.lastName = 'Doe';
+officer.badgeNumber = '1234';
+officer.greet();
+```
+
+Em ES6 fica:
+
+```js
+'use strict';
+
+class Person {
+  constructor(firstName, lastName) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+  }
+
+  greet() {
+  console.log('Hello, ' + this.firstName + ' ' + this.lastName);
+  }
+}
+
+class Policeman extends Person {
+  constructor(firstName, lastName, badgeNumber) {
+    super(firstName, lastName)
+    this.badgeNumber = badgeNumber;
+  }
+
+  var officer = new Policeman('John', 'Doe', '1234');
+}
+```
+
+O super é obrigatório para que o encadeamento de prototypes pegue os elementos definidos nos construtores das super classes.
+
+### Módulos
 
 **Module** é um bloco de código reutilizável cuja existência não impacta, acidentalmente, outros códigos.
 
 Só javascript ES6 tem isso.
 
-### CommonsJS Modules
+#### CommonsJS Modules
 
 **CommonsJS Modules** é o padrão sobre como módulos devem ser estruturados no node.
 
@@ -513,7 +670,7 @@ Funções nativas podem ser requeridas sem um caminho, usando apenas o nome do a
 
 No package.json essa opção é identificada pelo `"type": "commonsjs"` ou usa a extensão .cjs. Não misturar estilos.
 
-### ECMAScript Modules
+#### ECMAScript Modules
 
 É o padrão de módulos criado pelo js.
 
