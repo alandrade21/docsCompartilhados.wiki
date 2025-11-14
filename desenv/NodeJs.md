@@ -12,12 +12,15 @@ Nesta página:
     - [Novos Escopos Globais](#novos-escopos-globais)
   - [Definir a versão do node por projeto](#definir-a-versão-do-node-por-projeto)
   - [Configurar npm](#configurar-npm)
-- [Instalar Dependência](#instalar-dependência)
+- [NPM](#npm)
+  - [Inicializando o Projeto](#inicializando-o-projeto)
+  - [Instalar Dependência](#instalar-dependência)
+  - [Números de Versão no package.json](#números-de-versão-no-packagejson)
+  - [Pacotes interessantes](#pacotes-interessantes)
 - [Criação de componentes em TS](#criação-de-componentes-em-ts)
   - [Compartilhando o código do componente em desenv](#compartilhando-o-código-do-componente-em-desenv)
   - [Publicar um pacote](#publicar-um-pacote)
   - [Desfazer um link antes do build de produção](#desfazer-um-link-antes-do-build-de-produção)
-- [Números de Versão no package.json](#números-de-versão-no-packagejson)
 - [JS no Node](#js-no-node)
   - [Funções providas pelo node](#funções-providas-pelo-node)
   - [First-Class Functions](#first-class-functions)
@@ -30,6 +33,9 @@ Nesta página:
   - [Módulos](#módulos)
     - [CommonsJS Modules](#commonsjs-modules)
     - [ECMAScript Modules](#ecmascript-modules)
+  - [Assincronia](#assincronia)
+    - [Promise](#promise)
+    - [Assync e Await](#assync-e-await)
 - [Error: ENOSPC: System limit for number of file watchers reached](#error-enospc-system-limit-for-number-of-file-watchers-reached)
 
 ## Instalação
@@ -237,7 +243,17 @@ Verifica as configurações feitas com o comando
 npm config ls
 ```
 
-## Instalar Dependência
+## NPM
+
+Node Package Manager.
+
+O repositório de pacotes é o [NPM registry](https://www.npmjs.com/).
+
+### Inicializando o Projeto
+
+Na pasta raiz do projeto, no terminal, roda `npm init`. Ele vai pedir vários dados, vai criar o arquivo de *entry point* e o `package.json`.
+
+### Instalar Dependência
 
 Dependências de desenvolvimento
 
@@ -256,6 +272,46 @@ Dependências de RunTime
 ```bash
 npm i <pacote> -S
 ```
+
+Instalar pacote em escopo global:
+
+```bash
+npm i <pacote> -g
+```
+
+Instalar todas as dependências do projeto:
+
+```bash
+npm install
+```
+
+Atualizar as dependências de um projeto:
+
+```bash
+npm update
+```
+
+### Números de Versão no package.json
+
+Número de versão composto por `Major.Minor.Patch`.
+
+Incrementa a patch quando algum bug for corrigido. Não tem quebra de funcionalidade para os clientes.
+
+Incrementa a minor quando novas funcionalidades forem acrescentadas. Não tem quebra de funcionalidade para os clientes.
+
+Incrementa a major quando grandes mudanças forem feitas e o código do cliente pode quebrar.
+
+Essas regras podem ser encontradas no site da [Semantic Versioning](https://semver.org/).
+
+No `package.json` o número de versão de dependências começa com um caractere:
+
+- `~`: Atualiza para versões mais novas que tenham trocado apenas o patch number.
+- `^`: Atualiza para versões mais novas que tenham trocado ou o patch number ou minor number.
+
+### Pacotes interessantes
+
+- moment: facilita o trabalho e a formatação de datetime.
+- nodemon: monitor para o node verificando se algum dos arquivos do seu projeto mudou. Se mudou, ele reinicia o node. Então, ao invés de rodar o projeto com `node app.js`, roda com `nodemon app.js`. Pra isso instala esse cara no escopo global. Isso foi implementado no próprio node com o comando `node --watch app.js`.
 
 ## Criação de componentes em TS
 
@@ -345,13 +401,6 @@ Para apagar o link global, vai para o diretório do componente e roda:
 ```bash
 npm uninstall
 ```
-
-## Números de Versão no package.json
-
-Número de versão composto por `Major.Minor.Patch`.
-
-- `~`: Atualiza para versões mais novas que tenham trocado apenas o patch number.
-- `^`: Atualiza para versões mais novas que tenham trocado ou o patch number ou minor number.
 
 ## JS no Node
 
@@ -692,6 +741,42 @@ greetr.greet();
 ```
 
 No package.json essa opção é identificada pelo `"type": "module"` ou usa a extensão .mjs. Não misturar estilos.
+
+### Assincronia
+
+#### Promise
+
+É um padrão para lidar com eventos assíncronos e callbacks.
+
+Promise é um valor futuro que não está disponível agora.
+
+#### Assync e Await
+
+Sugar syntax para Promises.
+
+```js
+async function fazAlgumaCoisaAssincrona() {
+  try {
+    let retorno =  await servicoAssincrono(...);
+    console.log(retorno);
+  } catch (err) {
+    console.error('Error: ', err);
+  }
+}
+```
+
+`async` informa que essa função será pausada esperando por um retorno assíncrono. O ponto exato de pausa é identificado por `await`. Durante a pausa o fluxo de execução do js continua. Após o retorno assíncrono, a função pausada é retomada.
+
+No caso de precisar esperar por várias funções assíncronas serem concluídas:
+
+```js
+await Promise.all([
+  fun1(),
+  func2(),
+  ...
+  funcn()
+]);
+```
 
 ## Error: ENOSPC: System limit for number of file watchers reached
 
