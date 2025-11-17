@@ -38,6 +38,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [Licenciamento](Licença)
    1. [NodeJs](NodeJs)
    1. [TypeScript](TypeScript)
+   1. [NestJs](NestJs)
    1. [Angular](Angular)
    1. [Electron](Electron)
    1. [Ionic](Ionic)
@@ -54,7 +55,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [SQLite](SQLite)
    1. [TomCat](TomCat)
    1. [VsCode](VsCode)
-1. Consoles
+2. Consoles
    1. PS2
       1. [OPL](OPL)
-      1. [PopStarter](PopStarter)
+      2. [PopStarter](PopStarter)
