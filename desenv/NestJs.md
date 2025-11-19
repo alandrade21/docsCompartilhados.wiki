@@ -7,7 +7,10 @@
   - [Pipes - Validação e Transformação de Parâmetros e Queries](#pipes---validação-e-transformação-de-parâmetros-e-queries)
   - [Validação de DTOs](#validação-de-dtos)
   - [Body](#body)
-- [Providers](#providers)
+- [Providers e Dependency Injection](#providers-e-dependency-injection)
+  - [Intra-Module Dependency](#intra-module-dependency)
+  - [Inter-Module Dependency](#inter-module-dependency)
+  - [Circular Dependencies](#circular-dependencies)
 
 ---
 
@@ -58,6 +61,10 @@ Para criar um module com o CLI:
 ```bash
 nest g module <nome>
 ```
+
+O módulo é um encapsulador. Tudo criado dentro de um módulo não é visível fora dele. Para tornar elemento criados dentro de um módulo visíveis fora dele é preciso que o módulo `export` esses elementos.
+
+O módulo também controla visibilidade dentro dele. Para que um elemento criado dentro de um módulo enxergue outros elementos criados dentro do mesmo módulo, é preciso que o módulo `provide` esses elementos.
 
 ## Request Response Lifecycle
 
@@ -200,6 +207,8 @@ export class UserDto {
 }
 ```
 
+O DTO é criado no arquivo `user.dto.ts`.
+
 ### Body
 
 Para ligar DTOs ao body, usa o pacote `class-transform`.
@@ -227,9 +236,122 @@ app.useGlobalPipes(
 );
 ```
 
-## Providers
+## Providers e Dependency Injection
 
-Services.
+### Intra-Module Dependency
 
+Um serviço precisa ser declarado com o decorator `@Injectable()`.
 
+```ts
+@Injectable
+export class MeuServico {}
+```
 
+O serviço é criado no arquivo `meuServico.service.ts`.
+
+No módulo que precisa usar esse serviço, o serviço precisa ser inserido no array de `providers` desse módulo:
+
+```ts
+@Module({
+  imports: [],
+  controllers: [AppController],
+  providers: [MeuServico],
+})
+export class AppModule {}
+```
+
+Para usar o serviço, basta colocá-lo como parâmetro no construtor do controller.
+
+```ts
+@Controller()
+export class AppController {
+  constructor(private readonly meuServico: MeuServico) {}
+
+  ...
+}
+```
+
+Criando um serviço via CLI:
+
+```bash
+nest g service <nome>
+```
+
+### Inter-Module Dependency
+
+Imagine um serviço `ServiceA`, criado dentro de um `ModuleA`, que precise ser consumido por um `ServiceB`, criado em um `ModuleB`.
+
+Assim, `ModuleA` precisa exportar `ServiceA`:
+
+```ts
+@Module({
+  controllers: [ControllerA],
+  providers: [ServiceA],
+  exports: [ServiceA],
+})
+exports class ModuleA {}
+```
+
+Para acessar os serviços exportados por `ModuleA`, `ModuleB` precisa importar `ModuleA`:
+
+```ts
+@Module({
+  controllers: [ControllerB],
+  providers: [ServiceB],
+  imports: [ModuleA],
+})
+exports class ModuleB {}
+```
+
+Agora `ServiceB` pode injetar `ServiceA`:
+
+```ts
+@Injectable()
+exports class ServiceB {
+  constructor(private readonly serviceA: ServiceA) {}
+
+  ...
+}
+```
+
+### Circular Dependencies
+
+Dão um erro `A circular dependency between modules.` no terminal. Para evitar o problema usa `forwardRef`:
+
+```ts
+@Module({
+  controllers: [ControllerA],
+  providers: [ServiceA],
+  exports: [ServiceA],
+  imports: [forwardRef(() => ModuleB)],
+})
+exports class ModuleA {}
+
+@Module({
+  controllers: [ControllerB],
+  providers: [ServiceB],
+  exports: [ServiceB],
+  imports: [forwardRef(() => ModuleA)],
+})
+exports class ModuleB {}
+
+@Injectable()
+exports class ServiceB {
+  constructor(
+    @Inject(forwardRef(() => ServiceA))
+    private readonly serviceA: ServiceA
+  ) {}
+
+  ...
+}
+
+@Injectable()
+exports class ServiceA {
+  constructor(
+    @Inject(forwardRef(() => ServiceB))
+    private readonly serviceB: ServiceB
+  ) {}
+
+  ...
+}
+```
