@@ -11,6 +11,11 @@
   - [Intra-Module Dependency](#intra-module-dependency)
   - [Inter-Module Dependency](#inter-module-dependency)
   - [Circular Dependencies](#circular-dependencies)
+- [Documentação OpenAPI](#documentação-openapi)
+  - [Documentando os End Points](#documentando-os-end-points)
+  - [Documentando DTOs](#documentando-dtos)
+- [Documentação JSDocs](#documentação-jsdocs)
+- [TypeORM](#typeorm)
 
 ---
 
@@ -197,13 +202,39 @@ export class UserDto {
   @IsNotEmpty()
   email: string;
 
+  @IsEnum(TipoUsuarioEnum)
+  @IsNotEmpty()
+  tipo: TipoUsuarioEnum;
+
+  @IsJSON()
+  @IsOptional()
+  valorJson?: string;
+
+  @IsUrl()
+  @IsOptional()
+  url?: string;
+
+  @IsISO8601()
+  dataCadastro: Date;
+
+  @IsArray()
+  @IsString({each: true})
+  @MinLength(3, {each: true})
+  @IsOptional()
+  tags?: string[];
+
   @IsString()
   @IsString()
   @MinLength(8)
-  @Matches(... regex ..., {
+  @Matches(regex, {
     message: 'mensagem customizada'
   })
   password: string;
+
+  @IsArray()
+  @ValidateNested({each: true}) // Essas duas linhas são para validar nested DTOs
+  @Type(() => OutrasInfosDTO)
+  outrasInfos: OutrasInfosDTO[];
 }
 ```
 
@@ -354,4 +385,160 @@ exports class ServiceA {
 
   ...
 }
+```
+
+## Documentação OpenAPI
+
+Documentação completa na [página de documentação](https://docs.nestjs.com/openapi/introduction) do nest.
+
+Usa `swagger`:
+
+```bash
+npm i @nestjs/swagger
+```
+
+A configuração é feita no `main.ts`: 
+
+```ts
+const config = new DocumentBuilder()
+  .setTitle('Título da Aplicação")
+  .setVersion('1.0')
+  .setDescription('Descrição')
+  .setTermsOfService('URL para página de termos de serviço')
+  .setLicense('Nome da Licença', 'Link para a licença')
+  .addServer('Link para acessar a documentção gerada, ex localhost:3000/api')
+  .build();
+
+const document = SwaggerModule.createDocument(app, config);
+SwaggerModule.setup('api', app, document); // api é o endpoint onde estará a documentação.
+```
+
+A documentação vai responder em `localhost:3000/api`.
+
+Nos controladores, abaixo do `@Controller()`, coloca um  `@ApiTags('Nome da Tag')` para colocar todas as entradas desse controlador em baixo de uma tag específica na página de documentação.
+
+### Documentando os End Points
+
+```ts
+@Get('/:id/{:optional}')
+@ApiOperation({
+  summary: '',
+})
+@ApiQuery({
+  name: 'limit',
+  type: 'number',
+  required: false,
+  description: '',
+  example: 10,
+})
+@ApiQuery({...}) // segunda query
+@ApiResponse({
+  status: 200,
+  description: '',
+})
+@ApiResponse({ // Pode ter vários responses, com todos os retornos possíveis.
+  status: 422,
+  description: '',
+})
+public getUser(
+  @Param('id', ParseIntPipe) 
+  id: number | undefined, // undefined se for optional e ausente
+
+  @Param('optional') 
+  @ApiPropertyOptional({
+    description: '',
+    example: 1234
+  })
+  optional?: number | undefined,
+
+  @Query('limit', parseIntPipe) 
+  limit?: number,
+){}
+```
+
+### Documentando DTOs
+
+```ts
+export class UserDto {
+
+  @ApiPropertyOptional({ // Todas as propriedades opcionais são decoradas com esse
+    description: '',
+    example: '',
+  })
+  @IsOptional()
+  @IsInt()
+  id?: number | undefined;
+
+  @ApiProperty({ // Todas as propriedades obrigatórias são decoradas com esse
+    description: '',
+    example: '',
+  })
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(3)
+  firstName: string;
+
+  ...
+ 
+  @ApiProperty({
+    enum: TipoUsuarioEnum,
+    description: 'Bom listar os valores possíveis',
+    example: '',
+  })
+  @IsEnum(TipoUsuarioEnum)
+  @IsNotEmpty()
+  tipo: TipoUsuarioEnum;
+
+  @ApiProperty({
+    type: 'array',
+    items: {
+      type: 'object',
+      properties: {
+        // aqui lista as propriedades do nested dto (na mão?)
+      }
+    }
+    description: 'Bom listar os valores possíveis',
+    example: '',
+  })
+  @IsArray()
+  @ValidateNested({each: true}) // Essas duas linhas são para validar nested DTOs
+  @Type(() => OutrasInfosDTO)
+  outrasInfos: OutrasInfosDTO[];
+}
+```
+
+## Documentação JSDocs
+
+Similar a java docs. 
+
+A documentação dos decorators está na [página oficial](https://jsdoc.app/).
+
+## TypeORM
+
+Tem que instalar os pacotes `typeorm` e `@nestjs/typeorm`.
+
+Além disso, para o typeORM funcionar é necessário instalar o driver do banco a ser utilizado.
+
+A documentação do typeorm pode ser encontrada em [typeorm.io](https://typeorm.io/docs/getting-started). A instalação dos drivers de banco pode ser rncontrada na seção de Drivers da árvore lateral.
+
+A configuração é feita no `app.module.ts`, colocando o `TypeOrmModule` do nest no array de imports do módulo principal da aplicação.
+
+```ts
+@Module({
+  imports: [
+    TypeOrmModule.forRootAsync({
+      type: "postgres",
+      entities: [__dirname + "/../../**/*.entity{.ts,.js}"],
+      synchronize: this.isDesenv ? true : false, // Set to false in production
+      host: this.get("POSTGRES_HOST") || "localhost",
+      port: this.getNumber("POSTGRES_PORT") || 5432,
+      username: this.get("POSTGRES_USER") || "your_username",
+      password: this.get("POSTGRES_PASSWORD") || "your_password",
+      database: this.get("POSTGRES_DB") || "your_database",
+      logging: this.getBoolean("DB_LOGGING") || false,
+    }),
+  ],
+  ...
+})
+...
 ```
