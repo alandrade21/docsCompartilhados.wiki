@@ -1,4 +1,4 @@
-- [Instalação](#instalação)
+- [Nest - Instalação](#nest---instalação)
 - [Rodando o Projeto](#rodando-o-projeto)
 - [Modules](#modules)
 - [Request Response Lifecycle](#request-response-lifecycle)
@@ -16,10 +16,13 @@
   - [Documentando DTOs](#documentando-dtos)
 - [Documentação JSDocs](#documentação-jsdocs)
 - [TypeORM](#typeorm)
+  - [TypeORM - Instalação](#typeorm---instalação)
+  - [TypeORM - Configuração](#typeorm---configuração)
+  - [Repository Pattern](#repository-pattern)
 
 ---
 
-## Instalação
+## Nest - Instalação
 
 Cli:
 
@@ -509,11 +512,13 @@ export class UserDto {
 
 ## Documentação JSDocs
 
-Similar a java docs. 
+Similar a java docs.
 
 A documentação dos decorators está na [página oficial](https://jsdoc.app/).
 
 ## TypeORM
+
+### TypeORM - Instalação
 
 Tem que instalar os pacotes `typeorm` e `@nestjs/typeorm`.
 
@@ -521,24 +526,93 @@ Além disso, para o typeORM funcionar é necessário instalar o driver do banco 
 
 A documentação do typeorm pode ser encontrada em [typeorm.io](https://typeorm.io/docs/getting-started). A instalação dos drivers de banco pode ser rncontrada na seção de Drivers da árvore lateral.
 
+### TypeORM - Configuração
+
 A configuração é feita no `app.module.ts`, colocando o `TypeOrmModule` do nest no array de imports do módulo principal da aplicação.
 
 ```ts
 @Module({
   imports: [
     TypeOrmModule.forRootAsync({
-      type: "postgres",
-      entities: [__dirname + "/../../**/*.entity{.ts,.js}"],
-      synchronize: this.isDesenv ? true : false, // Set to false in production
-      host: this.get("POSTGRES_HOST") || "localhost",
-      port: this.getNumber("POSTGRES_PORT") || 5432,
-      username: this.get("POSTGRES_USER") || "your_username",
-      password: this.get("POSTGRES_PASSWORD") || "your_password",
-      database: this.get("POSTGRES_DB") || "your_database",
-      logging: this.getBoolean("DB_LOGGING") || false,
+      imports: [],
+      inject: [],
+      useFactory: () => ({
+        type: "postgres",
+        entities: [__dirname + "/../../**/*.entity{.ts,.js}"],
+        synchronize: this.isDesenv ? true : false, // Set to false in production
+        host: this.get("POSTGRES_HOST") || "localhost",
+        port: this.getNumber("POSTGRES_PORT") || 5432,
+        username: this.get("POSTGRES_USER") || "your_username",
+        password: this.get("POSTGRES_PASSWORD") || "your_password",
+        database: this.get("POSTGRES_DB") || "your_database",
+        logging: this.getBoolean("DB_LOGGING") || false,
+      }), 
     }),
   ],
   ...
 })
 ...
+```
+
+### Repository Pattern
+
+A entidade está num arquivo `nome.entity.ts`. Anotações similares a hibernate.
+
+```ts
+@Entity()
+export class User {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @column()
+  name: string;
+
+  @column({default: true})
+  isActive: boolean;
+}
+```
+
+Na camada de services, o repository é injetado:
+
+```ts
+@Injectable()
+export class UsersService {
+  constructor (
+    @InjectRepository(User)
+    private usersRepository: Repository<User>,
+  ) {}
+
+  async findAll(): Promise<User[]> {
+    await this.userRepository.find();
+  }
+}
+```
+
+Para essa injeção funcionar, no módulo de usuários é necessário importar o seguinte:
+
+```ts
+@Module({
+  controllers: [UsersController],
+  providers: [UsersService],
+  exports: [UsersService],
+  imports: [TypeOrmModule.forFeature([User])]
+})
+exports class UsersModule {}
+```
+
+Exemplo de inserção de novas entidades.
+
+```ts
+public async createUser(createUserDto: CreateUserDto) {
+  const existingUser = await this.usersRepository.findOne({
+    where: {email: createUserDto.email},
+  });
+
+  ...
+
+  let newUser = this.userRepository.create(createUserDto); // Cria a entidade a partir do dto.
+  newUser = this.userRepository.save(newUser);
+
+  return newUser;
+}
 ```
