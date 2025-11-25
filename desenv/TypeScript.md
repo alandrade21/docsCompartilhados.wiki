@@ -8,7 +8,9 @@
   - [Template String](#template-string)
   - [Optional Parameters](#optional-parameters)
   - [Concatenação de Arrays](#concatenação-de-arrays)
+  - [Spread Operator](#spread-operator)
   - [Varargs](#varargs)
+  - [?? - Nullish Operator](#---nullish-operator)
 - [Types](#types)
   - [Atributos Opcionais](#atributos-opcionais)
   - [Tuplas](#tuplas)
@@ -113,11 +115,30 @@ const array1 = ['a', 'b', 'c'];
 const array2 = [...array1, 'd'];
 ```
 
+### Spread Operator
+
+```ts
+novoDTO = {
+  ...antigoDTO,
+  novoCampo: novoValor,
+};
+```
+
+O spread operator abre todos os campos do objeto antigoDTO no novo objeto que está sendo definido.
+
 ### Varargs
 
 ```typescript
 function fazAlgo(param1, ...param2);
 ```
+
+### ?? - Nullish Operator
+
+```ts
+entidade.title = dto.title ?? entidade.title
+```
+
+Se a propriedade title existir no DTO sem ser nula ou undefined, retorna o valor dessa propriedade, senão, usa a propriedade que já estava no objeto entidade.
 
 ## Types
 

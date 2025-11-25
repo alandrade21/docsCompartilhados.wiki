@@ -19,6 +19,18 @@
   - [TypeORM - Instalação](#typeorm---instalação)
   - [TypeORM - Configuração](#typeorm---configuração)
   - [Repository Pattern](#repository-pattern)
+  - [Relacionamentos](#relacionamentos)
+    - [1-N](#1-n)
+    - [Cascade](#cascade)
+    - [Fetch](#fetch)
+    - [N-N Unidirecional](#n-n-unidirecional)
+    - [N-N Bidirecional](#n-n-bidirecional)
+    - [1-1 Unidirecional](#1-1-unidirecional)
+    - [1-1 Bidirecional](#1-1-bidirecional)
+  - [Query Language](#query-language)
+    - [Shortcuts de Sintaxe](#shortcuts-de-sintaxe)
+    - [Find](#find)
+    - [Soft Delete](#soft-delete)
 
 ---
 
@@ -539,6 +551,7 @@ A configuração é feita no `app.module.ts`, colocando o `TypeOrmModule` do nes
       useFactory: () => ({
         type: "postgres",
         entities: [__dirname + "/../../**/*.entity{.ts,.js}"],
+        autoLoadEntities: true // Carregas todas as entidades. Desliga o de cima e liga esse.
         synchronize: this.isDesenv ? true : false, // Set to false in production
         host: this.get("POSTGRES_HOST") || "localhost",
         port: this.getNumber("POSTGRES_PORT") || 5432,
@@ -616,3 +629,184 @@ public async createUser(createUserDto: CreateUserDto) {
   return newUser;
 }
 ```
+
+### Relacionamentos
+
+#### 1-N
+
+```ts
+@Entity()
+export class Livro {
+  ...
+  @ManyToOne(() => Autor, (autor) => autor.livros, {eager: true})
+  autor: Autor; // A FK fica desse lado.
+  ...
+}
+
+@Entity()
+export class Autor {
+  ...
+  @OneToMany(() => Livro, (livro) => livro.autor, {onDelete: 'CASCADE'})
+  livros: Livro[];
+  ...
+}
+```
+
+#### Cascade
+
+- `@OneToMany(() => Livro, (livro) => livro.autor, {cascade: 'remove'})`
+
+Essa forma é resolvida pelo typeORM.
+
+Pode ser true, "insert", "update", "remove", "soft-remove" ou "recover".
+
+True faz cascade all.
+
+Pode ser um array: `cascade: ['remove', 'insert']`.
+
+- `@OneToMany(() => Livro, (livro) => livro.autor, {onDelete: 'CASCADE'})`
+
+Essa forma é resolvida pelo banco.
+
+Também há a opção `onUpdade` (`{onDelete: 'CASCADE', onUpdate: 'CASCADE'}`).
+
+Os valores válidos são: 'CASCADE', 'SET NULL', 'RESTRICT' ou 'NO ACTION', 'SET DEFAULT' (default definido na coluna FK).
+
+#### Fetch
+
+Ao buscar os dados de um Livro, a associação com Autor não é buscada por default.
+
+A primeira forma de buscar as entidades associadas é via serviço:
+
+```ts
+public async buscaLivro(id: number) {
+  let livro = await this.livroRepository.findOneBy({
+    id,
+    relations: {
+      autor: true,
+    }
+  });
+}
+```
+
+A segunda forma é via configuração da associação na entidade:
+
+`@ManyToOne(() => Autor, (autor) => autor.livros, {eager: true})`
+
+#### N-N Unidirecional
+
+```ts
+@Entity()
+export class Livro {
+  ...
+  @ManyToMany(() => Tag)
+  @JoinTable()
+  tags: Tag[];
+  ...
+}
+```
+
+Nesse tipo de relacionamento o cascade delete do livro para a tabela de relacionamento sempre está ligado. Então, ao apagar um livro, todos os relacionamentos desse livro com tags serão apagados.
+
+#### N-N Bidirecional
+
+```ts
+@Entity()
+export class Livro {
+  ...
+  @ManyToMany(() => Tag, (tag) => tag.posts, {eager: true})
+  @JoinTable()
+  tags: Tag[]; // A FK fica desse lado.
+  ...
+}
+
+@Entity()
+export class Tag {
+  ...
+  @ManyToMany(() => Livro, (livro) => livro.tags, {onDelete: 'CASCADE'})
+  livros: Livro[];
+  ...
+}
+```
+
+Nesse tipo de relacionamento o delete cascade não está ligado no lado que não tem a `@JoinTable`. Nesse caso é necessário definir o cascade no relacionamento.
+
+#### 1-1 Unidirecional
+
+```ts
+@Entity()
+export class EntidadeA {
+  ...
+  @OneToOne(() => EntidadeB, {cascade: true, eager: true})
+  @JoinColumn() // Coloca na EntidadeB uma FK para EntidadeA
+  entidadeB: EntidadeB;
+  ...
+}
+```
+
+Com esse cascade, o método create do repositório (que transforma um dto em entidade) também faz a transformação dos DTOs associados.
+
+#### 1-1 Bidirecional
+
+```ts
+@Entity()
+export class EntidadeA {
+  ...
+  @OneToOne(() => EntidadeB, (entidadeB) => entidadeB.entidadeA, {cascade: true, eager: true})
+  entidadeB: EntidadeB;
+  ...
+}
+
+@Entity()
+export class EntidadeB {
+  ...
+  @OneToOne(() => EntidadeA, (entidadeA) => entidadeA.entidadeB)
+  @JoinColumn() // Coloca na EntidadeB uma FK para EntidadeA
+  entidadeA: EntidadeA;
+  ...
+}
+```
+
+### Query Language
+
+#### Shortcuts de Sintaxe
+
+Vários métodos aceitam alguns encurtamentos de sintaxe, por exemplo:
+
+```ts
+public async delete(id: number) {
+  let entidadeA = await this. entidadeARepository.findOneBy({id: id});
+  ...
+}
+```
+
+pode ser escrito:
+
+```ts
+public async delete(id: number) {
+  let entidadeA = await this. entidadeARepository.findOneBy({id});
+  ...
+}
+```
+
+#### Find
+
+```ts
+let entidades = await this.entidadeRepository.find({
+  where: {
+    id: In(array),
+  }
+});
+```
+
+#### Soft Delete
+
+```ts
+await this.entidadeRepository.softDelete(id);
+```
+
+Ao invés de remover, coloca uma data em um campo que indica a data em que a remoção lógica ocorreu.
+
+Para funcionar, um dos campos de data da entidade tem que estar decorado com `@DeleteDateColumn()`.
+
+Veja também os decoradores `@CreateDateColumn()` e `@UpdateDateColumn()`.
