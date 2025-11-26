@@ -31,6 +31,12 @@
     - [Shortcuts de Sintaxe](#shortcuts-de-sintaxe)
     - [Find](#find)
     - [Soft Delete](#soft-delete)
+- [Environments e Config Module](#environments-e-config-module)
+  - [Instalação](#instalação)
+  - [Arquivo de configuração](#arquivo-de-configuração)
+  - [Acessando Variáveis de Ambiente](#acessando-variáveis-de-ambiente)
+  - [Validando Variáveis de Ambiente](#validando-variáveis-de-ambiente)
+- [Exception Handling](#exception-handling)
 
 ---
 
@@ -552,13 +558,12 @@ A configuração é feita no `app.module.ts`, colocando o `TypeOrmModule` do nes
         type: "postgres",
         entities: [__dirname + "/../../**/*.entity{.ts,.js}"],
         autoLoadEntities: true // Carregas todas as entidades. Desliga o de cima e liga esse.
-        synchronize: this.isDesenv ? true : false, // Set to false in production
-        host: this.get("POSTGRES_HOST") || "localhost",
-        port: this.getNumber("POSTGRES_PORT") || 5432,
-        username: this.get("POSTGRES_USER") || "your_username",
-        password: this.get("POSTGRES_PASSWORD") || "your_password",
-        database: this.get("POSTGRES_DB") || "your_database",
-        logging: this.getBoolean("DB_LOGGING") || false,
+        synchronize: true, // Set to false in production
+        host: "localhost",
+        port: 5432,
+        username: "your_username",
+        password: "your_password",
+        database: "your_database",
       }), 
     }),
   ],
@@ -769,6 +774,8 @@ export class EntidadeB {
 
 ### Query Language
 
+[Documentação oficial](https://typeorm.io/docs/working-with-entity-manager/find-options).
+
 #### Shortcuts de Sintaxe
 
 Vários métodos aceitam alguns encurtamentos de sintaxe, por exemplo:
@@ -810,3 +817,140 @@ Ao invés de remover, coloca uma data em um campo que indica a data em que a rem
 Para funcionar, um dos campos de data da entidade tem que estar decorado com `@DeleteDateColumn()`.
 
 Veja também os decoradores `@CreateDateColumn()` e `@UpdateDateColumn()`.
+
+## Environments e Config Module
+
+### Instalação
+
+Instala o config module de `@nestjs/config`.
+
+No `app.module.ts`:
+
+```ts
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      // Isso faz com que não tenha que injetar esse módulo em todos os módulos do sistema.
+      isGlobal: true, 
+    })
+  ]
+})
+export class AppModule implements NestModule {}
+```
+
+### Arquivo de configuração
+
+As variáveis de ambiente são, por default, carregadas de um arquivo `.env`.
+
+É uma boa prática definir uma variável de ambiente `NODE_ENV` com o valor `development` no script de inicialização de desenv:
+
+`"start:dev": "NODE_ENV=development nest start --watch",`
+
+Depois, é uma boa prática carregar arquivos diferentes com base no valor dessa variável, por exemplo,em desenvolvimento, carregar um arquivo `.development.env`.
+
+```ts
+const ENV = process.env.NODE_ENV;
+
+@Module({
+  imports: [@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobexport class AppModule implements NestModule {}
+```al: true, 
+      envFilePath: !ENV ? '.env' : '.${ENV}.env',
+    })
+  ]
+})
+export class AppModule implements NestModule {}
+```
+
+A partir do momento que o ConfigModule foi configurado, não utilize mais `process.env` para acessar variáveis de ambiente, utilize o config.service.
+
+### Acessando Variáveis de Ambiente
+
+Dentro de um `.forRoot` tem que importar o ConfigModule e injetar o ConfigService:
+
+```ts
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true, 
+      envFilePath: !ENV ? '.env' : '.${ENV}.env',
+    }),
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        type: "postgres",
+        entities: [__dirname + "/../../**/*.entity{.ts,.js}"],
+        autoLoadEntities: true // Carregas todas as entidades. Desliga o de cima e liga esse.
+        synchronize: true, // Set to false in production
+        host: configService.get('DATABASE_HOST'),
+        port: +configService.get('DATABASE_PORT'),
+        ...
+      }), 
+    })
+  ]
+})
+export class AppModule implements NestModule {}
+```
+
+`configService.get` acessa as variáveis de ambiente por nome.
+
+Se alguma das propriedades precisar ser convertida para um número, basta colocar um + na frente do método: `+configService.get`
+
+### Validando Variáveis de Ambiente
+
+Instala o pacote `joi`.
+
+Cria um arquivo `environment.validation.ts`:
+
+```ts
+import * as joi from 'joi';
+
+export default Joi.object({
+  NODE_ENV: joi.string()
+    .valid('development', 'production')
+    .default('development'),
+  DATABASE_PORT: joi.number().port().default(5432),
+  DATABASE_PASSWORD: joi.string().required(),
+});
+```
+
+Para usar isso, dentro do forRoot do ConfigModule:
+
+```ts
+import environmentalValidation from <caminho para o arquivo environment.validation.ts>
+
+...
+
+ConfigModule.forRoot({
+  isGlobal: true, 
+  envFilePath: !ENV ? '.env' : '.${ENV}.env',
+  validationSchema: environmentValidation,
+}),
+```
+
+## Exception Handling
+
+![alt text](../img/nest_req_res_lifecycle.png)
+
+Dentro do filter boundary da imagem acima, nest captura exceções e as transforma em response (exception filters).
+
+As exceções a serem lançadas no código estão listadas na [documentação oficial](https://docs.nestjs.com/exception-filters#built-in-http-exceptions).
+
+Custom exceptions podem ser criadas com um `throw new HttpException`.
+
+```ts
+throw new HttpException(
+  {
+    status: HttpStatus.MOVED_PERMANENTLY,
+    error: 'Mensagem de erro',
+    //outros campos que sejam interessantes nesse contexto...
+  },
+  HttpStatus.MOVED_PERMANENTLY,
+  {
+    description: 'informações sensíveis a serem logadas e não enviadas para o usuário'
+    // outros campos a serem logados
+  }
+);
