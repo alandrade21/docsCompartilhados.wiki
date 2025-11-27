@@ -31,6 +31,7 @@
     - [Shortcuts de Sintaxe](#shortcuts-de-sintaxe)
     - [Find](#find)
     - [Soft Delete](#soft-delete)
+  - [Controle Transacional](#controle-transacional)
 - [Environments e Config Module](#environments-e-config-module)
   - [Instalação](#instalação)
   - [Arquivo de configuração](#arquivo-de-configuração)
@@ -284,6 +285,9 @@ app.useGlobalPipes(
       whitelist: true, // Se vier algum campo no body não presente no DTO, remove o campo.
       forbidNonWhitelisted: true, // Dá erro se vierem campos adicionais.
       transform: true, // transforma o dto recebido numa instância do tipo fornecido;
+      transformOptions: {
+        enableImplicitConversion: true, // Pra não ter que usar @Type
+      }
     }),
 );
 ```
@@ -806,6 +810,8 @@ let entidades = await this.entidadeRepository.find({
 });
 ```
 
+Controle de paginação está aqui.
+
 #### Soft Delete
 
 ```ts
@@ -817,6 +823,52 @@ Ao invés de remover, coloca uma data em um campo que indica a data em que a rem
 Para funcionar, um dos campos de data da entidade tem que estar decorado com `@DeleteDateColumn()`.
 
 Veja também os decoradores `@CreateDateColumn()` e `@UpdateDateColumn()`.
+
+### Controle Transacional
+
+O controle transacional é feito a partir de um objeto QueryRunner que necessita de um datasource, que é obtido do TypeORM:
+
+```ts
+@Injectable()
+export class MeuServico {
+
+  constructor(
+  
+    private readonly dataSource: DataSource, // from TypeORM
+  )
+
+  public async servicoTransacional(...) {
+    // Create Query Runner instance
+    const queryRunner = this.dataSource.createQueryRunner();
+
+    // Connect Query Runner to the data source
+    await queryRunner.connect();
+
+    // Start transaction
+    await queryRunner.startTransaction();
+
+    try {
+      let newEntidade = queryRunner.maanger.create(Entide, entidade);
+      let result = await queryRunner.manager.save(newEntidade);
+
+      ...
+
+      await queryRunner.commitTransaction();
+
+    } catch (error) {
+
+      await queryRunner.rollbackTransaction();
+
+    } finally {
+
+      await queryRunner.release(); // Release connection.
+  }
+}
+```
+
+Uma forma mais parecida com spring está [neste artigo](https://medium.com/@letnaturebe2/clean-transactions-in-typeorm-c99b87e09818), usando [typeorm-transactional-service](https://www.npmjs.com/package/typeorm-transactional-service?activeTab=readme) com documentação no [github](https://github.com/letnaturebe/typeorm-transactional)
+
+Há uma maneiras de controlar transações com entity manager, onde não precisa dar commit na mão. Procurar e estudar isso depois.
 
 ## Environments e Config Module
 
