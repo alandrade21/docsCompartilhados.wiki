@@ -11,6 +11,7 @@
   - [Intra-Module Dependency](#intra-module-dependency)
   - [Inter-Module Dependency](#inter-module-dependency)
   - [Circular Dependencies](#circular-dependencies)
+  - [Usando Classes Abstratas como Providers](#usando-classes-abstratas-como-providers)
 - [Documentação OpenAPI](#documentação-openapi)
   - [Documentando os End Points](#documentando-os-end-points)
   - [Documentando DTOs](#documentando-dtos)
@@ -410,6 +411,23 @@ exports class ServiceA {
 
   ...
 }
+```
+
+### Usando Classes Abstratas como Providers
+
+```ts
+@Module({
+  controllers: [ControllerA],
+  providers: [
+    ServiceA,
+    {
+      provide: AbstractProvider,
+      useClass: ImplementationProvider,
+    }
+  ],
+  ...
+})
+exports class ModuleA {}
 ```
 
 ## Documentação OpenAPI
@@ -1006,3 +1024,4 @@ throw new HttpException(
     // outros campos a serem logados
   }
 );
+```
