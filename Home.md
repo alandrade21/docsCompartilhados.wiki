@@ -51,6 +51,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
       1. [Java Modular](Módulos)
       1. [JavaFX](javaFX)
       1. [Spring](Spring)
+   1. [Docker](Docker)
    1. [PgModeler Build](PgModelerBuild)
    1. [SQLite](SQLite)
    1. [TomCat](TomCat)
