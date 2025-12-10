@@ -1,41 +1,69 @@
 Nesta página:
 
-1. [Instalação](#instalação)
-1. [CLI](#cli)
-1. [View Elements](#view-elements)
-   1. [Interpolation](#interpolation)
-   1. [Input Property](#input-property)
-   1. [Eventos](#eventos)
-   1. [Template Reference](#template-reference)
-1. [Componentes](#componentes)
-   1. [Inputs para Componentes](#inputs-para-componentes)
-   1. [Eventos Emitidos por Componentes](#eventos-emitidos-por-componentes)
-1. [Core Directives](#core-directives)
-   1. [ngFor](#ngfor)
-   1. [ngIf](#ngif)
-   1. [ngClass](#ngclass)
-   1. [ngStyle](#ngstyle)
-   1. [ngSwitch](#ngswitch)
-   1. [ng-container](#ng-container)
-1. [Pipes](#pipes)
-1. [Services](#services)
-   1. [Async Pipe](#async-pipe)
-   1. [Serviços Customizados](#serviços-customizados)
-1. [Módulos](#módulos)
-1. [Router](#router)
-   1. [Setup Inicial](r#setup-inicial)
+- [Instalação](#instalação)
+  - [Angular e Node](#angular-e-node)
+- [CLI](#cli)
+- [View Elements](#view-elements)
+  - [Interpolation](#interpolation)
+  - [Input Property](#input-property)
+  - [Eventos](#eventos)
+  - [Template Reference](#template-reference)
+- [Componentes](#componentes)
+  - [Inputs para Componentes](#inputs-para-componentes)
+  - [Eventos Emitidos por Componentes](#eventos-emitidos-por-componentes)
+- [Core Directives](#core-directives)
+  - [ngFor](#ngfor)
+  - [ngIf](#ngif)
+  - [ngClass](#ngclass)
+  - [ngStyle](#ngstyle)
+  - [ngSwitch](#ngswitch)
+  - [ng-container](#ng-container)
+- [Pipes](#pipes)
+- [Services](#services)
+  - [Async Pipe](#async-pipe)
+  - [Serviços Customizados](#serviços-customizados)
+- [Módulos](#módulos)
+- [Router](#router)
+  - [Setup Inicial](#setup-inicial)
 
 ## Instalação
 
-O ecossistema para fazer o desenvolvimento de aplicações Angular envolve a instalação de 3 elementos distintos:
+Instala o CLI no escopo global:
 
-* Uma versão do **Angular**, e seu cliente de linha de comando.
-* Uma versão do **Typescript**, e seu cliente de linha de comando.
-* Uma versão do **NodeJs**.
+```sh
+npm i -g @angular/cli
+```
 
-Cada versão de Angular tem restrições bem específicas sobre as versões de Typescript e de NodeJs que são necessárias para seu funcionamento.
+Para colocar no escopo interno do projeto:
 
-Verifique a tabela de [versões compatíveis](https://gist.github.com/LayZeeDK/c822cc812f75bb07b7c55d07ba2719b3).
+```bash
+npm i -D @angular/cli
+```
+
+Se der loop infinito, instala o node-gyp e tenta de novo
+
+```bash
+npm i -D node-gyp
+```
+
+Essa instalação coloca o angular cli na pasta `node_modules/.bin` do projeto. Para acessá-la sem ter que escrever todo o caminho, no arquivo `package.json` do projeto crie um script como o mostrado abaixo:
+
+```json
+{
+  ...
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+  ...
+  }
+}
+```
+
+Rode com `npm run ng`.
+
+### Angular e Node
+
+Cada versão de Angular tem restrições bem específicas sobre as versões de Typescript e de NodeJs que são necessárias para seu funcionamento. Verifique a tabela de [versões compatíveis](https://angular.dev/reference/versions).
 
 Registrar a versão compatível do node no arquivo `packages.json`, através da entrada `engines`, conforme mostrado abaixo:
 
@@ -57,49 +85,14 @@ Registrar a versão compatível do node no arquivo `packages.json`, através da 
 
 Dessa forma, quem precisa evoluir ou manter várias aplicações Angular vai precisar, eventualmente, ter várias versões do Angular, do Typescript e do NodeJs em sua máquina, além de fazer o chaveamento entre essas versões.
 
-* Instalar nodeJs
-
-Veja [página específica](NodeJs).
-
-* Instala o angular cli localmente no projeto
-
-```bash
-npm i -D @angular/cli
-```
-
-* Se der loop infinito, instala o node-gyp e tenta de novo
-
-```bash
-npm i -D node-gyp
-```
-
-Essa instalação coloca o angular cli na pasta `node_modules/.bin` do projeto. Para acessá-la sem ter que escrever todo o caminho, no arquivo `package.json` do projeto crie um script como o mostrado abaixo:
-
-```json
-{
-  ...
-  "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-  ...
-  }
-}
-```
-
-Rode com `npm run ng`.
-
-* Instala o typescript
-
-Veja [página específica](VsCode).
-
 ## CLI
 
-Digitar `ng` no terminal retorna uma página de ajuda.
+Digitar `ng help` no terminal retorna uma página de ajuda.
 
-* `ng generate component <<nome-componente>>`: cria um novo componente no diretório atual ou caminho fornecido.
-* `ng g directive <<nome-diretiva>>`: cria uma nova diretiva no diretório atual ou caminho fornecido.
-* `ng g service <<nome-serviço>>`: cria novo serviço no diretório atual ou caminho fornecido.
-* `ng g module <<nome-modulo>>`: cria novo módulo no diretório atual ou caminho fornecido.
+- `ng generate component <<nome-componente>>`: cria um novo componente no diretório atual ou caminho fornecido.
+- `ng g directive <<nome-diretiva>>`: cria uma nova diretiva no diretório atual ou caminho fornecido.
+- `ng g service <<nome-serviço>>`: cria novo serviço no diretório atual ou caminho fornecido.
+- `ng g module <<nome-modulo>>`: cria novo módulo no diretório atual ou caminho fornecido.
 
 ## View Elements
 
