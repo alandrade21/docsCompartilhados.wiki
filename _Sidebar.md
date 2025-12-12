@@ -36,15 +36,17 @@
 1. Desenv
    1. [Git](Git)
    1. [Licenciamento](Licença)
-   1. [NodeJs](NodeJs)
-   1. [TypeScript](TypeScript)
-   1. [NestJs](NestJs)
-   1. [Angular](Angular)
-   1. [Electron](Electron)
+   1. 
    1. [Ionic](Ionic)
    1. [Flutter](Flutter)
    1. [Html e Css](Html-e-Css)
    1. [C++](CPP)
+   1. JS
+      1. [NodeJs](NodeJs)
+      1. [TypeScript](TypeScript)
+      1. [NestJs](NestJs)
+      1. [Angular](Angular)
+      1. [Electron](Electron)
    1. Java
       1. [Eclipse](Eclipse)
       1. [Java8](java8)

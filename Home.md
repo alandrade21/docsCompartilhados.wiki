@@ -36,15 +36,16 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
 1. Desenv
    1. [Git](Git)
    1. [Licenciamento](Licença)
-   1. [NodeJs](NodeJs)
-   1. [TypeScript](TypeScript)
-   1. [NestJs](NestJs)
-   1. [Angular](Angular)
-   1. [Electron](Electron)
    1. [Ionic](Ionic)
    1. [Flutter](Flutter)
    1. [Html e Css](Html-e-Css)
    1. [C++](CPP)
+   1. JS
+      1. [NodeJs](NodeJs)
+      1. [TypeScript](TypeScript)
+      1. [NestJs](NestJs)
+      1. [Angular](Angular)
+      1. [Electron](Electron)
    1. Java
       1. [Eclipse](Eclipse)
       1. [Java8](java8)
@@ -56,7 +57,7 @@ Esta wiki junta páginas sobre conhecimentos diversos coletados por estudos feit
    1. [SQLite](SQLite)
    1. [TomCat](TomCat)
    1. [VsCode](VsCode)
-2. Consoles
+1. Consoles
    1. PS2
       1. [OPL](OPL)
-      2. [PopStarter](PopStarter)
+      1. [PopStarter](PopStarter)

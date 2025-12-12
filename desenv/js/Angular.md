@@ -8,16 +8,18 @@ Nesta página:
   - [Input Property](#input-property)
   - [Eventos](#eventos)
   - [Template Reference](#template-reference)
+  - [Content Projection](#content-projection)
 - [Componentes](#componentes)
   - [Inputs para Componentes](#inputs-para-componentes)
   - [Eventos Emitidos por Componentes](#eventos-emitidos-por-componentes)
 - [Core Directives](#core-directives)
-  - [ngFor](#ngfor)
-  - [ngIf](#ngif)
+  - [@for (ngFor)](#for-ngfor)
+  - [@if (ngIf)](#if-ngif)
   - [ngClass](#ngclass)
   - [ngStyle](#ngstyle)
-  - [ngSwitch](#ngswitch)
+  - [@switch (ngSwitch)](#switch-ngswitch)
   - [ng-container](#ng-container)
+  - [Migração para nova sintaxe](#migração-para-nova-sintaxe)
 - [Pipes](#pipes)
 - [Services](#services)
   - [Async Pipe](#async-pipe)
@@ -136,6 +138,36 @@ O código acima chama o método `onLogoClicked()` da model no evento de click da
 
 Agora esse input pode ser referenciado pelo nome `titleInput`. Por exemplo, `titleInput.value` retorna o conteúdo desse input. Template Reference aponta para o elemento do DOM que recebeu o nome.
 
+### Content Projection
+
+app component:
+
+```html
+<meu-componente ...>
+  <img ...>
+</meu-componente>
+```
+
+meu componente:
+
+```html
+<div class="course-card">
+  <div class="course-title">
+    {{course[0].description}}
+  </div>
+
+  <ng-content/>
+
+  ...
+</div>
+```
+
+`<ng-content>` vai pegar todo conteúdo da tag `<meu-componene>` e vai inserí-la no template.
+
+É possível selecionar o elemento que será projetado: `<ng-content select=img/>`. Também dá pra selecionar com base em css class: `<ng-content select=.course-image/>`.
+
+Pode colocar vários `<ng-content>`.
+
 ## Componentes
 
 Cria um novo com o comando CLI `ng generate component <<nome-componente>>`. Cria no diretório atual.
@@ -174,13 +206,15 @@ O dado a ser passado para o componente aparece no seletor desse componente. Por 
 <course-card [title]="Core Deep Dive"></course-card>
 ```
 
+`@Input({required:true})` faz com que o input seja obrigatório.
+
 ### Eventos Emitidos por Componentes
 
 Eventos de browser sobem pela árvore de componentes, mesmo tendo sido capturados em níveis mais baixos. Eventos customizados não.
 
 Para disparar um evento customizado em um componente,  primeiro é necessário definir o evento:
 
-```typescript
+```ts
 @Output()
 courseSelected = new EventEmitter<Course>();
 ```
@@ -211,7 +245,42 @@ O nome do evento customizado é o mesmo da variável que define o emitter. Para 
 
 ## Core Directives
 
-### ngFor
+### @for (ngFor)
+
+```html
+<div class="courses">
+  @for (course of courses; track course.id) {
+    <course-card [course]="course" ... />
+  }
+  @empty {
+    <!-- Aqui o que vai ser mostrado no caso da lista ser vazia. -->
+    <h1>No courses found!</h1>
+  }
+</div>
+```
+
+Courses é uma variável presente no componente ts.
+
+track informa ao angular uma propriedade única para cada elemento da lista para que ele atualize a tela quando a lista mudar. Em alguns casos, pode não ser trivial identificar univocamente um elemento de uma lista. Nestes casos, escreva uma função no controller para fazer isso. Essa função deve receber o índice do for e o objeto varrido pelo for.
+
+```html
+@for (course of courses; track course.id; let i = $index; let count = $count;
+  let first = $first; let last = $last; let even = $even; let odd = $odd) {
+  ...
+}
+```
+
+`$index` é o índice do for, para ser utilizado no html qdo necessário. Zero based.
+
+`$count` retorna a quantidade de elementos do iterable.
+
+`$first` é um booleano que identifica o primeiro elemento e `$last` o último.
+
+`$even` e `$odd` são booleanos para identificar elementos pares e ímpares.
+
+Os `let` são só para renomear as variáveis e não são necessários. Pode usar os `$nome` direto dentro do `@for` sem precisar declarar.
+
+A sintaxe antiga (ngFor):
 
 ```html
 <course-card *ngFor="let course of courses; index as i; first; last; even; odd"
@@ -219,8 +288,6 @@ O nome do evento customizado é o mesmo da variável que define o emitter. Para 
     [curso]="course" [cardIndex]="i + 1">
 </course-card>
 ```
-
-Courses é uma variável presente no componente ts.
 
 Para publicar o índice para ser usado no html, basta colocar a variável `index` no ngFor. Ela pode ser renomeada com `as alguma-coisa`.
 
@@ -230,14 +297,18 @@ Para publicar o índice para ser usado no html, basta colocar a variável `index
 
 `even` e `odd` identificam se a interação é par ou ímpar.
 
-### ngIf
+### @if (ngIf)
 
 ```html
-<img width="300" alt="Angular Logo" *ngIf="course.iconUrl"
-    [src]="course.iconUrl">
+@if (course.iconUrl) {
+  <img [src] =  "course.iconUrl" alt = "Angular Logo" width=300 />
+}
+@else {
+  <h2>No image available!</h2>
+}
 ```
 
-Se o elemento avaliado resultar em `undefined`, a tag img não será montada no DOM da página resultante.
+Aceita a construção `@else if (...)`.
 
 Casos de interpolation que usam atributos que podem ser nulos podem quebrar a carga de uma página. Um dos meios de evitar isso é utilizar o operador `?`, conforme mostrado abaixo:
 
@@ -247,10 +318,11 @@ Casos de interpolation que usam atributos que podem ser nulos podem quebrar a ca
 </div>
 ```
 
-Outra forma de fazer a mesma coisa, impedindo que o operador `?` apareça em vários lugares do template, é utilizar uma `div` externa que contenha toda a parte do template que dependa da propriedade que pode ser nula, e colocar um `ngIf` nessa diretiva:
+Outra forma de fazer a mesma coisa, impedindo que o operador `?` apareça em vários lugares do template, é utilizar uma `div` externa que contenha toda a parte do template que dependa da propriedade que pode ser nula, e colocar um `@If` nessa diretiva:
 
 ```html
-<div class="course-card" *ngIf="course">
+@if (course) {
+  <div class="course-card">
 
     <div class="course-title">
         {{cardIndex + ' ' + course.description}}
@@ -258,8 +330,18 @@ Outra forma de fazer a mesma coisa, impedindo que o operador `?` apareça em vá
 
     ...
 
-</div>
+  </div>
+}
 ```
+
+Sintaxe antiga (ngIf):
+
+```html
+<img width="300" alt="Angular Logo" *ngIf="course.iconUrl"
+    [src]="course.iconUrl">
+```
+
+Se o elemento avaliado resultar em `undefined`, a tag img não será montada no DOM da página resultante.
 
 É possível usar um `else` no `ngIf`:
 
@@ -282,7 +364,7 @@ Usa para aplicar uma classe css de forma condicional.
 }
 ```
 
-`ngClass` pode receber uma string contendo nomes de classes css, um array contendo strings com nomes de classes ou um objeto de configuração no formato `{nomeClasse: booleano}`. Faz o `ngClass` chamar um método que retorne algum desses elementos.
+`ngClass` pode receber uma string contendo nomes de classes css, um array contendo strings com nomes de classes ou um objeto de configuração no formato `{'nomeClasse': booleano}`. Faz o `ngClass` chamar um método que retorne algum desses elementos.
 
 ```html
 <div class="course-card" *ngIf="course" [ngClass]="cardClasses()">
@@ -295,8 +377,8 @@ Usa para aplicar uma classe css de forma condicional.
 ```typescript
 cardClasses() {
     return {
-        'beginner': this.course.category == 'BEGINNER'
-    }
+        'beginner': this.course.category == 'BEGINNER',
+    };
 }
 ```
 
@@ -340,9 +422,31 @@ Para fazer condicional, chama uma função:
 </div>
 ```
 
-### ngSwitch
+### @switch (ngSwitch)
 
-Para os casos em que a decisão condicional tem mais que duas opções.
+```html
+<div class="course-category">
+  @switch(course.category) {
+    @case("BEGINNER") {
+      <div class="category">Beginner</div>
+    }
+
+    @case("INTERMEDIATE") {
+      <div class="category">Intermediate</div>
+    }
+
+    @case("ADVANCED") {
+      <div class="category">Advanced</div>
+    }
+
+    @default {
+       <div class="category">Unknown</div>
+    }
+  }
+</div>
+```
+
+Sintaxe antiga (ndSwitch):
 
 ```html
 <div class="course-category" [ngSwitch]="course.category">
@@ -363,6 +467,10 @@ Quando não há uma tag que seja mãe de toda um estrutura que precisa ser acion
 
 Ao invés de criar uma `div`, crie uma `<ng-container></ng-container>`. Essa diretiva tem a vantagem de não gerar elementos DOM adicionais.
 
+### Migração para nova sintaxe
+
+`ng generate @angular/core:control-flow`
+
 ## Pipes
 
 Funções de formatação de dados na tela.
@@ -373,7 +481,17 @@ Funções de formatação de dados na tela.
 
 Se o pipe tiver vários argumentos, separa cada argumento com `:`.
 
-Pipes: uppercase, lowercase, titlecase, number (: '3.3-5' -> 3 dígitos inteiros e no mínimo 3 e no máximo 5 casas decimais), currency (: 'EUR' -> Qual moeda utilizar), percent, slice (:0:2 -> faz um slice numa coleção, começando no elemento 0 e terminando no elemento 2, não inclusivo), json (imprime uma coleção na forma de um objeto json. Útil para debug), keyvalue (aplicado a um objeto, cria um array com todas as propriedades do objeto e seus valores).
+Pipes:
+
+- uppercase,
+- lowercase,
+- titlecase (faz maiúscula só a primeira letra de cada palavra),
+- number (: '3.3-5' -> 3 dígitos inteiros e no mínimo 3 e no máximo 5 casas decimais),
+- currency (: 'EUR' -> Qual moeda utilizar),
+- percent,
+- slice (:0:2 -> faz um slice numa coleção, começando no elemento 0 e terminando no elemento 2 (não inclusivo)),
+- json (imprime uma coleção na forma de um objeto json. Útil para debug),
+- keyvalue (aplicado a um objeto, cria um array com todas as propriedades do objeto e seus valores).
 
 ```html
 <div *ngFor="let pair of course | keyvalue">
