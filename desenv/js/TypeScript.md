@@ -12,14 +12,18 @@
   - [Varargs](#varargs)
   - [?? - Nullish Operator](#---nullish-operator)
 - [Types](#types)
+  - [Objetos](#objetos)
+  - [Null e Undefined](#null-e-undefined)
+    - [Operador ?](#operador-)
+    - [Operador ??](#operador--1)
   - [Atributos Opcionais](#atributos-opcionais)
   - [Tuplas](#tuplas)
   - [Enum](#enum)
   - [Non Nullable Types](#non-nullable-types)
-- [Vários Tipos](#vários-tipos)
+  - [Vários Tipos](#vários-tipos)
   - [Tipo Any](#tipo-any)
   - [Third Party Types](#third-party-types)
-- [Never Type](#never-type)
+  - [Never Type](#never-type)
   - [Compatibilidade entre Tipos](#compatibilidade-entre-tipos)
 - [Debug](#debug)
 - [Classes](#classes)
@@ -34,7 +38,7 @@
 ### Instalando o typescript Globalmente
 
 ```bash
-sudo npm install -g typescript
+npm install -g typescript
 ```
 
 teste
@@ -77,6 +81,8 @@ No `tsconfig.json`, usa as seguintes propriedades em novos sistemas:
 ## ES6
 
 ### Variáveis
+
+Cria com `let`, não com `var`. `var` não é limitada por escopo.
 
 Constante com objeto atribuído. O conteúdo do objeto não é imutável:
 
@@ -142,6 +148,49 @@ Se a propriedade title existir no DTO sem ser nula ou undefined, retorna o valor
 
 ## Types
 
+Tipos primitivos: number, string, boolean (`true` ou `false`).
+
+Usa declaração de tipos só nos parâmetros de uma função.
+
+Operador unário `typeof <variável>` retorna uma string com o tipo da variável operada.
+
+### Objetos
+
+```typescript
+let novoObj = {
+  campo1: string,  // Esse é opcional.
+  campo2: string
+};
+```
+
+`novoObj` é do tipo object.
+
+`novoObj.novoCampo = 10` dá pau em TS.
+
+### Null e Undefined
+
+```ts
+let title: string;
+
+console.log(title);
+```
+
+Imprime `undefined`, significando que a variável não foi inicializada.
+
+`undefined` é o valor padrão atribuído à toda variável não inicializada.
+
+`null` é um valor explicitamente atribuído à uma variável.
+
+#### Operador ?
+
+`if(curso && curso.titulo)` pode ser escrito como `if(curso?.titulo)`. Esse operador é chamado de optional chaining operator e ele retorna `undefined` quando o elemento opcional não é achado.
+
+#### Operador ??
+
+`const titulo = curso?.titulo ?? 'Nenhum título encontrado'` Se a primeira parte for `undefined` retorna a segunda parte.
+
+Esse operador é chamado de null coalescing operator.
+
 ### Atributos Opcionais
 
 ```typescript
@@ -166,11 +215,23 @@ enum PlayerPosition {
 }
 ```
 
-Um *enum* é convertido em `int`, iniciando em 0, na ordem de declaração.
+Um *enum* é convertido em `number`, iniciando em 0, na ordem de declaração.
 
 Para obter o *enum value* com base numa string, usa `PlayerPosition["Guard"]`.
 
 Para obter a string de um *enum* faz `PlayerPosition[x]`, onde x é o índice do *enum*.
+
+Também pode fazer assim:
+
+```typescript
+enum PlayerPosition {
+  Guard = 'GUARD', 
+  Forward = 'FORWARD', 
+  Center = 'CENTER'
+}
+```
+
+Desse jeito vira uma string.
 
 ### Non Nullable Types
 
@@ -182,7 +243,7 @@ Depois de setar isso, para fazer com que um `null` ou `undefined` sejam aceitos,
 let minhaVariavel: MeuTipo | null | undefined;
 ```
 
-## Vários Tipos
+### Vários Tipos
 
 Um tipo ou outro:
 
@@ -276,7 +337,7 @@ seuCodigo.ts:
 import { _ } from "lodash";
 ```
 
-## Never Type
+### Never Type
 
 Se uma função nunca retorna nada, só dispara um erro, essa função deve ser marcada como do tipo `never`. Ou seja, essas funções nunca atingem um ponto de retorno.
 
