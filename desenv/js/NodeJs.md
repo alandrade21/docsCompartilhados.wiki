@@ -327,7 +327,7 @@ Gera o arquivo `tsconfig.json` com o comando `tsc --init`.
 
 No `tsconfig.json` coloca a propriedade `"declaration" : true`. Isso vai gerar o arquivo de tipos `.d.ts`.
 
-Escreve o componente, de preferência no arquivo `index.ts` (ou esse arquivo deve conter re-exports). Mais detalhes, veja a seção [Módulo](https://github.com/alandrade21/docsCompartilhados/wiki/TypeScript#módulos)
+Escreve o componente, de preferência no arquivo `index.ts` (ou esse arquivo deve conter re-exports). Mais detalhes, veja a seção [Módulo](https://github.com/alandrade21/docsCompartilhados/wiki/TypeScript#m%C3%B3dulos)
 
 Transpila o componente com `tsc`. O resultado vai aparecer na pasta `./dist`.
 
