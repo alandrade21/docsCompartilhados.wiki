@@ -312,6 +312,7 @@ No `package.json` o número de versão de dependências começa com um caractere
 
 - moment: facilita o trabalho e a formatação de datetime.
 - nodemon: monitor para o node verificando se algum dos arquivos do seu projeto mudou. Se mudou, ele reinicia o node. Então, ao invés de rodar o projeto com `node app.js`, roda com `nodemon app.js`. Pra isso instala esse cara no escopo global. Isso foi implementado no próprio node com o comando `node --watch app.js`.
+- clone-deep: faz deep copy de objetos.
 
 ## Criação de componentes em TS
 

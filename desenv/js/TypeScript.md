@@ -5,10 +5,12 @@
 - [ES6](#es6)
   - [Variáveis](#variáveis)
   - [Arrow Function](#arrow-function)
+    - [Function Types](#function-types)
   - [Template String](#template-string)
   - [Optional Parameters](#optional-parameters)
-  - [Concatenação de Arrays](#concatenação-de-arrays)
   - [Spread Operator](#spread-operator)
+  - [Object Destructuring](#object-destructuring)
+  - [Array Spread e Destructuring](#array-spread-e-destructuring)
   - [Varargs](#varargs)
   - [?? - Nullish Operator](#---nullish-operator)
 - [Types](#types)
@@ -17,23 +19,26 @@
     - [Operador ?](#operador-)
     - [Operador ??](#operador--1)
   - [Tipo Any](#tipo-any)
+    - [Tipo Unknown](#tipo-unknown)
   - [Union Types e Non Nullable Types](#union-types-e-non-nullable-types)
     - [Operador !](#operador--2)
   - [Tipos Literais](#tipos-literais)
+    - [Tipo Never](#tipo-never)
   - [Type Alias](#type-alias)
   - [Interfaces](#interfaces)
     - [Atributos Opcionais e Somente de Leitura](#atributos-opcionais-e-somente-de-leitura)
-    - [Vários Tipos](#vários-tipos)
-  - [Tuplas](#tuplas)
+    - [Interseção de Tipos](#interseção-de-tipos)
+    - [Encurtamento de Sintaxe](#encurtamento-de-sintaxe)
   - [Enum](#enum)
-  - [Never Type](#never-type)
   - [Type Casting](#type-casting)
     - [Compatibilidade entre Tipos](#compatibilidade-entre-tipos)
+  - [Void Type](#void-type)
+  - [Tuplas](#tuplas)
 - [Módulos](#módulos)
   - [Organizando um Módulo](#organizando-um-módulo)
   - [Import As](#import-as)
   - [Default Export](#default-export)
-- [Third Party Types](#third-party-types)
+  - [Third Party Types](#third-party-types)
 - [Debug](#debug)
 - [Classes](#classes)
   - [Getter \& Setter](#getter--setter)
@@ -104,7 +109,49 @@ objeto.atributo = '';
 
 ### Arrow Function
 
-O uso de *arrow function* não cria um novo escopo, como o uso do comando function faz.
+Ao invés de escrever:
+
+```ts
+function saveCourse(course: Course, callback: Function) {
+  setTimeout(function() {
+    callback("success");
+  }, 1000);
+}
+
+saveCourse({title:"título"},
+  function(mensagem: string) {
+    console.log(mensagem);
+  }
+)
+```
+
+Escreve:
+
+```ts
+function saveCourse(course: Course, callback: Function) {
+  setTimeout(() => {
+    callback("success");
+  }, 1000);
+}
+
+saveCourse({title:"título"},
+  (mensagem: string) => console.log(mensagem);
+)
+```
+
+O uso de *arrow function* não cria um novo escopo, como o uso do comando function faz. Então this dentro de uma arrow usa o escopo do chamador.
+
+#### Function Types
+
+No exemplo acima não há nenhuma garantia que callback será chamada com um argumento string, uma vez que callback foi anotada apenas com o tipo Function.
+
+Para resolver esse problema podemos fazer:
+
+```ts
+type OnCourseSaved = (mensagem: string) => void; // Recebe string retorna void.
+
+function saveCourse(course: Course, callback: OnCourseSaved) { ... }
+```
 
 ### Template String
 
@@ -125,13 +172,6 @@ By default value: `function fazAlgo(param1, param2 = '');`
 
 Nesse caso, se a função for chamada só com 1 parâmetro, o segundo é usado com seu valor default.
 
-### Concatenação de Arrays
-
-```typescript
-const array1 = ['a', 'b', 'c'];
-const array2 = [...array1, 'd'];
-```
-
 ### Spread Operator
 
 ```ts
@@ -143,10 +183,75 @@ novoDTO = {
 
 O spread operator abre todos os campos do objeto antigoDTO no novo objeto que está sendo definido.
 
+Faz um shallow copy.
+
+### Object Destructuring
+
+Seja o objeto:
+
+```ts
+interface Curso {
+  titulo: string,
+  subTitulo: string,
+  qtdadeLicoes: number
+};
+```
+
+A primeira linha da função abaixo cria variáveis locais com o conteúdo dos respectivos campos do objeto. Os nomes dos campos locais devem ser os mesmos dos campos do objeto.
+
+```ts
+function printCurso(curso:Curso) {
+  const {titulo, subtitulo, qtdadeLicoes} = curso;
+
+  ...
+}
+```
+
+O fragmento abaixo extrai o campo título para uma variável local e cria um novo objeto contendo os demais campos que não foram extraídos:
+
+```ts
+const {titulo, ...resto} = curso;
+```
+
+### Array Spread e Destructuring
+
+Spread:
+
+```typescript
+const array1 = ['a', 'b', 'c'];
+const array2 = [...array1, 'd'];
+```
+
+Ainda é shallow copy.
+
+Destructuring:
+
+```ts
+const [primeiro, segundo, terceiro] = array2;
+```
+
 ### Varargs
 
 ```typescript
-function fazAlgo(param1, ...param2);
+function fazAlgo(param1: string, ...param2: string);
+```
+
+É equivalente a:
+
+```typescript
+function fazAlgo(param1: string, param2: string[]);
+```
+
+Com a diferença que os parâmetros são passados como:
+
+```ts
+fazAlgo("a", "b", "c", "d");
+```
+
+E não como:
+
+```ts
+fazAlgo("a", ["b", "c", "d"]);
 ```
 
 ### ?? - Nullish Operator
@@ -169,8 +274,8 @@ Operador unário `typeof <variável>` retorna uma string com o tipo da variável
 
 ```typescript
 let novoObj = {
-  campo1: string,  // Esse é opcional.
-  campo2: string
+  campo1: "a",  
+  campo2: "b"
 };
 ```
 
@@ -217,6 +322,25 @@ str = myVar;
 
 Para evitar que o compilador associe o tipo `any` por inferência qdo não conseguir descobrir o tipo, coloca no `tsconfig.json` a propriedade `"noImplicityAny": true`.
 
+#### Tipo Unknown
+
+`unknown` é parecido com `any`. Serve para qualquer coisa.
+
+Uma variável `any` pose ser atribuída a uma variável de qualquer tipo.
+
+Uma variável `unknown` só pode ser atribuída a uma `any` ou `unknown`. Para atribuir para qualquer outro tipo é preciso fazer uma checagem antes:
+
+```ts
+let unknownValue: unknown;
+
+...
+
+let value: string;
+if (typeof unknownValue == "string") {
+  value = unknownValue;
+}
+```
+
 ### Union Types e Non Nullable Types
 
 Union types restringem os tipos que podem ser aceitos por uma variável.
@@ -259,6 +383,35 @@ let pageSize: 10 | 15 | 20 = 10;
 
 Nesse caso, os literais definem o conjunto possível de valores que podem ser atribuídos a essa variável.
 
+#### Tipo Never
+
+```ts
+type CourseStatus = "draft" | "published";
+
+let courseStatus: CourseStatus;
+
+...
+
+if (courseStatus == "draft") {
+  ...
+} else if (courseStatus == "published") {
+  ...
+} else {
+  /* Teoricamente, esse else nunca deveria ser executado, 
+   * mas como a execução será em javascript, qualquer
+   * coisa pode vir aqui dentro.
+   */
+  
+  unexpectedError(courseStatus);
+}
+
+function unexpectedError(value: never) {
+  throw new Error(`Unexpected value: ${value}`);
+}
+```
+
+Isso só funciona se todos os casos possíveis forem cobertos na checagem. Se faltar um caso, dá um erro dizendo que a atribuição não pode acontecer para uma variável never.
+
 ### Type Alias
 
 Define um novo tipo.
@@ -276,9 +429,9 @@ let pageSize: PageSize = 10;
 Pode ser usado para definir objetos:
 
 ```typescript
-type NovoTipo = {
-  campo1: string,
-  campo2: string
+type NovoTipo {
+  campo1: string;
+  campo2: string;
 };
 ```
 
@@ -287,9 +440,9 @@ No entanto, é preferível utilizar interfaces ao invés disso.
 ### Interfaces
 
 ```typescript
-interface NovoTipo = {
-  campo1: string,
-  campo2: string
+interface NovoTipo {
+  campo1: string;
+  campo2: string;
 };
 ```
 
@@ -298,16 +451,16 @@ Solução preferível ao type alias.
 #### Atributos Opcionais e Somente de Leitura
 
 ```typescript
-interface NovoTipo = {
-  campo1?: string,  // Esse é opcional.
-  readonly campo2: string // Esse é só de leitura
+interface NovoTipo {
+  campo1?: string;  // Esse é opcional.
+  readonly campo2: string; // Esse é só de leitura
 };
 ```
 
 Interfaces são extensíveis. Se em outra parte do código aparecer:
 
 ```ts
-interface NovoTipo = {
+interface NovoTipo {
   campo3?: number;
 }
 ```
@@ -316,22 +469,34 @@ Esse novo campo agora faz parte da interface.
 
 Type aliases não são extensíveis.
 
-#### Vários Tipos
+#### Interseção de Tipos
 
 Combinação de tipos:
 
 ```typescript
-interface HasName { firstName: string, lastName: string };
-interface HasAddress { address: string };
+interface HasName { firstName: string, lastName: string }
+interface HasAddress { address: string }
 type Player = HasName & HasAddress;
 ```
 
-### Tuplas
+#### Encurtamento de Sintaxe
 
-```typescript
-type Tupla = [string, number];
-let minhaTupla: Tupla = ['Fulano', 1];
+```ts
+interface NovoTipo {
+  campo1: string;
+  campo2: number;
+}
+
+const campo1 = "a",
+      campo2 = 10;
+
+const tipo:NovoTipo = {
+  campo1,
+  campo2
+};
 ```
+
+Não precisa fazer `this.campo1 = campo1`.
 
 ### Enum
 
@@ -359,10 +524,6 @@ enum PlayerPosition {
 
 Desse jeito vira uma string.
 
-### Never Type
-
-Se uma função nunca retorna nada, só dispara um erro, essa função deve ser marcada como do tipo `never`. Ou seja, essas funções nunca atingem um ponto de retorno.
-
 ### Type Casting
 
 ```ts
@@ -382,6 +543,19 @@ Essa última forma é chamada de type assertion e é menos comum mas é mais leg
 Em TS, a compatibilidade de tipos é constatada não pelo nome do tipo, mas pela sua estrutura interna. Se a estrutura interna for a mesma (ou for compatível), mesmo que os nomes sejam diferentes, os tipos são compatíveis.
 
 Converter primeiro para any, e depois para outro tipo sempre funciona.
+
+### Void Type
+
+Uma função sem return é do tipo `void`.
+
+### Tuplas
+
+```typescript
+type Tupla = [string, number];
+let minhaTupla: Tupla = ['Fulano', 1];
+```
+
+É preferível definir um tipo de objeto e utilizar sempre que possível.
 
 ## Módulos
 
@@ -461,7 +635,7 @@ Esse export default pode ser importado de forma mais simples com a sintaxe:
 import printCourse from "./meuModulo";
 ```
 
-## Third Party Types
+### Third Party Types
 
 Se for usar o comando `require` da `commonjs`, tem que instalar:
 
