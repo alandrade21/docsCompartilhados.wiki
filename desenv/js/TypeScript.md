@@ -29,7 +29,7 @@
   - [Never Type](#never-type)
   - [Type Casting](#type-casting)
     - [Compatibilidade entre Tipos](#compatibilidade-entre-tipos)
-- [Modules](#modules)
+- [Módulos](#módulos)
   - [Organizando um Módulo](#organizando-um-módulo)
   - [Import As](#import-as)
   - [Default Export](#default-export)
@@ -383,7 +383,7 @@ Em TS, a compatibilidade de tipos é constatada não pelo nome do tipo, mas pela
 
 Converter primeiro para any, e depois para outro tipo sempre funciona.
 
-## Modules
+## Módulos
 
 Um módulo é um bloco de código reutilizável cuja existência não impacta, acidentalmente, outros códigos.
 
