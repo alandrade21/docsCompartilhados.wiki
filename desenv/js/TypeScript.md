@@ -16,20 +16,29 @@
   - [Null e Undefined](#null-e-undefined)
     - [Operador ?](#operador-)
     - [Operador ??](#operador--1)
-  - [Atributos Opcionais](#atributos-opcionais)
+  - [Tipo Any](#tipo-any)
+  - [Union Types e Non Nullable Types](#union-types-e-non-nullable-types)
+    - [Operador !](#operador--2)
+  - [Tipos Literais](#tipos-literais)
+  - [Type Alias](#type-alias)
+  - [Interfaces](#interfaces)
+    - [Atributos Opcionais e Somente de Leitura](#atributos-opcionais-e-somente-de-leitura)
+    - [Vários Tipos](#vários-tipos)
   - [Tuplas](#tuplas)
   - [Enum](#enum)
-  - [Non Nullable Types](#non-nullable-types)
-  - [Vários Tipos](#vários-tipos)
-  - [Tipo Any](#tipo-any)
-  - [Third Party Types](#third-party-types)
   - [Never Type](#never-type)
-  - [Compatibilidade entre Tipos](#compatibilidade-entre-tipos)
+  - [Type Casting](#type-casting)
+    - [Compatibilidade entre Tipos](#compatibilidade-entre-tipos)
+- [Módulos](#módulos)
+  - [Organizando um Módulo](#organizando-um-módulo)
+  - [Import As](#import-as)
+  - [Default Export](#default-export)
+- [Third Party Types](#third-party-types)
 - [Debug](#debug)
 - [Classes](#classes)
   - [Getter \& Setter](#getter--setter)
-- [Read Only Members](#read-only-members)
-- [Generics](#generics)
+  - [Read Only Members](#read-only-members)
+  - [Generics](#generics)
 
 ---
 
@@ -72,7 +81,7 @@ A opção -D diz que essa é uma dependência de desenvolvimento, ou seja, ela v
 No `tsconfig.json`, usa as seguintes propriedades em novos sistemas:
 
 ```json
-"noImplicityAny": true,
+"noImplicitAny": true,
 "strictNullChecks": true,
 "noEmitOnError": true,      // Não compila em caso de erro
 "sourceMap": true           // Permite debugar
@@ -84,7 +93,9 @@ No `tsconfig.json`, usa as seguintes propriedades em novos sistemas:
 
 Cria com `let`, não com `var`. `var` não é limitada por escopo.
 
-Constante com objeto atribuído. O conteúdo do objeto não é imutável:
+Constante com objeto atr### Módulos
+
+ibuído. O conteúdo do objeto não é imutável:
 
 ```typescript
 const objeto = { atributo: 'olá!' };
@@ -191,20 +202,135 @@ Imprime `undefined`, significando que a variável não foi inicializada.
 
 Esse operador é chamado de null coalescing operator.
 
-### Atributos Opcionais
+### Tipo Any
+
+`Any` funciona por fora da checagem de tipos do compilador, então:
+
+```typescript
+let myVar: any;
+myvar = {};
+let str:string = '';
+str = myVar;
+```
+
+É válido. `Any`, efetivamente troca o tipo e contorna o sistema de checagem de tipos.
+
+Para evitar que o compilador associe o tipo `any` por inferência qdo não conseguir descobrir o tipo, coloca no `tsconfig.json` a propriedade `"noImplicityAny": true`.
+
+### Union Types e Non Nullable Types
+
+Union types restringem os tipos que podem ser aceitos por uma variável.
+
+```ts
+let uniqueIdentifier: number | string = 1000;
+```
+
+Mas esse não é um bom uso. Melhor combinar com null e/ou undefined.
+
+Para impedir que uma variável de um tipo possa receber `null` ou `undefined`, vai no `tsconfig.json` e coloca a propriedade `"strictNullChecks": true`.
+
+Depois, para fazer com que um `null` ou `undefined` sejam aceitos, é necessário fazer:
+
+```typescript
+let minhaVariavel: MeuTipo | null | undefined;
+```
+
+#### Operador !
+
+No caso de uso de `"strictNullChecks": true`, o uso abaixo será bloqueado sem um teste explícito de nulidade:
+
+```ts
+let curso: number | null;
+
+...
+
+curso.toString();
+```
+
+Caso se tenha certeza que nesse ponto do código a variável nunca será nula, isso é informado ao compilador com `curso!.toString()`.
+
+Esse operador é chamado de Non Null Assertion Operator.
+
+### Tipos Literais
+
+```ts
+let pageSize: 10 | 15 | 20 = 10;
+```
+
+Nesse caso, os literais definem o conjunto possível de valores que podem ser atribuídos a essa variável.
+
+### Type Alias
+
+Define um novo tipo.
+
+```ts
+type PageSize = 10 | 15 | 20;
+```
+
+O exemplo sa seção anterior ficaria:
+
+```ts
+let pageSize: PageSize = 10;
+```
+
+Pode ser usado para definir objetos:
 
 ```typescript
 type NovoTipo = {
-  campo1?: string,  // Esse é opcional.
+  campo1: string,
   campo2: string
 };
+```
+
+No entanto, é preferível utilizar interfaces ao invés disso.
+
+### Interfaces
+
+```typescript
+interface NovoTipo = {
+  campo1: string,
+  campo2: string
+};
+```
+
+Solução preferível ao type alias.
+
+#### Atributos Opcionais e Somente de Leitura
+
+```typescript
+interface NovoTipo = {
+  campo1?: string,  // Esse é opcional.
+  readonly campo2: string // Esse é só de leitura
+};
+```
+
+Interfaces são extensíveis. Se em outra parte do código aparecer:
+
+```ts
+interface NovoTipo = {
+  campo3?: number;
+}
+```
+
+Esse novo campo agora faz parte da interface.
+
+Type aliases não são extensíveis.
+
+#### Vários Tipos
+
+Combinação de tipos:
+
+```typescript
+interface HasName { firstName: string, lastName: string };
+interface HasAddress { address: string };
+type Player = HasName & HasAddress;
 ```
 
 ### Tuplas
 
 ```typescript
 type Tupla = [string, number];
-let minhaTupla: Tupla = ['Andre', 1];
+let minhaTupla: Tupla = ['Fulano', 1];
 ```
 
 ### Enum
@@ -233,48 +359,109 @@ enum PlayerPosition {
 
 Desse jeito vira uma string.
 
-### Non Nullable Types
+### Never Type
 
-Para impedir que uma variável de um tipo possa receber `null` ou `undefined`, vai no `tsconfig.json` e coloca a propriedade `"strictNullChecks": true`.
+Se uma função nunca retorna nada, só dispara um erro, essa função deve ser marcada como do tipo `never`. Ou seja, essas funções nunca atingem um ponto de retorno.
 
-Depois de setar isso, para fazer com que um `null` ou `undefined` sejam aceitos, é necessário fazer:
+### Type Casting
 
-```typescript
-let minhaVariavel: MeuTipo | null | undefined;
+```ts
+const input = <HTMLInputElement> document.getElementById("id_do_campo");
 ```
 
-### Vários Tipos
+ou
 
-Um tipo ou outro:
-
-```typescript
-let mensagem: string | number;
+```ts
+const input = document.getElementById("id_do_campo") as HTMLInputElement;
 ```
 
-Combinação de tipos:
+Essa última forma é chamada de type assertion e é menos comum mas é mais legível.
 
-```typescript
-interface HasName { firstName: string, lastName: string };
-interface HasAddress { address: string };
-type Player = HasName & HasAddress;
+#### Compatibilidade entre Tipos
+
+Em TS, a compatibilidade de tipos é constatada não pelo nome do tipo, mas pela sua estrutura interna. Se a estrutura interna for a mesma (ou for compatível), mesmo que os nomes sejam diferentes, os tipos são compatíveis.
+
+Converter primeiro para any, e depois para outro tipo sempre funciona.
+
+## Módulos
+
+Um módulo é um bloco de código reutilizável cuja existência não impacta, acidentalmente, outros códigos.
+
+Cada arquivo ts é tratado como um módulo em separado.
+
+Coisas criadas em um arquivo precisam ser exportadas para serem usadas em outros arquivos. O arquivo que usa precisa importar.
+
+Arquivo `module-import.ts`:
+
+```ts
+export const PAGE_SIZE = 100;
 ```
 
-### Tipo Any
+Arquivo `module-import.ts`:
 
-`Any` funciona por fora da checagem de tipos do compilador, então:
+```ts
+import {PAGE_SIZE} from "./module-import";
 
-```typescript
-let myVar: any;
-myvar = {};
-let str:string = '';
-str = myVar;
+const pageSize = PAGE_SIZE;
 ```
 
-É válido. `Any`, efetivamente troca o tipo e contorna o sistema de checagem de tipos.
+### Organizando um Módulo
 
-Para evitar que o compilador associe o tipo `any` por inferência qdo não conseguir descobrir o tipo, coloca no `tsconfig.json` a propriedade `"noImplicityAny": true`.
+Vamos implementar um conjunto de funcionalidades correlatas que, do ponto de vista do resto do sistema, podem ser encapsuladas como um módulo.
 
-### Third Party Types
+Vamos colocar os arquivos ts com suas devidas implementações dentro de uma pasta. Cara arquivo ts, como é considerado um módulo, terá vários exports das partes públicas para o restante do sistema.
+
+Na raiz da pasta, crie um arquivo chamado `index.ts`. Esse arquivo fará o import de todos os elementos públicos de cada um dos outros arquivos, e fara o re-export desses elementos.
+
+Imagine que a pasta que contém o `index.ts` se chame `meuModulo` e que ela esteja na raiz do projeto. Um arquivo ts que esteja na raiz do projeto e quaira utilizar coisas desse novo módulo vai escrever o seguinte import:
+
+```ts
+import {CoisaDoModulo} from "./meuModulo";
+```
+
+### Import As
+
+`index.ts` dentro da pasta `meuModulo`:
+
+```ts
+export const COURSE_TOTAL = 20;
+
+export interface Curso = {
+  titulo: string,
+  subTitulo: string,
+  qtdadeLicoes: number
+};
+
+export function printCourse(curso: Curso) {
+  console.log(`curso ${curso.titulo}`);
+};
+```
+
+Arquivo consumidor, na raiz do projeto:
+
+```ts
+import * as moduloX from "./meuModulo";
+```
+
+Com essa sintaxe, os elementos exportados no `index.ts` podem ser acessados como `moduloX.printCourse(...)`, por exemplo, e a IDE vai listá-los numa dropdown.
+
+### Default Export
+
+Um dos exports pode ser marcado como default:
+
+```ts
+export default function printCourse(curso: Curso) {
+  console.log(`curso ${curso.titulo}`);
+};
+```
+
+Esse export default pode ser importado de forma mais simples com a sintaxe:
+
+```ts
+import printCourse from "./meuModulo";
+```
+
+## Third Party Types
 
 Se for usar o comando `require` da `commonjs`, tem que instalar:
 
@@ -337,14 +524,6 @@ seuCodigo.ts:
 import { _ } from "lodash";
 ```
 
-### Never Type
-
-Se uma função nunca retorna nada, só dispara um erro, essa função deve ser marcada como do tipo `never`. Ou seja, essas funções nunca atingem um ponto de retorno.
-
-### Compatibilidade entre Tipos
-
-Em TS, a compatibilidade de tipos é constatada não pelo nome do tipo, mas pela sua estrutura interna. Se a estrutura interna for a mesma (ou for compatível), mesmo que os nomes sejam diferentes, os tipos são compatíveis.
-
 ## Debug
 
 Para adicionar um break point de forma programática, coloca no código: `debugger;`.
@@ -373,13 +552,13 @@ console.log(superman.name); // isso usa o getter.
 superman.name = 'Clark Kent'; // iso usa o setter.
 ```
 
-## Read Only Members
+### Read Only Members
 
 ```typescript
 private readonly name: string = '';
 ```
 
-## Generics
+### Generics
 
 Ao invés de escrever
 
