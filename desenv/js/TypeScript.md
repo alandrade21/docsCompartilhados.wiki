@@ -44,6 +44,12 @@
   - [Getter \& Setter](#getter--setter)
   - [Read Only Members](#read-only-members)
   - [Generics](#generics)
+    - [Partial](#partial)
+    - [Readonly](#readonly)
+- [Decorators](#decorators)
+  - [De Método](#de-método)
+  - [De Classe](#de-classe)
+  - [De Propriedade](#de-propriedade)
 
 ---
 
@@ -83,6 +89,8 @@ A opção -D diz que essa é uma dependência de desenvolvimento, ou seja, ela v
 
 ## Configuração
 
+Fica na raiz do projeto.
+
 No `tsconfig.json`, usa as seguintes propriedades em novos sistemas:
 
 ```json
@@ -90,7 +98,16 @@ No `tsconfig.json`, usa as seguintes propriedades em novos sistemas:
 "strictNullChecks": true,
 "noEmitOnError": true,      // Não compila em caso de erro
 "sourceMap": true           // Permite debugar
+"outDir": "dist"            // Diretório dos arquivos compilados.
 ```
+
+Outras opções:
+
+- **"files": ["",""]**: Lista os arquivos a serem compilados. Coloca aqui o arquivo de entry point da aplicação.
+- **"include": ["",""]**: Se não tiver um entry point, essa configuração lista os arquivos a serem incluídos na compilação. Pode colocar algo do gênero `src/**/*` para compilar todos os arquivos em todas as subpastas da pasta src. Para excluir um conjunto de arquivos incluídos na diretiva include, use a diretiva exclude depois da include.
+- **"rootDir": ""**: Indica um diretório onde estão os arquivos a serem compilados. De novo, só usa quando não tem um entry point. É uma opção ao include.
+- **"allowJS": true**: Permite fazer imports de arquivos js. Usa em conjunto com `"checkJS": true` para detectar possíveis erros no js.
+- **"experimentalDecorators": true**: Liga o suporte a decorators (annotations).
 
 ## ES6
 
@@ -98,9 +115,7 @@ No `tsconfig.json`, usa as seguintes propriedades em novos sistemas:
 
 Cria com `let`, não com `var`. `var` não é limitada por escopo.
 
-Constante com objeto atr### Módulos
-
-ibuído. O conteúdo do objeto não é imutável:
+Constante com objeto atribuído. O conteúdo do objeto não é imutável:
 
 ```typescript
 const objeto = { atributo: 'olá!' };
@@ -600,7 +615,7 @@ import {CoisaDoModulo} from "./meuModulo";
 ```ts
 export const COURSE_TOTAL = 20;
 
-export interface Curso = {
+export interface Curso {
   titulo: string,
   subTitulo: string,
   qtdadeLicoes: number
@@ -745,3 +760,100 @@ escreve
 ```typescript
   function cloneArray<T>(array: T[]): T[]
 ```
+
+#### Partial
+
+```ts
+interface Curso {
+  titulo: string,
+  subTitulo: string,
+  qtdadeLicoes: number
+};
+
+function updateCurso(cursoId: number, update:Partial<Curso>) {
+  ...
+}
+```
+
+`Partial<Curso>` é um objeto com todas as propriedades do objeto `Curso` opcionais.
+
+#### Readonly
+
+De forma similar, `Readonly<Curso>` é um objeto com as propriedades do objeto `Curso` readonly.
+
+## Decorators
+
+### De Método
+
+Imagine um decorator @Log("level"). Um decorator é uma função com o mesmo nome da anotação:
+
+```ts
+function Log(level: string): MethodDecorator {
+  return (target: any, 
+          properKey: string, 
+          descriptor: PropertyDescriptor) => { // factory method.
+
+  }
+}
+```
+
+O parâmetro `target` recebe o prototype da classe onde o decorator está inserido.
+
+O parâmetro `propertyKey` indica o elemento do prototype onde o decorator está aplicado.
+
+O parâmetro `descriptor` é o descritor do elemento identificado em `propertyKey`.
+
+Dentro do corpo da factory method é possível acessar a função anotada, fazer coisas antes, chamar a função e fazer coisas depois.
+
+```ts
+return (target: any, 
+        properKey: string, 
+        descriptor: PropertyDescriptor) => { // factory method.
+  
+  const original function = descriptor.value; // recupera e guarda a função original
+  descriptor.value = function(...args: any[]) { // Substitui a função original 
+                                                // preservando os parâmetros originais
+    // Executa algo antes de chamar a função original
+
+    originalFunction.apply(this, args); // Chama a função original. 
+                                        // this é o contexto original, por isso esse
+                                        // código não podia estar numa arrow function.
+
+    // Executa algo depois de chamar a função original.
+  }
+}
+```
+
+### De Classe
+
+No caso de decorator de classe, o método que define o decorator deve retornar `ClassDecorator`. Nesse caso, o factory method tem um único argumento `constructor: Function`;
+
+```ts
+function SealClass(): ClassDecorator {
+  return (constructor: Function) => { // factory method.
+    // Código do decorator
+  }
+}
+```
+
+Nos casos em que um decorator não recebe argumentos, ao invés de retornar uma factory function, a própria função do decorator pode ser a factory:
+
+```ts
+function SealClass(constructor: Function) {
+  // Código do decorator
+}
+```
+
+Na hora de usar, ao invés de `@SealClass()`, usa `@SealClass`.
+
+### De Propriedade
+
+```ts
+function DatabaseId(): PropertyDecorator {
+  return (classPrototype: any, properKey: string) => { // factory method.
+    // Código do decorator
+  }
+}
+```
+
+Se a propriedade for estática, o primeiro argumento é a constructor function.
