@@ -1,50 +1,118 @@
 Documento com registros úteis para desenvolvimento na plataforma electron.
 
-1. [Pós Instalação](#pós-instalação)
-1. [Electron com Angular](#electron-com-angular)
-1. [Comandos para Compilar e Rodar](#comandos-para-compilar-e-rodar)
-1. [Problemas](#problemas)
-1. [Package.json](#packagejson)
-1. [Processos](#processos)
-1. [BrowserWindow](#browserwindow)
-1. [IPC](#ipc)
-   1. [Comunicação do Renderer para o Main](#comunicação-do-renderer-para-o-main)
-   1. [Comunicação do Main para o Renderer](#comunicação-do-main-para-o-renderer)
-1. [Unsafe Content](#unsafe-content)
-1. [Dialogs](#dialogs)
-   1. [Criação:](#criação)
-   1. [Pegar referência da janela no renderer](#pegar-referência-da-janela-no-renderer)
-   1. [Message Dialogs](#message-dialogs)
-   1. [Open File Dialog](#open-file-dialog)
-   1. [Save File Dialog](#save-file-dialog)
-1. [Menu](#menu)
-   1. [Normal](#normal)
-   1. [Separator](#separator)
-   1. [Submenu](#submenu)
-   1. [Check](#check)
-   1. [Radio](#radio)
-   1. [Accelerators](#accelerators)
-   1. [Criação e uso](#criação-e-uso)
-   1. [Menu de contexto](#menu-de-contexto)
-1. [Dicas de Estilização](#dicas-de-estilização)
-1. [Shell](#shell)
-
-## Pós Instalação
-
-A partir do electron 5, após rodar o `npm install`, vai em `node_modules/electron/dist` e localiza o arquivo `chrome-sandbox`. Roda os seguintes comandos:
-
-```bash
-sudo chown root:root chrome-sandbox
-sudo chmod 4755 chrome-sandbox
-```
-
-Sem isso o electron não roda. Se rodar sem isso, vai dar o seguinte erro:
-
-```bash
-[18371:0715/222931.349917:FATAL:setuid_sandbox_host.cc(157)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that /home/andre/Desenv/templates/angular-electron-sqlite-alandrade21/node_modules/electron/dist/chrome-sandbox is owned by root and has mode 4755.
-```
+- [Electron com Angular](#electron-com-angular)
+  - [Inicialização do Projeto Electron](#inicialização-do-projeto-electron)
+  - [Inicialização do Projeto Angular](#inicialização-do-projeto-angular)
+  - [Build de Produção](#build-de-produção)
+- [Electron com Angular - OLD](#electron-com-angular---old)
+- [Comandos para Compilar e Rodar](#comandos-para-compilar-e-rodar)
+- [Problemas](#problemas)
+- [Package.json](#packagejson)
+- [Processos](#processos)
+- [BrowserWindow](#browserwindow)
+- [IPC](#ipc)
+  - [Comunicação do Renderer para o Main](#comunicação-do-renderer-para-o-main)
+  - [Comunicação do Main para o Renderer](#comunicação-do-main-para-o-renderer)
+- [Unsafe Content](#unsafe-content)
+- [Dialogs](#dialogs)
+  - [Criação:](#criação)
+  - [Pegar referência da janela no renderer](#pegar-referência-da-janela-no-renderer)
+  - [Message Dialogs](#message-dialogs)
+  - [Open File Dialog](#open-file-dialog)
+  - [Save File Dialog](#save-file-dialog)
+- [Menu](#menu)
+  - [Normal](#normal)
+  - [Separator](#separator)
+  - [Submenu](#submenu)
+  - [Check](#check)
+  - [Radio](#radio)
+  - [Accelerators](#accelerators)
+  - [Criação e uso](#criação-e-uso)
+  - [Menu de contexto](#menu-de-contexto)
+- [Dicas de Estilização](#dicas-de-estilização)
+- [Shell](#shell)
+- [Deprecated](#deprecated)
+  - [Pós Instalação](#pós-instalação)
 
 ## Electron com Angular
+
+Depois de vários experimentos, a melhor opção foi separar o projeto Angular e o projeto Electron em dois projetos separados, com duas esteiras de build separadas. Dessa forma, o projeto Electron consome a build gerada pelo projeto Angular.
+
+Para facilitar o processo de build, a estrutura do projeto fica assim:
+
+```bash
+- meu-projeto
+  |_ meu-projeto-front
+  |_ meu-projeto-back
+```
+
+`meu-projeto-front` é a raiz do projeto Angular. `meu-projeto-back` é a raiz do projeto Electron.
+
+### Inicialização do Projeto Electron
+
+Usa [Electron Forge](https://www.electronforge.io/) para criar um novo projeto electron.
+
+Roda o comando abaixo dentro da pasta do projeto electron. Esse comando não cria uma nova pasta.
+
+```bash
+npx create-electron-app
+```
+
+Usa `webpack` como bundle e typescript como linguagem.
+
+Após a criação:
+
+- No arquivo `package.json` define uma variável de ambiente de nome `AMBIENTE` no comando `start` (usado para dev): `
+  
+  ```json
+  "start": "AMBIENTE=DEV electron-forge start",
+  ```
+
+- No arquivo `index.ts` troca a linha com o código `mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);` pelo bloco:
+
+  ```ts
+  const ambiente = process.env.AMBIENTE || 'PROD';
+  console.log('AMBIENTE:', ambiente);
+  const startUrl = ambiente === 'DEV' ? MAIN_WINDOW_WEBPACK_ENTRY : 'http://localhost:4200';
+  console.log('Carregando:', startUrl);
+  mainWindow.loadURL(startUrl);
+  ```
+
+  Em ambiente de desenvolvimento o Electron carregará a app Angular de localhost:4200.
+
+### Inicialização do Projeto Angular
+
+```bash
+ng new meu-projeto \
+  --style=scss \
+  --routing \
+  --skip-tests \
+  --strict \
+  --standalone
+```
+
+O `ng new` vai perguntar o formato de stylesheet. Dê preferência para SCSS. Pode usar a opção `--style=scss`. Também vai perguntar se quer usar rotas `--routing`.
+
+Para não gerar testes, use `--skip-tests`.
+
+Ative o modo strict com `--strict`.
+
+Ative o modo standalone (sem modules) com `--standalone`.
+
+### Build de Produção
+
+Build do angular na pasta dist
+
+index.ts
+
+```ts
+const startUrl = process.env.ELECTRON_START_URL || 
+                 `file://${path.join(__dirname, 
+                 '../tainted-tools-front/dist/tainted-tools-front/index.html')}`;
+mainWindow.loadURL(startUrl);
+```
+
+## Electron com Angular - OLD
 
 No index html coloca `./` como base href, ao invés de `/`.
 
@@ -411,3 +479,20 @@ const result = electron.shell.moveItemToTrash('');
 ```
 
 Recebe o path para o arquivo.
+
+## Deprecated
+
+### Pós Instalação
+
+A partir do electron 5, após rodar o `npm install`, vai em `node_modules/electron/dist` e localiza o arquivo `chrome-sandbox`. Roda os seguintes comandos:
+
+```bash
+sudo chown root:root chrome-sandbox
+sudo chmod 4755 chrome-sandbox
+```
+
+Sem isso o electron não roda. Se rodar sem isso, vai dar o seguinte erro:
+
+```bash
+[18371:0715/222931.349917:FATAL:setuid_sandbox_host.cc(157)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that /home/andre/Desenv/templates/angular-electron-sqlite-alandrade21/node_modules/electron/dist/chrome-sandbox is owned by root and has mode 4755.
+```
