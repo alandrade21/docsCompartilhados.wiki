@@ -4,6 +4,11 @@ Documento com registros úteis para desenvolvimento na plataforma electron.
   - [Inicialização do Projeto Electron](#inicialização-do-projeto-electron)
   - [Inicialização do Projeto Angular](#inicialização-do-projeto-angular)
   - [Build de Produção](#build-de-produção)
+  - [Angular Acessando Electron](#angular-acessando-electron)
+  - [IPC Modular](#ipc-modular)
+- [Electron com SQLite e TypeORM](#electron-com-sqlite-e-typeorm)
+  - [Migrations](#migrations)
+  - [Sem TypeORM](#sem-typeorm)
 - [Electron com Angular - OLD](#electron-com-angular---old)
 - [Comandos para Compilar e Rodar](#comandos-para-compilar-e-rodar)
 - [Problemas](#problemas)
@@ -103,13 +108,926 @@ Ative o modo standalone (sem modules) com `--standalone`.
 
 Build do angular na pasta dist
 
-index.ts
+index.ts:
 
 ```ts
 const startUrl = process.env.ELECTRON_START_URL || 
                  `file://${path.join(__dirname, 
                  '../tainted-tools-front/dist/tainted-tools-front/index.html')}`;
 mainWindow.loadURL(startUrl);
+```
+
+### Angular Acessando Electron
+
+Estrutura:
+
+```plain
+project/
+├── electron/
+│   ├── main.ts
+│   ├── preload.ts
+│   ├── tsconfig.json
+│
+├── angular/
+│   └── src/
+│       ├── app/
+│       └── typings/
+│           └── electron.d.ts
+```
+
+Queremos que o angular funcione assim:
+
+```ts
+window.electronAPI.readFile('/tmp/a.txt')
+```
+
+Com autocomplete e type safety.
+
+`tsconfig.json` do electron:
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "outDir": "../dist-electron",
+    "strict": true,
+    "esModuleInterop": true,
+    "types": ["node"]
+  },
+  "include": ["./**/*.ts"]
+}
+```
+
+`preload.ts`:
+
+```ts
+import { contextBridge, ipcRenderer } from 'electron';
+
+contextBridge.exposeInMainWorld('electronAPI', {
+
+  readFile: (path: string): Promise<string> =>
+    ipcRenderer.invoke('read-file', path),
+
+  saveFile: (
+    path: string,
+    content: string
+  ): Promise<void> =>
+    ipcRenderer.invoke('save-file', {
+      path,
+      content
+    })
+
+});
+```
+
+O preload roda antes do angular carregar. Ele tem acesso ao electron, mas de forma isolada. Na prática, é como se o angular estivesse numa sandbox. Na prática, a arquitetura fica:
+
+```plain
+Angular
+(renderer)
+    ↓
+
+window.electronAPI
+    ↓
+
+preload.js
+    ↓
+
+ipcRenderer
+    ↓
+
+main.js
+    ↓
+
+Node.js / Sistema Operacional
+```
+
+O preload funciona como uma fachada para o ipcRenderer via `window.electronAPI`.
+
+No `main.ts` do electron:
+
+```ts
+import { app, BrowserWindow, ipcMain } from 'electron';
+import * as path from 'path';
+import * as fs from 'fs';
+
+function createWindow() {
+
+  const win = new BrowserWindow({
+    width: 1200,
+    height: 800,
+
+    webPreferences: {
+      preload: path.join(
+        __dirname,
+        'preload.js'
+      ),
+
+      contextIsolation: true,
+      nodeIntegration: false
+    }
+  });
+
+  win.loadURL('http://localhost:4200');
+}
+
+app.whenReady().then(createWindow);
+
+ipcMain.handle(
+  'read-file',
+  async (_, filePath: string) => {
+
+    return fs.readFileSync(
+      filePath,
+      'utf-8'
+    );
+  }
+);
+
+ipcMain.handle(
+  'save-file',
+  async (_, data: {
+    path: string;
+    content: string;
+  }) => {
+
+    fs.writeFileSync(
+      data.path,
+      data.content
+    );
+  }
+);
+```
+
+Atenção para `contextIsolation: true` e `nodeIntegration: false`. Essas configurações são importantíssimas para garantir a segurança impedindo ao angular (e à qualquer página web carregada) de ter acesso ao node.
+
+No `package.json` do electron:
+
+```json
+{
+  "scripts": {
+    "build:electron": "tsc -p electron/tsconfig.json",
+    "start:electron": "npm run build:electron && electron dist-electron/main.js"
+  }
+}
+```
+
+No angular, cria um `src/typings/electron.d.ts`:
+
+```ts
+export {};
+
+declare global {
+
+  interface Window {
+
+    electronAPI: {
+
+      readFile(
+        path: string
+      ): Promise<string>;
+
+      saveFile(
+        path: string,
+        content: string
+      ): Promise<void>;
+    };
+  }
+}
+```
+
+É isso que faz com que o typescript reconheça `window.electronAPI`.
+
+Agora encapsule as chamadas num serviço angular `electron.service.ts`:
+
+```ts
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ElectronService {
+
+  isElectron(): boolean {
+    return !!window.electronAPI;
+  }
+
+  readFile(path: string) {
+
+    if (!this.isElectron()) {
+      throw new Error(
+        'Electron não disponível'
+      );
+    }
+
+    return window.electronAPI
+      .readFile(path);
+  }
+
+  saveFile(
+    path: string,
+    content: string
+  ) {
+
+    return window.electronAPI
+      .saveFile(path, content);
+  }
+}
+```
+
+Isso pode ser utilizado assim, nos componentes angular:
+
+```ts
+constructor(
+  private electron: ElectronService
+) {}
+
+async ngOnInit() {
+
+  const text =
+    await this.electron.readFile(
+      '/tmp/test.txt'
+    );
+
+  console.log(text);
+}
+
+```
+
+Não instala nada do electron no projeto angular. Isso vai quebrar o build.
+
+Um exemplo de tsconfig do angular:
+
+```json
+{
+  "compileOnSave": false,
+
+  "compilerOptions": {
+    "baseUrl": "./",
+    "outDir": "./dist/out-tsc",
+
+    "strict": true,
+
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+
+    "sourceMap": true,
+
+    "declaration": false,
+
+    "experimentalDecorators": true,
+    "moduleResolution": "node",
+
+    "importHelpers": true,
+
+    "target": "ES2022",
+    "module": "ES2022",
+
+    "useDefineForClassFields": false,
+
+    "lib": [
+      "ES2022",
+      "dom"
+    ]
+  },
+
+  "angularCompilerOptions": {
+    "strictTemplates": true,
+    "strictInjectionParameters": true
+  }
+}
+```
+
+As definições de tipos e constantes comuns a ambos os projetos podem ser inseridos num terceiro projeto shared:
+
+```plain
+project/
+├── angular/
+├── electron/
+└── shared/
+```
+
+Por exemplo no angular o código que faz `ipcRenderer.invoke('read-file')` e no electron o código que faz `ipcMain.handle('read-file')` dependem da string `read-file`, que pode ser definida como uma constante no shared:
+
+```ts
+export const IPC_CHANNELS = {
+
+  READ_FILE: 'read-file',
+
+  SAVE_FILE: 'save-file',
+
+  GET_USERS: 'get-users'
+
+} as const;
+```
+
+Com isso, essas chamadas ficariam `ipcRenderer.invoke(IPC_CHANNELS.READ_FILE)` e `ipcMain.handle(IPC_CHANNELS.READ_FILE)`.
+
+Além disso, é uma boa prática criar no shared uma interface para a API:
+
+```ts
+export interface FileAPI {
+
+  readFile(
+    path: string
+  ): Promise<string>;
+
+  saveFile(
+    path: string,
+    content: string
+  ): Promise<void>;
+}
+```
+
+Dessa forma, o preload ficaria:
+
+```ts
+import {
+  contextBridge,
+  ipcRenderer
+} from 'electron';
+
+import { FileAPI }
+from '../shared/ipc/file-api';
+
+import { IPC_CHANNELS }
+from '../shared/ipc/channels';
+
+const api: FileAPI = {
+
+  readFile: (path) =>
+    ipcRenderer.invoke(
+      IPC_CHANNELS.READ_FILE,
+      path
+    ),
+
+  saveFile: (path, content) =>
+    ipcRenderer.invoke(
+      IPC_CHANNELS.SAVE_FILE,
+      {
+        path,
+        content
+      }
+    )
+};
+
+contextBridge.exposeInMainWorld(
+  'electronAPI',
+  api
+);
+```
+
+Um exemplo de estrutura para o shared:
+
+```plain
+shared/
+├── ipc/
+│   ├── channels.ts
+│   ├── file-api.ts
+│   ├── settings-api.ts
+│   └── dialog-api.ts
+│
+├── models/
+│   ├── user.ts
+│   ├── config.ts
+│   └── project.ts
+│
+└── types/
+    ├── result.ts
+    └── pagination.ts
+```
+
+### IPC Modular
+
+Ao invés de colocar tudo no `main.ts` do electron, separa o IPC por responsabilidade:
+
+```plain
+File IPC
+Settings IPC
+Dialog IPC
+Database IPC
+Auth IPC
+```
+
+Sendo que cada módulo defini canais, contratos, handlers e preload.
+
+O resultado é isso:
+
+```ts
+window.api.files.read()
+window.api.settings.load()
+window.api.dialog.openFile()
+```
+
+Ao invés disso:
+
+```ts
+window.electronAPI.invoke('do-anything')
+```
+
+A estrutura dos projetos ficam assim:
+
+```txt
+project/
+├── angular/
+├── electron/
+│
+│   ├── ipc/
+│   │   ├── files/
+│   │   ├── settings/
+│   │   ├── dialog/
+│   │   └── database/
+│   │
+│   ├── preload/
+│   │   ├── files.preload.ts
+│   │   ├── settings.preload.ts
+│   │   └── index.ts
+│   │
+│   ├── main.ts
+│   └── preload.ts
+│
+└── shared/
+    ├── ipc/
+    └── models/
+```
+
+Exemplo de contrato (`shared/ipc/files.contract.ts`):
+
+```ts
+export interface FilesAPI {
+
+  readFile(
+    path: string
+  ): Promise<string>;
+
+  saveFile(
+    path: string,
+    content: string
+  ): Promise<void>;
+}
+```
+
+Exemplo de canal (`shared/ipc/files.channels.ts`):
+
+```ts
+export const FILES_CHANNELS = {
+
+  READ_FILE: 'files:read',
+
+  SAVE_FILE: 'files:save'
+
+} as const;
+```
+
+Interessante utilizar namespaces no canais. Por exemplo:
+
+```txt
+files:read
+settings:load
+db:query
+```
+
+Exemplo de handler (`electron/ipc/files/file.handlers.ts`):
+
+```ts
+import { ipcMain }
+from 'electron';
+
+import * as fs from 'fs';
+
+import {
+  FILES_CHANNELS
+}
+from '../../../shared/ipc/files.channels';
+
+export function registerFilesHandlers() {
+
+  ipcMain.handle(
+
+    FILES_CHANNELS.READ_FILE,
+
+    async (_, path: string) => {
+
+      return fs.readFileSync(
+        path,
+        'utf-8'
+      );
+    }
+  );
+
+  ipcMain.handle(
+
+    FILES_CHANNELS.SAVE_FILE,
+
+    async (_, data) => {
+
+      fs.writeFileSync(
+        data.path,
+        data.content
+      );
+    }
+  );
+}
+```
+
+Exemplo de preload (`electtron/preload/files.preload.ts`):
+
+```ts
+import { ipcRenderer }
+from 'electron';
+
+import {
+  FilesAPI
+}
+from '../../../shared/ipc/files.contract';
+
+import {
+  FILES_CHANNELS
+}
+from '../../../shared/ipc/files.channels';
+
+export const filesAPI: FilesAPI = {
+
+  readFile: (path) =>
+
+    ipcRenderer.invoke(
+      FILES_CHANNELS.READ_FILE,
+      path
+    ),
+
+  saveFile: (path, content) =>
+
+    ipcRenderer.invoke(
+      FILES_CHANNELS.SAVE_FILE,
+      {
+        path,
+        content
+      }
+    )
+};
+```
+
+E o preload principal (`electron/preload.ts`):
+
+```ts
+import {
+  contextBridge
+}
+from 'electron';
+
+import { filesAPI }
+from './preload/files.preload';
+
+contextBridge.exposeInMainWorld(
+  'api',
+  {
+
+    files: filesAPI
+  }
+);
+```
+
+E, no `main.ts` do electron, fica o registro dos módulos IPC:
+
+```ts
+import {
+  registerFilesHandlers
+}
+from './ipc/files/files.handlers';
+
+app.whenReady().then(() => {
+
+  registerFilesHandlers();
+  registerSettingsHandlers()
+  registerDatabaseHandlers()
+  registerDialogHandlers()
+
+  createWindow();
+});
+```
+
+Por fim, no angular, o `electron.d.ts`:
+
+```ts
+import {
+  FilesAPI
+}
+from '../../../shared/ipc/files.contract';
+
+declare global {
+
+  interface Window {
+
+    api: {
+
+      files: FilesAPI;
+    };
+  }
+}
+```
+
+E o service angular `files.service.ts`:
+
+```ts
+@Injectable({
+  providedIn: 'root'
+})
+export class FilesService {
+
+  read(path: string) {
+
+    return from(
+      window.api.files.readFile(path)
+    );
+  }
+}
+```
+
+## Electron com SQLite e TypeORM
+
+Usa biblioteca `better-sqlite3`.
+
+```bash
+npm install better-sqlite3
+npm install -D @types/better-sqlite3
+```
+
+Depois roda:
+
+```bash
+npm install --save-dev electron-rebuild
+npx electron-rebuild
+```
+
+E finalmente instala o typeORM:
+
+```bash
+npm install typeorm reflect-metadata
+```
+
+O `tsconfig.json` do electron precisa conter o seguinte para o typeORP funcionar:
+
+```json
+{
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  }
+}
+```
+
+A estrutura recomendada:
+
+```txt
+electron/
+├── database/
+│   ├── data-source.ts
+│   ├── entities/
+│   ├── repositories/
+│   ├── migrations/
+│   └── services/
+│
+├── ipc/
+├── preload/
+└── main.ts
+```
+
+No `data-sourcce.ts`:
+
+```ts
+import 'reflect-metadata';
+
+import { DataSource } from 'typeorm';
+
+import { app } from 'electron';
+
+import path from 'path';
+
+import { Note } from './entities/note.entity';
+
+const dbPath = path.join(
+
+  app.getPath('userData'),
+
+  'app.db'
+);
+
+export const AppDataSource =
+  new DataSource({
+
+    type: 'better-sqlite3',
+
+    database: dbPath,
+
+    entities: [Note],
+
+    synchronize: false,
+
+    logging: false,
+
+    prepareDatabase(db) {
+
+      db.pragma(
+        'journal_mode = WAL'
+      );
+
+      db.pragma(
+        'foreign_keys = ON'
+      );
+
+      db.pragma(
+        'synchronous = NORMAL'
+      );
+
+      db.pragma(
+        'temp_store = MEMORY'
+      );
+    }
+  });
+```
+
+`app.getPath('userData')` faz com que o banco seja criado, no linux em `/home/user/.config/MyApp`, no windows em `/home/user/.config/MyApp` e no macOS em `Library/Application Support`.
+
+Muito importante deixar `synchronize` em false. Principalmente em produção. Vamos fazer a criação e alterações no banco usando o migrations.
+
+A opção `logging` mostra sql no console.
+
+A linha `db.pragma('journal_mode = WAL')` liga Write-Ahead Logging que melhora questões ligadas à concorrência, performance, estabilidade e locking.
+
+A inicialização, no `main.ts`, fica assim:
+
+```ts
+import { app } from 'electron';
+
+import { AppDataSource } from './database/data-source';
+
+app.whenReady().then(async () => {
+
+  await AppDataSource.initialize();
+
+  /**
+   * Executa migrations de banco.
+   */
+  await runMigrations();
+
+  createWindow();
+});
+```
+
+### Migrations
+
+Na pasta `migrations` haverá uma série de scripts SQL com a criação da versão inicial do banco e uma série de alterações a serem feitas a cada versão do sistema. Abaixo um exemplo dessa situação:
+
+```txt
+project/
+├── angular/
+│
+├── electron/
+│   ├── database/
+│   │   ├── data-source.ts
+│   │   ├── entities/
+│   │   ├── migrations/
+│   │   │   ├── 000-init.sql
+│   │   │   ├── 001-add-content.sql
+│   │   │   └── 002-create-tags.sql
+│   │   │
+│   │   ├── migration-runner.ts
+│   │   └── repositories/
+│   │
+│   ├── ipc/
+│   ├── preload/
+│   └── main.ts
+│
+└── shared/
+```
+
+Nesta solução não estamos usando o mecanismo de migrations do typeORM, mas estamos escrevendo um mecanismo próprio baseado em SQL puro. Um exemplo (`migration-runner.ts) abaixo:
+
+```ts
+import fs from 'fs';
+import path from 'path';
+
+import { AppDataSource }
+from './data-source';
+
+export async function runMigrations() {
+
+  const db = AppDataSource.driver.databaseConnection;
+
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS migrations (
+
+      id TEXT PRIMARY KEY
+    )
+  `);
+
+  const executed =
+    db.prepare(`
+      SELECT id FROM migrations
+    `).all();
+
+  const executedIds =
+    new Set(
+      executed.map((m: any) => m.id)
+    );
+
+  const migrationsDir = path.join(
+    __dirname,
+    'migrations'
+  );
+
+  const files = fs
+    .readdirSync(migrationsDir)
+    .sort();
+
+  for (const file of files) {
+
+    if (executedIds.has(file)) {
+      continue;
+    }
+
+    console.log(
+      'Running migration:',
+      file
+    );
+
+    const sql =
+      fs.readFileSync(
+        path.join(
+          migrationsDir,
+          file
+        ),
+        'utf-8'
+      );
+
+    db.exec(sql);
+
+    db.prepare(`
+      INSERT INTO migrations (id)
+      VALUES (?)
+    `).run(file);
+  }
+}
+```
+
+Esse código, na inicialização cria a tabela migrations, lista os arquivos SQL e executa apenas os novos, registra as execuções. Em toda subida do app esse código deve ser executado. Assim, em uma nova versão, haverá um novo arquivo aqui com as devidas alterações a serem feitas no banco. E não só de estrutura, mas de manipulação de dados.
+
+O SQLite não lida bem com remoção de colunas. O fluxo ideal é criar uma nova tabela sem as colunas que seriam removidas. Copiar os dados. Remover a tabela antiga e renomear a nova.
+
+### Sem TypeORM
+
+Estrutura:
+
+```txt
+electron/
+├── database/
+│   ├── db.ts
+│   ├── migrations/
+│   ├── repositories/
+│   └── services/
+│
+├── ipc/
+└── preload/
+```
+
+No `db.ts`:
+
+```ts
+import Database
+from 'better-sqlite3';
+
+import { app }
+from 'electron';
+
+import path from 'path';
+
+const dbPath = path.join(
+
+  app.getPath('userData'),
+
+  'app.db'
+);
+
+export const db =
+  new Database(dbPath);
+
+db.pragma('journal_mode = WAL');
+```
+
+Inicialização:
+
+```ts
+import { db } from '../db';
+
+const migration = fs.readFileSync(
+  migrationPath,
+  'utf-8'
+);
+
+db.exec(migration);
 ```
 
 ## Electron com Angular - OLD
