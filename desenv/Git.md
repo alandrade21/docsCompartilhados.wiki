@@ -1,3 +1,15 @@
+## Ignorando alterações locais em arquivo rastreado
+
+```bash
+git update-index --skip-worktree <arquivo>
+```
+
+Para desfazer:
+
+```sh
+git update-index --no-skip-worktree <arquivo>
+```
+
 ## Config
 
 Para lembrar as credenciais digitadas durante um tempo
