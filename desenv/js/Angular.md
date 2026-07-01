@@ -27,6 +27,7 @@ Nesta página:
 - [Módulos](#módulos)
 - [Router](#router)
   - [Setup Inicial](#setup-inicial)
+- [Referências Diversas](#referências-diversas)
 
 ## Instalação
 
@@ -655,3 +656,9 @@ export const routeConfig = [
     }
 ]
 ```
+
+## Referências Diversas
+
+[Fonteawesome](fontawesome.io) é uma ótima fonte de ícones.
+
+[Material Design](material.io), da google, é outra fonte interessante de ícones.
