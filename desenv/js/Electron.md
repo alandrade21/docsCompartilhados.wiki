@@ -2,16 +2,17 @@ Documento com registros úteis para desenvolvimento na plataforma electron.
 
 - [Electron com Angular](#electron-com-angular)
   - [Criando os Projetos](#criando-os-projetos)
-  - [Git](#git)
-  - [VSCode](#vscode)
-  - [Inicialização do Projeto Electron](#inicialização-do-projeto-electron)
-  - [Inicialização do Projeto Angular](#inicialização-do-projeto-angular)
-  - [Build de Produção](#build-de-produção)
+    - [Git](#git)
+    - [VSCode](#vscode)
+    - [Inicialização do Projeto Electron](#inicialização-do-projeto-electron)
   - [Angular Acessando Electron](#angular-acessando-electron)
-  - [IPC Modular](#ipc-modular)
-- [Electron com SQLite e TypeORM](#electron-com-sqlite-e-typeorm)
+    - [IPC Channels](#ipc-channels)
+    - [IPC Modular](#ipc-modular)
+  - [Electron com SQLite e TypeORM](#electron-com-sqlite-e-typeorm)
   - [Migrations](#migrations)
   - [Sem TypeORM](#sem-typeorm)
+  - [Inicialização do Projeto Angular](#inicialização-do-projeto-angular)
+  - [Build de Produção](#build-de-produção)
 - [Electron com Angular - OLD](#electron-com-angular---old)
 - [Comandos para Compilar e Rodar](#comandos-para-compilar-e-rodar)
 - [Problemas](#problemas)
@@ -94,7 +95,7 @@ Isso vai criar a pasta `angular`.
 
 Tanto a pasta angular quanto a electron terão uma pasta node_modules.
 
-### Git
+#### Git
 
 Vamos fazer um monorepo com todas as pastas do projeto. Assim, o git deve ser inicializado na pasta `meu-projeto`:
 
@@ -120,7 +121,7 @@ git config user.email "email"
 
 Mantenha os arquivos `.gitignore` do angular e do electron. Dará menos trabalho trabalhar com esses arquivos locais. Crie um novo `.gitignore` na raiz de `meu-projeto`. Esse arquivo tratará dos arquivos que devem ser ignorados na raiz do projeto, como a pasta `.vscode` que abordaremos à seguir.
 
-### VSCode
+#### VSCode
 
 Abra a raiz de `meu-projeto` no VSCode.
 
@@ -316,7 +317,7 @@ Lembre de criar um `.gitignore` na raiz do projeto com, no mínimo, o conteúdo:
 !.vscode/mcp.json
 ```
 
-### Inicialização do Projeto Electron
+#### Inicialização do Projeto Electron
 
 Após a organização dos projetos:
 
@@ -435,36 +436,7 @@ Após a organização dos projetos:
   };
   ```
 
-### Inicialização do Projeto Angular
-
-```
-Angular
-   ↓
-Angular Service
-   ↓
-window.api.module.method()
-   ↓
-preload modular
-   ↓
-ipc handlers modulares
-   ↓
-services Electron
-   ↓
-Node.js
-```
-
-### Build de Produção
-
-Build do angular na pasta dist
-
-index.ts:
-
-```ts
-const startUrl = process.env.ELECTRON_START_URL || 
-                 `file://${path.join(__dirname, 
-                 '../tainted-tools-front/dist/tainted-tools-front/index.html')}`;
-mainWindow.loadURL(startUrl);
-```
+Nesse ponto, inicie o angular na porta 4200. Inicie o electron e tudo deve rodar.
 
 ### Angular Acessando Electron
 
@@ -472,10 +444,9 @@ Estrutura:
 
 ```plain
 project/
-├── electron/
-│   ├── main.ts
+├── electron/src/
+│   ├── index.ts
 │   ├── preload.ts
-│   ├── tsconfig.json
 │
 ├── angular/
 │   └── src/
@@ -484,29 +455,13 @@ project/
 │           └── electron.d.ts
 ```
 
-Queremos que o angular funcione assim:
+Queremos que o angular acesse o electron assim, a partir de um service:
 
 ```ts
 window.electronAPI.readFile('/tmp/a.txt')
 ```
 
 Com autocomplete e type safety.
-
-`tsconfig.json` do electron:
-
-```json
-{
-  "compilerOptions": {
-    "target": "ES2020",
-    "module": "commonjs",
-    "outDir": "../dist-electron",
-    "strict": true,
-    "esModuleInterop": true,
-    "types": ["node"]
-  },
-  "include": ["./**/*.ts"]
-}
-```
 
 `preload.ts`:
 
@@ -530,23 +485,24 @@ contextBridge.exposeInMainWorld('electronAPI', {
 });
 ```
 
-O preload roda antes do angular carregar. Ele tem acesso ao electron, mas de forma isolada. Na prática, é como se o angular estivesse numa sandbox. Na prática, a arquitetura fica:
+O preload roda antes do angular carregar e publica a `electronAPI` na `windows` do browser que hospedará o Angular. Assim, o Angular enxerga só o que é exposto pelo preload, e mais nada. É como se o angular estivesse isolado numa sandbox.
+
+A arquitetura fica:
 
 ```plain
-Angular
-(renderer)
+Angular(renderer)
     ↓
 
 window.electronAPI
     ↓
 
-preload.js
+preload.ts
     ↓
 
 ipcRenderer
     ↓
 
-main.js
+index.ts
     ↓
 
 Node.js / Sistema Operacional
@@ -554,7 +510,7 @@ Node.js / Sistema Operacional
 
 O preload funciona como uma fachada para o ipcRenderer via `window.electronAPI`.
 
-No `main.ts` do electron:
+No `index.ts` do electron ficam os handlers do ipc:
 
 ```ts
 import { app, BrowserWindow, ipcMain } from 'electron';
@@ -563,22 +519,7 @@ import * as fs from 'fs';
 
 function createWindow() {
 
-  const win = new BrowserWindow({
-    width: 1200,
-    height: 800,
-
-    webPreferences: {
-      preload: path.join(
-        __dirname,
-        'preload.js'
-      ),
-
-      contextIsolation: true,
-      nodeIntegration: false
-    }
-  });
-
-  win.loadURL('http://localhost:4200');
+  ...
 }
 
 app.whenReady().then(createWindow);
@@ -595,34 +536,11 @@ ipcMain.handle(
 );
 
 ipcMain.handle(
-  'save-file',
-  async (_, data: {
-    path: string;
-    content: string;
-  }) => {
-
-    fs.writeFileSync(
-      data.path,
-      data.content
-    );
-  }
+  ...
 );
 ```
 
-Atenção para `contextIsolation: true` e `nodeIntegration: false`. Essas configurações são importantíssimas para garantir a segurança impedindo ao angular (e à qualquer página web carregada) de ter acesso ao node.
-
-No `package.json` do electron:
-
-```json
-{
-  "scripts": {
-    "build:electron": "tsc -p electron/tsconfig.json",
-    "start:electron": "npm run build:electron && electron dist-electron/main.js"
-  }
-}
-```
-
-No angular, cria um `src/typings/electron.d.ts`:
+Para autocomplete e type safety no angular, cria um `src/typings/electron.d.ts`:
 
 ```ts
 export {};
@@ -636,11 +554,6 @@ declare global {
       readFile(
         path: string
       ): Promise<string>;
-
-      saveFile(
-        path: string,
-        content: string
-      ): Promise<void>;
     };
   }
 }
@@ -659,7 +572,8 @@ import { Injectable } from '@angular/core';
 export class ElectronService {
 
   isElectron(): boolean {
-    return !!window.electronAPI;
+    return typeof window !== 'undefined'
+        && !!window.electronAPI;
   }
 
   readFile(path: string) {
@@ -672,15 +586,6 @@ export class ElectronService {
 
     return window.electronAPI
       .readFile(path);
-  }
-
-  saveFile(
-    path: string,
-    content: string
-  ) {
-
-    return window.electronAPI
-      .saveFile(path, content);
   }
 }
 ```
@@ -704,53 +609,11 @@ async ngOnInit() {
 
 ```
 
-Não instala nada do electron no projeto angular. Isso vai quebrar o build.
+Não instala nada do electron no projeto angular.
 
-Um exemplo de tsconfig do angular:
+#### IPC Channels
 
-```json
-{
-  "compileOnSave": false,
-
-  "compilerOptions": {
-    "baseUrl": "./",
-    "outDir": "./dist/out-tsc",
-
-    "strict": true,
-
-    "noImplicitOverride": true,
-    "noPropertyAccessFromIndexSignature": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-
-    "sourceMap": true,
-
-    "declaration": false,
-
-    "experimentalDecorators": true,
-    "moduleResolution": "node",
-
-    "importHelpers": true,
-
-    "target": "ES2022",
-    "module": "ES2022",
-
-    "useDefineForClassFields": false,
-
-    "lib": [
-      "ES2022",
-      "dom"
-    ]
-  },
-
-  "angularCompilerOptions": {
-    "strictTemplates": true,
-    "strictInjectionParameters": true
-  }
-}
-```
-
-As definições de tipos e constantes comuns a ambos os projetos podem ser inseridos num terceiro projeto shared:
+As definições de tipos e constantes comuns a ambos os projetos devem ser inseridas num terceiro projeto chamado shared:
 
 ```plain
 project/
@@ -764,11 +627,11 @@ Por exemplo no angular o código que faz `ipcRenderer.invoke('read-file')` e no 
 ```ts
 export const IPC_CHANNELS = {
 
-  READ_FILE: 'read-file',
+  READ_FILE: 'file:read',
 
-  SAVE_FILE: 'save-file',
+  SAVE_FILE: 'file:save',
 
-  GET_USERS: 'get-users'
+  GET_USERS: 'user:get-all'
 
 } as const;
 ```
@@ -800,10 +663,10 @@ import {
 } from 'electron';
 
 import { FileAPI }
-from '../shared/ipc/file-api';
+from '@shared/ipc/file-api';
 
 import { IPC_CHANNELS }
-from '../shared/ipc/channels';
+from '@shared/ipc/channels';
 
 const api: FileAPI = {
 
@@ -849,9 +712,9 @@ shared/
     └── pagination.ts
 ```
 
-### IPC Modular
+#### IPC Modular
 
-Ao invés de colocar tudo no `main.ts` do electron, separa o IPC por responsabilidade:
+Ao invés de colocar todos os handlers de IPC no `index.ts` do electron, separa o IPC por responsabilidade:
 
 ```plain
 File IPC
@@ -895,7 +758,7 @@ project/
 │   │   ├── settings.preload.ts
 │   │   └── index.ts
 │   │
-│   ├── main.ts
+│   ├── index.ts
 │   └── preload.ts
 │
 └── shared/
@@ -931,14 +794,6 @@ export const FILES_CHANNELS = {
 } as const;
 ```
 
-Interessante utilizar namespaces no canais. Por exemplo:
-
-```txt
-files:read
-settings:load
-db:query
-```
-
 Exemplo de handler (`electron/ipc/files/file.handlers.ts`):
 
 ```ts
@@ -950,7 +805,7 @@ import * as fs from 'fs';
 import {
   FILES_CHANNELS
 }
-from '../../../shared/ipc/files.channels';
+from '@shared/ipc/files.channels';
 
 export function registerFilesHandlers() {
 
@@ -991,12 +846,12 @@ from 'electron';
 import {
   FilesAPI
 }
-from '../../../shared/ipc/files.contract';
+from '@shared/ipc/files.contract';
 
 import {
   FILES_CHANNELS
 }
-from '../../../shared/ipc/files.channels';
+from '@shared/ipc/files.channels';
 
 export const filesAPI: FilesAPI = {
 
@@ -1039,7 +894,7 @@ contextBridge.exposeInMainWorld(
 );
 ```
 
-E, no `main.ts` do electron, fica o registro dos módulos IPC:
+E, no `index.ts` do electron, fica o registro dos módulos IPC:
 
 ```ts
 import {
@@ -1064,7 +919,7 @@ Por fim, no angular, o `electron.d.ts`:
 import {
   FilesAPI
 }
-from '../../../shared/ipc/files.contract';
+from '@shared/ipc/files.contract';
 
 declare global {
 
@@ -1095,7 +950,7 @@ export class FilesService {
 }
 ```
 
-## Electron com SQLite e TypeORM
+### Electron com SQLite e TypeORM
 
 Usa biblioteca `better-sqlite3`.
 
@@ -1378,6 +1233,39 @@ const migration = fs.readFileSync(
 
 db.exec(migration);
 ```
+
+### Inicialização do Projeto Angular
+
+```
+Angular
+   ↓
+Angular Service
+   ↓
+window.api.module.method()
+   ↓
+preload modular
+   ↓
+ipc handlers modulares
+   ↓
+services Electron
+   ↓
+Node.js
+```
+
+### Build de Produção
+
+Build do angular na pasta dist
+
+index.ts:
+
+```ts
+const startUrl = process.env.ELECTRON_START_URL || 
+                 `file://${path.join(__dirname, 
+                 '../tainted-tools-front/dist/tainted-tools-front/index.html')}`;
+mainWindow.loadURL(startUrl);
+```
+
+
 
 ## Electron com Angular - OLD
 
