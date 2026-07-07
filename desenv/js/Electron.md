@@ -267,7 +267,7 @@ Agora alguns arquivos e pastas devem vir para a raiz do projeto.
 
 - Arquivo `.editorconfig`
 
-```json
+```sh
 # Editor configuration, see https://editorconfig.org
 root = true
 
@@ -392,17 +392,48 @@ Após a organização dos projetos:
 
   Isso faz com que os imports de `@shared` parem de dar erro.
 
-- No arquivo `index.ts` troca a linha com o código `mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);` pelo bloco:
+- No arquivo `src/index.ts`: 
+  - no bloco de definição da `const createWindow`, acrescente as `webpreferences` `contextIsolation: true` e `nodeIntegration: false`. Mesmo que essas opções sejam default, não custa deixá-las explícitas, por uma questão de segurança. Esse bloco fica assim:
+
+  - No arquivo `src/index.ts` troca a linha com o código `mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);` pelo bloco:
+
+    ```ts
+    const ambiente = process.env.AMBIENTE || 'PROD';
+    console.log('AMBIENTE:', ambiente);
+    const startUrl = ambiente === 'PROD' ? MAIN_WINDOW_WEBPACK_ENTRY : 'http://localhost:4200';
+    console.log('Carregando:', startUrl);
+    mainWindow.loadURL(startUrl);
+    ```
+
+    Em ambiente de desenvolvimento o Electron carregará a app Angular de localhost:4200.
+
+  O bloco inteiro fica assim:
 
   ```ts
-  const ambiente = process.env.AMBIENTE || 'PROD';
-  console.log('AMBIENTE:', ambiente);
-  const startUrl = ambiente === 'PROD' ? MAIN_WINDOW_WEBPACK_ENTRY : 'http://localhost:4200';
-  console.log('Carregando:', startUrl);
-  mainWindow.loadURL(startUrl);
-  ```
+  const createWindow = (): void => {
+    // Create the browser window.
+    const mainWindow = new BrowserWindow({
+      height: 600,
+      width: 800,
+      webPreferences: {
+        preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
+        contextIsolation: true,
+        nodeIntegration: false,
+      },
+    });
 
-  Em ambiente de desenvolvimento o Electron carregará a app Angular de localhost:4200.
+    // and load the index.html of the app.
+    //mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY); //localhost:4200
+    const ambiente = process.env.AMBIENTE || 'PROD';
+    console.log('AMBIENTE:', ambiente);
+    const startUrl = ambiente === 'PROD' ? MAIN_WINDOW_WEBPACK_ENTRY : 'http://localhost:4200';
+    console.log('Carregando:', startUrl);
+    mainWindow.loadURL(startUrl);
+
+    // Open the DevTools.
+    mainWindow.webContents.openDevTools();
+  };
+  ```
 
 ### Inicialização do Projeto Angular
 
