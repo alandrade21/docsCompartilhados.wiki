@@ -1,6 +1,9 @@
 Documento com registros úteis para desenvolvimento na plataforma electron.
 
 - [Electron com Angular](#electron-com-angular)
+  - [Criando os Projetos](#criando-os-projetos)
+  - [Git](#git)
+  - [VSCode](#vscode)
   - [Inicialização do Projeto Electron](#inicialização-do-projeto-electron)
   - [Inicialização do Projeto Angular](#inicialização-do-projeto-angular)
   - [Build de Produção](#build-de-produção)
@@ -47,25 +50,275 @@ Para facilitar o processo de build, a estrutura do projeto fica assim:
 
 ```bash
 - meu-projeto
-  |_ meu-projeto-front
-  |_ meu-projeto-back
+  |_ angular
+  |_ electron
+  |_ shared
 ```
 
-`meu-projeto-front` é a raiz do projeto Angular. `meu-projeto-back` é a raiz do projeto Electron.
-
-### Inicialização do Projeto Electron
+### Criando os Projetos
 
 Usa [Electron Forge](https://www.electronforge.io/) para criar um novo projeto electron.
 
-Roda o comando abaixo dentro da pasta do projeto electron. Esse comando não cria uma nova pasta.
+Na raiz da pasta `mei-projeto` roda:
 
 ```bash
-npx create-electron-app
+npx create-electron-app electron
 ```
 
-Usa `webpack` como bundle e typescript como linguagem.
+Usa `webpack` como bundler e typescript como linguagem. Não inicialize o git.
 
-Após a criação:
+Usa o angular cli para criar o projeto angular.
+
+Naa raiz de `meu-projeto` e roda:
+
+```sh
+npx @angular/cli new angular \
+  --style=scss \
+  --routing \
+  --skip-tests \
+  --strict \
+  --standalone
+```
+
+O `--style=scss` vai definir o formato de stylesheet como SCSS. 
+
+O `--routing` habilita o uso de rotas .
+
+O `--skip-tests` não gerar testes.
+
+O `--strict` ativa o modo strict.
+
+O `--standalone` coloca o angular em modo standalone (sem modules).
+
+Isso vai criar a pasta `angular`.
+
+Tanto a pasta angular quanto a electron terão uma pasta node_modules.
+
+### Git
+
+Vamos fazer um monorepo com todas as pastas do projeto. Assim, o git deve ser inicializado na pasta `meu-projeto`:
+
+```sh
+git init
+```
+
+Troque o nome da branch master para main:
+
+```sh
+git branch -m main
+```
+
+Inicialize os dados de nome de usuário e email neste repo:
+
+```sh
+git config user.name "nome"
+```
+
+```sh
+git config user.email "email"
+```
+
+Mantenha os arquivos `.gitignore` do angular e do electron. Dará menos trabalho trabalhar com esses arquivos locais. Crie um novo `.gitignore` na raiz de `meu-projeto`. Esse arquivo tratará dos arquivos que devem ser ignorados na raiz do projeto, como a pasta `.vscode` que abordaremos à seguir.
+
+### VSCode
+
+Abra a raiz de `meu-projeto` no VSCode.
+
+Agora alguns arquivos e pastas devem vir para a raiz do projeto.
+
+- Pasta `.vscode`:
+  - Arquivo `extensions.json`
+  
+    ```json
+    {
+      "recommendations": [
+        "angular.ng-template",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+    ```
+
+  - Arquivo `launch.json`
+
+  ```json
+  {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Angular: Serve (Chrome)",
+        "type": "chrome",
+        "request": "launch",
+        "preLaunchTask": "Angular: Start",
+        "url": "http://localhost:4200/"
+      },
+      {
+        "name": "Angular: Test (Chrome)",
+        "type": "chrome",
+        "request": "launch",
+        "preLaunchTask": "Angular: Test",
+        "url": "http://localhost:9876/debug.html"
+      },
+      {
+        "name": "Electron: Main Process",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder}/electron",
+        "runtimeExecutable": "${workspaceFolder}/electron/node_modules/.bin/electron",
+        "runtimeArgs": ["."],
+        "env": {
+          "AMBIENTE": "DEV"
+        }
+      }
+    ]
+  }
+  ```
+
+  - Arquivo `mcp.json`
+
+  ```json
+  {
+    "servers": {
+      "angular-cli": {
+        "command": "npx",
+        "args": ["-y", "@angular/cli", "mcp"]
+      }
+    }
+  }
+  ```
+
+  - Arquivo `settings.json`
+
+  ```json
+  {
+    "editor.formatOnSave": true,
+    "files.eol": "\n",
+    "typescript.tsdk": "angular/node_modules/typescript/lib",
+    "files.exclude": {
+      "**/.angular": true,
+      "**/.webpack": true
+    }
+  }
+  ```
+
+  - Arquivo `tasks.json`
+
+  ```json
+  {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Angular: Start",
+        "type": "npm",
+        "script": "start",
+        "path": "angular",
+        "isBackground": true,
+        "problemMatcher": {
+          "owner": "typescript",
+          "pattern": "$tsc",
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": {
+              "regexp": "Changes detected"
+            },
+            "endsPattern": {
+              "regexp": "bundle generation (complete|failed)"
+            }
+          }
+        }
+      },
+      {
+        "label": "Angular: Test",
+        "type": "npm",
+        "script": "test",
+        "path": "angular",
+        "isBackground": true,
+        "problemMatcher": {
+          "owner": "typescript",
+          "pattern": "$tsc",
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": {
+              "regexp": "Changes detected"
+            },
+            "endsPattern": {
+              "regexp": "bundle generation (complete|failed)"
+            }
+          }
+        }
+      },
+      {
+        "label": "Electron: Start",
+        "type": "npm",
+        "script": "start",
+        "path": "electron",
+        "isBackground": true,
+        "problemMatcher": []
+      },
+      {
+        "label": "Electron: Rebuild",
+        "type": "npm",
+        "script": "rebuild",
+        "path": "electron"
+      }
+    ]
+  }
+  ```
+
+- Arquivo `.editorconfig`
+
+```json
+# Editor configuration, see https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.ts]
+quote_type = single
+ij_typescript_use_double_quotes = false
+
+[*.md]
+max_line_length = off
+trim_trailing_whitespace = false
+```
+
+- Arquivo `.prettierrc`
+
+```json
+{
+  "printWidth": 100,
+  "singleQuote": true,
+  "overrides": [
+    {
+      "files": "*.html",
+      "options": {
+        "parser": "angular"
+      }
+    }
+  ]
+}
+```
+
+Lembre de criar um `.gitignore` na raiz do projeto com, no mínimo, o conteúdo:
+
+```sh
+# ── Visual Studio Code ────────────────────────────
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+```
+
+### Inicialização do Projeto Electron
+
+Após a organização dos projetos:
 
 - No arquivo `package.json` define uma variável de ambiente de nome `AMBIENTE` no comando `start` (usado para dev): `
   
@@ -73,12 +326,78 @@ Após a criação:
   "start": "AMBIENTE=DEV electron-forge start",
   ```
 
+  Depois vamos instalar as libs abaixo:
+
+  ```sh
+  npm install -D typescript ts-node @types/node
+  ```
+
+  Por fim, é necessário atualizar o typescript da versão 4 para a versão 5. Na época em que este documento foi escrito, a versão era 5.6.0. Várias configurações não funcionam na versão 4.
+
+- No `tsconfig.json`, algumas opções precisam ser substituídas/inseridas. Veja o conteúdo desse arquivo mais abaixo.
+
+  Uma vez que o build do electron será feito pelo `electron-forge`, o ts será usado apenas como um verificador de tipos. Essas configurações garantem que erros do TS não serão gerados.
+
+  Ao fim o `tsconfig.json` fica assim
+
+  ```json
+  {
+    "compilerOptions": {
+      "target": "ES2020",
+      "allowJs": true,
+      "module": "preserve",
+      "skipLibCheck": true,
+      "esModuleInterop": true,
+      "noImplicitAny": true,
+      "sourceMap": true,
+      "rootDir": "..",
+      "outDir": "dist",
+      "moduleResolution": "bundler",
+      "resolveJsonModule": true,
+      "strict": true,
+      "types": ["node", "electron"],
+      "paths": {
+        "@shared/*": ["../shared/*"]
+      }
+    },
+    "include": ["src/**/*", "../shared/**/*", "webpack.*.ts", "forge.config.ts"],
+    "ts-node": {
+      "compilerOptions": {
+        "module": "commonjs",
+        "moduleResolution": "node"
+      }
+    }
+  }
+  ```
+
+- Nos arquivos `webpack.main.config.ts` e `webpack.render.config.ts` é necessário configurar um caminho para shared, uma vez que a resolução de caminhos do webpack é diferente da resolução do typescript. É necessário adicionar no bloco `resolove`:
+
+  ```ts
+  alias: {
+    '@shared': path.resolve(__dirname, '..', 'shared'),
+  },
+  ```
+
+- No arquivo `.eslintrc.json` é necessário acrescentar o bloco:
+
+  ```json
+  "settings": {
+    "import/extensions": [
+      ".js",
+      ".jsx",
+      ".ts"
+    ]
+  }
+  ```
+
+  Isso faz com que os imports de `@shared` parem de dar erro.
+
 - No arquivo `index.ts` troca a linha com o código `mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);` pelo bloco:
 
   ```ts
   const ambiente = process.env.AMBIENTE || 'PROD';
   console.log('AMBIENTE:', ambiente);
-  const startUrl = ambiente === 'DEV' ? MAIN_WINDOW_WEBPACK_ENTRY : 'http://localhost:4200';
+  const startUrl = ambiente === 'PROD' ? MAIN_WINDOW_WEBPACK_ENTRY : 'http://localhost:4200';
   console.log('Carregando:', startUrl);
   mainWindow.loadURL(startUrl);
   ```
@@ -87,22 +406,21 @@ Após a criação:
 
 ### Inicialização do Projeto Angular
 
-```bash
-ng new meu-projeto \
-  --style=scss \
-  --routing \
-  --skip-tests \
-  --strict \
-  --standalone
 ```
-
-O `ng new` vai perguntar o formato de stylesheet. Dê preferência para SCSS. Pode usar a opção `--style=scss`. Também vai perguntar se quer usar rotas `--routing`.
-
-Para não gerar testes, use `--skip-tests`.
-
-Ative o modo strict com `--strict`.
-
-Ative o modo standalone (sem modules) com `--standalone`.
+Angular
+   ↓
+Angular Service
+   ↓
+window.api.module.method()
+   ↓
+preload modular
+   ↓
+ipc handlers modulares
+   ↓
+services Electron
+   ↓
+Node.js
+```
 
 ### Build de Produção
 
