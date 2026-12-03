@@ -9,6 +9,8 @@ Documento com registros úteis para desenvolvimento na plataforma electron.
     - [IPC Channels](#ipc-channels)
     - [IPC Modular](#ipc-modular)
   - [Electron com SQLite e TypeORM](#electron-com-sqlite-e-typeorm)
+    - [Instalação](#instalação)
+    - [Configuração e Inicialização](#configuração-e-inicialização)
   - [Migrations](#migrations)
   - [Sem TypeORM](#sem-typeorm)
   - [Inicialização do Projeto Angular](#inicialização-do-projeto-angular)
@@ -393,7 +395,7 @@ Após a organização dos projetos:
 
   Isso faz com que os imports de `@shared` parem de dar erro.
 
-- No arquivo `src/index.ts`: 
+- No arquivo `src/index.ts`:
   - no bloco de definição da `const createWindow`, acrescente as `webpreferences` `contextIsolation: true` e `nodeIntegration: false`. Mesmo que essas opções sejam default, não custa deixá-las explícitas, por uma questão de segurança. Esse bloco fica assim:
 
   - No arquivo `src/index.ts` troca a linha com o código `mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);` pelo bloco:
@@ -837,7 +839,7 @@ export function registerFilesHandlers() {
 }
 ```
 
-Exemplo de preload (`electtron/preload/files.preload.ts`):
+Exemplo de preload (`electron/preload/files.preload.ts`):
 
 ```ts
 import { ipcRenderer }
@@ -952,19 +954,19 @@ export class FilesService {
 
 ### Electron com SQLite e TypeORM
 
-Usa biblioteca `better-sqlite3`.
+#### Instalação
+
+Usa biblioteca `better-sqlite3`. Vai para a pasta do electron e roda:
 
 ```bash
 npm install better-sqlite3
+```
+
+```sh
 npm install -D @types/better-sqlite3
 ```
 
-Depois roda:
-
-```bash
-npm install --save-dev electron-rebuild
-npx electron-rebuild
-```
+Não é necessário fazer um rebuild. O Electron Forge dispara o rebild automaticamente em todo processo de build, mesmo em desenv.
 
 E finalmente instala o typeORM:
 
@@ -972,7 +974,7 @@ E finalmente instala o typeORM:
 npm install typeorm reflect-metadata
 ```
 
-O `tsconfig.json` do electron precisa conter o seguinte para o typeORP funcionar:
+O `tsconfig.json` do electron precisa conter o seguinte para o typeORM funcionar:
 
 ```json
 {
@@ -983,6 +985,18 @@ O `tsconfig.json` do electron precisa conter o seguinte para o typeORP funcionar
 }
 ```
 
+É necessário que a primeira linha do `index.ts` do electron seja um `import 'reflect-metadata';`.
+
+É necessário inserir o bloco abaixo no objeto `Configuration` do `webpack.main.config.ts`:
+
+```ts
+externals: {
+    'better-sqlite3': 'commonjs better-sqlite3',
+  },
+```
+
+#### Configuração e Inicialização
+
 A estrutura recomendada:
 
 ```txt
@@ -990,67 +1004,36 @@ electron/
 ├── database/
 │   ├── data-source.ts
 │   ├── entities/
-│   ├── repositories/
 │   ├── migrations/
-│   └── services/
-│
+├── services/
 ├── ipc/
 ├── preload/
-└── main.ts
+└── index.ts
 ```
 
-No `data-sourcce.ts`:
+No `data-source.ts`:
 
 ```ts
 import 'reflect-metadata';
-
 import { DataSource } from 'typeorm';
-
 import { app } from 'electron';
-
 import path from 'path';
-
 import { Note } from './entities/note.entity';
 
-const dbPath = path.join(
+export const AppDataSource = new DataSource({
+  type: 'better-sqlite3',
+  database: path.join(app.getPath('userData'), 'app.db'),
+  entities: [Note],
+  migrations: [path.join(__dirname, 'migrations', '*.js')],
+  synchronize: false,
+  logging: false,
 
-  app.getPath('userData'),
-
-  'app.db'
-);
-
-export const AppDataSource =
-  new DataSource({
-
-    type: 'better-sqlite3',
-
-    database: dbPath,
-
-    entities: [Note],
-
-    synchronize: false,
-
-    logging: false,
-
-    prepareDatabase(db) {
-
-      db.pragma(
-        'journal_mode = WAL'
-      );
-
-      db.pragma(
-        'foreign_keys = ON'
-      );
-
-      db.pragma(
-        'synchronous = NORMAL'
-      );
-
-      db.pragma(
-        'temp_store = MEMORY'
-      );
-    }
-  });
+  prepareDatabase(db) {
+    db.pragma('journal_mode = WAL');
+    db.pragma('foreign_keys = ON');
+    db.pragma('temp_store = MEMORY');
+  },
+});
 ```
 
 `app.getPath('userData')` faz com que o banco seja criado, no linux em `/home/user/.config/MyApp`, no windows em `/home/user/.config/MyApp` e no macOS em `Library/Application Support`.
@@ -1061,23 +1044,25 @@ A opção `logging` mostra sql no console.
 
 A linha `db.pragma('journal_mode = WAL')` liga Write-Ahead Logging que melhora questões ligadas à concorrência, performance, estabilidade e locking.
 
-A inicialização, no `main.ts`, fica assim:
+A inicialização, no `index.ts`, fica assim:
 
 ```ts
 import { app } from 'electron';
-
 import { AppDataSource } from './database/data-source';
 
 app.whenReady().then(async () => {
-
   await AppDataSource.initialize();
 
   /**
    * Executa migrations de banco.
    */
-  await runMigrations();
+  await AppDataSource.runMigrations();
 
   createWindow();
+});
+
+app.on('before-quit', async () => {
+  await AppDataSource.destroy();
 });
 ```
 
